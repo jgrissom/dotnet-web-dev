@@ -79,7 +79,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 
 ### Nothing says so
 
-- [ ] **Swipe to the browser, the `/Trucks` tab.** Say the goal: *"I am signed in as Ada, my admin. I am going to add a truck and watch what the site tells me. Not with last week's form on this page: that one never leaves the list. Most changes in this app still go through a page that saves and sends you back, like Create, Edit and Delete. That is the kind I mean."*
+- [ ] **Swipe to the browser, the `/Trucks` tab.** Say the goal: *"I am signed in as Ada, my admin. I am going to add a truck and watch what the site tells me. Not with last week's form on this page: that one never leaves the list. Most changes in this app still go through a page that saves and sends you back, like Create, Edit and Delete."*
 - [ ] Click **＋ Add a truck**: **Name** `Noodle Nomad`, **Cuisine** `Thai`, **City** `Waukesha`, **Rating** `4.5`. Submit
 - [ ] 🎯 Back on `/Trucks`. *"It worked. I can tell because I know where to look: eight trucks on the street, and there it is in the cards. The site itself said nothing. With a longer list, I would have no idea whether my click did anything."*
 
