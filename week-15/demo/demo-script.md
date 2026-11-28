@@ -115,7 +115,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 - [ ] 🎞️ **GO TO SLIDE 2** — *One request, or until it's read* · *"Here are the two requests. The POST set the message, then answered with a redirect. The browser sent a brand new GET, and that one drew the page. ViewData was gone by then."*
 - [ ] Still on slide 2, the table: *"TempData is built for this. It lasts until something reads it, so it survives the redirect. ASP.NET keeps it in a cookie between the two requests."*
 - [ ] **Swipe to the editor.** Change the word in all three places — `ViewData["Message"]` becomes `TempData["Message"]`, once in the POST and twice in `_Layout.cshtml`
-- [ ] **Swipe to the browser.** **＋ Add a truck**: **Name** `Larb Larder`, **Cuisine** `Thai`, **City** `Racine`, **Rating** `4`. Submit. 🎯 **`Larb Larder is on the street.`**
+- [ ] **Swipe to the browser.** **＋ Add a truck**: **Name** `Bangkok Bites`, **Cuisine** `Thai`, **City** `Racine`, **Rating** `4`. Submit. 🎯 **`Bangkok Bites is on the street.`**
 - [ ] **Reload the page.** 🎯 **The message is gone.** *"It was read once, so it was removed. That is what you want from a message: it should not still be there tomorrow."*
 
 ### Every write
@@ -129,7 +129,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
   TempData["Message"] = $"{truck.Name} is off the street.";
   ```
 - [ ] **Say what they are:** *"A message on the other two writes, in their own words. Delete sets it inside the if that checks the truck was found, so the message only appears when a truck was really removed."*
-- [ ] **Swipe to the browser.** Open **Larb Larder**, **🗑️ Remove this truck**, confirm: `Larb Larder is off the street.` Do the same for **Pad Thai Pilot**. *"Back to eight trucks, and it told me both times."*
+- [ ] **Swipe to the browser.** Open **Bangkok Bites**, **🗑️ Remove this truck**, confirm: `Bangkok Bites is off the street.` Do the same for **Pad Thai Pilot**. *"Back to eight trucks, and it told me both times."*
 
 ## Lab B · Task 2 — 15 minutes
 
