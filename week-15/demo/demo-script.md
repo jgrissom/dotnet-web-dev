@@ -108,7 +108,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
   }
   ```
 - [ ] **Say what they are:** *"One line that sets the message, and a green box that shows it if there is one."*
-- [ ] **Swipe to the browser.** **＋ Add a truck**: **Name** `Pad Thai Pilot`, **Cuisine** `Thai`, **City** `Racine`, **Rating** `4`. Submit. 🎯 **The truck is there. The message isn't.**
+- [ ] **Swipe to the browser.** **＋ Add a truck**: **Name** `Pad Thai Pilot`, **Cuisine** `Thai`, **City** `Racine`, **Rating** `4`. Submit. 🎯 The truck is there, and no green box. *"The truck is there. The message isn't. I set it in the POST, and the page never showed it."*
 
 ### A second request *(slide 2)*
 
