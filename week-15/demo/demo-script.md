@@ -143,7 +143,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
   TempData["Message"] = $"{truck.Name} is off the street.";
   ```
 - [ ] **Say what they are:** *"A message on the other two writes, in their own words. Delete sets it inside the if that checks the truck was found, so the message only appears when a truck was really removed."*
-- [ ] **Swipe to the browser.** Open **Bangkok Bites**, **🗑️ Remove this truck**, confirm: `Bangkok Bites is off the street.` Click the box's **×**. 🎯 It closes, and the address bar stays the same. *"The x closes it, and the page stays where it is."* Do the same for **Pad Thai Pilot**. *"Back to eight trucks, and it told me both times."*
+- [ ] **Swipe to the browser.** Click **Details** on **Bangkok Bites**' card, then **🗑️ Remove this truck** on its page, and confirm: `Bangkok Bites is off the street.` ⚠️ **Not the Remove under the card.** That one is week 14's, it deletes through the API, and the API sets no message. Click the box's **×**. 🎯 It closes, and the address bar stays the same. *"The x closes it, and the page stays where it is."* Do the same for **Pad Thai Pilot**. *"Back to eight trucks, and it told me both times."*
 
 ## Lab B · Task 2 — 15 minutes
 
