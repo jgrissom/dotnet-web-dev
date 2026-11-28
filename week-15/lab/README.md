@@ -166,6 +166,9 @@ dotnet test Cryptids.Checks
 
 **Check:** `Check2_AConfirmationSurvivesTheRedirect`
 
+> [!IMPORTANT]
+> **Task 2 has two halves, and check 2 tests both.** First, the archive's three writes, in `CryptidsController`: the same moves as the demo. Then the public report page, `/Sightings/Create`, in `SightingsController`, which the demo never touched. Its POST only knows the creature's id, so it has to look the name up. Check 2 stays red until a visitor's report names the creature.
+
 **In `Views/Shared/_Layout.cshtml`**, just above `@RenderBody()`:
 
 ```cshtml
