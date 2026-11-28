@@ -108,7 +108,6 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
   }
   ```
 - [ ] **Say what they are:** *"One line that sets the message, and a green box that shows it if there is one."*
-- [ ] **Ask before the click — the answers are week 4 and week 6:** *"Week 4 said ViewData lasts for one request. Week 6 said a redirect makes the browser send a second request. So will I see the message?"* Take answers
 - [ ] **Swipe to the browser.** **＋ Add a truck**: **Name** `Pad Thai Pilot`, **Cuisine** `Thai`, **City** `Racine`, **Rating** `4`. Submit. 🎯 **The truck is there. The message isn't.**
 
 ### A second request *(slide 2)*
