@@ -171,11 +171,14 @@ dotnet test Cryptids.Checks
 ```cshtml
             @if (TempData["Message"] != null)
             {
-                <div class="alert alert-success" role="alert">@TempData["Message"]</div>
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["Message"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
             }
 ```
 
-In the layout, every page can show one.
+In the layout, every page can show one. **The × closes it:** `data-bs-dismiss` is Bootstrap's, and the Bootstrap script the layout already loads does the closing. None of it is your JavaScript.
 
 **In `Controllers/CryptidsController.cs`**, each of the three writes sets a message, just before it redirects. Use the creature's name, and use your own words if you like:
 

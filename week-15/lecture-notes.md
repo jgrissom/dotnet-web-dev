@@ -45,9 +45,14 @@ return RedirectToAction(nameof(Index));
 ```cshtml
             @if (TempData["Message"] != null)
             {
-                <div class="alert alert-success" role="alert">@TempData["Message"]</div>
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["Message"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
             }
 ```
+
+**The × is Bootstrap's.** `alert-dismissible` makes room for it, and `data-bs-dismiss="alert"` on the button lets the Bootstrap script the layout already loads close the box. A reload clears it too, because `TempData` was read once.
 
 | | Lives for | Survives a redirect? |
 |---|---|---|
