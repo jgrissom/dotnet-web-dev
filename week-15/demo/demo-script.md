@@ -87,7 +87,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 
 - [ ] *"Tonight the lab comes in six short blocks. After each part of my demo, you do the same kind of thing to your Registry, plus one thing I did not show. Each block but the last ends at a note that says In class, stop here."*
 - [ ] *"The first block is setup and task 1. There is no database drop tonight. This starter has the same migrations as last week's, so your database, your account and your curator role are all still there. You run update, it applies nothing, and you sign in."*
-- [ ] *"If your secrets are gone, because you are on a frozen lab PC, task 1 has both commands. Tonight's in-class target is all five checks."*
+- [ ] *"If your secrets are gone, because you are on a frozen lab PC, task 1 has both commands. Tonight's in-class target is all six checks."*
 - [ ] 👀 **Watch for:** `There is already an object named 'Cryptids'` on `database update` — they never ran week 12's lab, so their database has their own week-11 migrations; the callout in task 1 is for them. `The ConnectionString property has not been initialized` before `Now listening on:` — the secret is gone; set it again. No **＋ Open a new file** after signing in — `Admin:Email` is missing or holds a different email. `Could not find a MSBuild project file` — terminal 1 or 2 never ran `cd Cryptids.Web`
 - [ ] **Stop:** the note after **Task 1 in full**. Where they should be: `dotnet test` prints **`Passed: 1`**, the app is running in terminal 1, and they are signed in as their curator
 
@@ -657,7 +657,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 - [ ] ⚠️ *"Then the one I did not show. Your home page has a query of its own, the featured creature. It moves into the same service, so one service has two callers. And when that is done, HomeController has no reason to hold the context at all, so it stops asking for it."*
 - [ ] *"Terminal 1 will tell you to press Ctrl+R, or ask to restart. Do what it says, and answer a."*
 - [ ] 👀 **Watch for:** every check red at once — `Unable to resolve service`: the `AddScoped` line is missing or below `builder.Build()`. `Press "Ctrl + R" to restart.` ignored — the edit to `Program.cs` isn't live until they press it. `The type or namespace name 'CryptidListViewModel' could not be found` in the service — the `using`. Check 5 saying `HomeController` still asks for the context — remove the field, the parameter and the two usings. **Sweep the room here** — this is tonight's in-class target
-- [ ] **Stop:** the note after **Task 5 in full**. Where they should be: **`Passed: 5`** — all five, tonight's in-class target
+- [ ] **Stop:** the note after **Task 5 in full**. Where they should be: **`Passed: 5`**. Check 6 is the last block's
 
 ## 6 · How long one lasts *(slide 7)*
 
@@ -677,11 +677,12 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
   ```
   The terminal restarts, because it was waiting for that file. Reload `/Trucks` to show it
 
-## Lab F · Catch up, or the stretch — 25 minutes
+## Lab F · Task 6, then the stretch — 25 minutes
 
-- [ ] *"This is the last block, and it has no stop. If any of your checks are red, finish those first. If you are at five, the stretch adds a sort order to the Registry, and it goes through everything tonight: a parameter, the service, the form and the page links."*
-- [ ] *"The stretch has no check and no points. Tonight's in-class target was all five checks. Anything still red is yours to finish if you want to; nothing is collected."*
-- [ ] 👀 **Watch for:** anyone still red on check 5 — have them read its message first; it names the one thing missing
+- [ ] *"This is the last block, and it has no stop. Task 6 is one I have not shown you. Two changes in the Registry never redirect: closing a file from the list, and filing a report from a creature's page. Both go through the API, so TempData cannot help them. Task 6 gives them a toast: a small message in the corner that a script shows, and that hides itself."*
+- [ ] *"The README has every line of it. The function has to be called showToast, because check 6 looks for that name. Tonight's in-class target is all six checks."*
+- [ ] *"If you are at six, the stretch adds a sort order to the Registry, and it goes through everything tonight: a parameter, the service, the form and the page links. It has no check and no points."*
+- [ ] 👀 **Watch for:** `showToast is not defined` in the console — it isn't in `site.js`, or it's spelled differently there. `Cannot read properties of null (reading 'querySelector')` — no `id="toast"` on the page, usually because the block went into a view instead of `_Layout.cshtml`. Anyone still red on check 5 — have them read its message first; it names the one thing missing
 - [ ] 👀 **Stretch:** the sort lost on page 2 — the third `asp-route`. `CS0535` on `CryptidService` — the interface changed and the class didn't yet; every caller changes when the signature does, which is the moment to say so
 - [ ] **No stop.** This block takes whatever time is left before the wrap-up. Anyone finished: the stretch, **🚀 Done early?** at the bottom of the README, or help a classmate
 

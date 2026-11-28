@@ -48,9 +48,9 @@ By the end of this session, students can:
 | 2:02 | 15 min | **Lab D · Task 4**. Numbered links with a `for` loop, carrying **two** parameters. **Stop at `Passed: 4`.** |
 | 2:17 | 10 min | **☕ Break** |
 | 2:27 | 18 min | **Where `_context` comes from** *(slides 5–6, demo §5)*. The action has grown. `ITruckService`, `TruckService`, the constructor: ⚠️ **the first restart prompt, answer `a`**. 🎯 `Unable to resolve service`. Slide 5. `AddScoped`. Then one line swaps in `EmptyTruckService`, and back. Slide 6. |
-| 2:45 | 15 min | **Lab E · Task 5**. The service, and then `HomeController` uses it too and **loses its context**. **Stop at `Passed: 5`** — all five, the in-class target. |
+| 2:45 | 15 min | **Lab E · Task 5**. The service, and then `HomeController` uses it too and **loses its context**. **Stop at `Passed: 5`.** |
 | 3:00 | 10 min | **How long one lasts** *(slide 7, demo §6)*. `AddSingleton`: the app won't start, and the message says why. Back to `AddScoped`. Slide 7: the three lifetimes, and why the seeder needs `CreateScope`. |
-| 3:10 | 25 min | **Lab F · Catch up, or the stretch** *(no check)*. Anyone red finishes; anyone at five adds a sort order. **No stop.** |
+| 3:10 | 25 min | **Lab F · Task 6, then the stretch** *(no demo before it)*. A toast after the two changes a script makes: closing a file and filing a report. `showToast` in `site.js`, the toast in `_Layout`. `Passed: 6` is the in-class target; anyone at six adds a sort order. **No stop.** |
 | 3:35 | 10 min | **Wrap-up** *(slide 8, demo §7)*. Five rows, one sentence each. **No homework**: the same four moves are an optional stretch, worth no points. Say what its self-check can't see — **the message and the service**. |
 
 > [!NOTE]
