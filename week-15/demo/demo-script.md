@@ -118,6 +118,20 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 - [ ] **Swipe to the browser.** **＋ Add a truck**: **Name** `Bangkok Bites`, **Cuisine** `Thai`, **City** `Racine`, **Rating** `4`. Submit. 🎯 **`Bangkok Bites is on the street.`**
 - [ ] **Reload the page.** 🎯 **The message is gone.** *"It was read once, so it was removed. That is what you want from a message: it should not still be there tomorrow."*
 
+### A way to close it
+
+- [ ] **Swipe to the editor.** Say the goal: *"Reloading is one way to make the box go away. A visitor should not have to. I want an x on the box that closes it."* `Views/Shared/_Layout.cshtml` — select the `@if` block you pasted, all four lines, and paste over it:
+  ```cshtml
+  @if (TempData["Message"] != null)
+  {
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+          @TempData["Message"]
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+  }
+  ```
+- [ ] **Say what it is:** *"Two new classes on the box, and a button inside it. The data-bs-dismiss on the button is Bootstrap's. Bootstrap's script is already on every page, from the layout, and it closes the box when the button is clicked. None of this is my JavaScript."* The next message, from Delete in **Every write**, has the x
+
 ### Every write
 
 - [ ] **Swipe to the editor.** Say the goal: *"Edit and Delete get the same line, with their own words."* In the **POST `Edit`**, just below `await _context.SaveChangesAsync();` inside the `try`:
@@ -129,7 +143,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
   TempData["Message"] = $"{truck.Name} is off the street.";
   ```
 - [ ] **Say what they are:** *"A message on the other two writes, in their own words. Delete sets it inside the if that checks the truck was found, so the message only appears when a truck was really removed."*
-- [ ] **Swipe to the browser.** Open **Bangkok Bites**, **🗑️ Remove this truck**, confirm: `Bangkok Bites is off the street.` Do the same for **Pad Thai Pilot**. *"Back to eight trucks, and it told me both times."*
+- [ ] **Swipe to the browser.** Open **Bangkok Bites**, **🗑️ Remove this truck**, confirm: `Bangkok Bites is off the street.` Click the box's **×**. 🎯 It closes, and the address bar stays the same. *"The x closes it, and the page stays where it is."* Do the same for **Pad Thai Pilot**. *"Back to eight trucks, and it told me both times."*
 
 ## Lab B · Task 2 — 15 minutes
 
