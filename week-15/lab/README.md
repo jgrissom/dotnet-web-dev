@@ -310,7 +310,7 @@ public class CryptidListViewModel
 }
 ```
 
-**In `Controllers/CryptidsController.cs`**, add `using Cryptids.Web.ViewModels;` at the top: the demo's controller already had it, and yours doesn't. Then `Index` takes the two values. Build it the way the demo built its query: start with `.Include(c => c.Sightings).AsQueryable()`, add a `Where` for each box that was filled in, and run it once at `ToList`, sorted by name. Two things are different from the demo:
+**In `Controllers/CryptidsController.cs`**, add `using Cryptids.Web.ViewModels;` at the top: the demo's controller already had it, and yours doesn't. Then `Index` gets two parameters, `string? search` and `string? status`. They have the same names as the form's box and dropdown, so model binding fills them in from the address bar. Build it the way the demo built its query: start with `.Include(c => c.Sightings).AsQueryable()`, add a `Where` for each box that was filled in, and run it once at `ToList`, sorted by name. Two things are different from the demo:
 
 - **Search three columns:** `Name`, `Region` and `LatinName`. **`LatinName` is nullable**, so the compiler warns you (`CS8602`) until you check it isn't null first. That's a warning, not a crash: in the database a `NULL` simply doesn't match. Clear it anyway.
 - **The dropdown's values aren't column values.** `status` is the word `unconfirmed` or `debunked`, or nothing. `IsDebunked` is a `bool`. Your `if` turns one into the other.
