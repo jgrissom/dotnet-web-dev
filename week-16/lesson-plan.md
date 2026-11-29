@@ -26,7 +26,7 @@
 |------|----------|---------|
 | 0:00 | 5 min | **Opening** *(demo §1)*. How the night runs, and the order. |
 | 0:05 | 210 min | **Presentations** *(demo §2)*. About ten minutes each, changeover included. |
-| 3:35 | 10 min | **Close** *(demo §3)*. What to do with their Azure app, then everyone goes home. |
+| 3:35 | 10 min | **Close** *(demo §3)*. Their app is theirs to keep, then everyone goes home. |
 
 > [!NOTE]
 > **The table sums to 225 minutes, and the presentations row is the most a full room could use**: ten minutes each fills it at about twenty students. **A smaller room finishes early, goes straight to the close, and leaves.** The close happens whenever the last presentation ends, not at 3:35.
@@ -52,7 +52,6 @@ Print one, and fill in a row as each student finishes. **10 points per part**; a
 - **Keep to about ten minutes.** Give a one-minute warning at nine.
 - **Grading happens on paper, during the night**, and goes into Canvas's `Final Presentation` rubric afterwards. Nothing is machine-checked.
 - **They present the deployed site**, as week 14 told them to. An admin feature needs their admin account, so they sign in during their ten minutes, or before their turn.
-- **Week 3 told them the Azure cleanup happens in week 16.** The close says how, and says to wait until the final grade is in, because grading visits the live site. Nobody deletes anything in class.
 
 ## What could go wrong
 

@@ -216,7 +216,7 @@ az webapp up --name cg-web-XX1234 --sku F1 --os-type Linux \
 > Run it from *inside* the web project folder (`FirstFlight.Web/`, not the solution folder) — `az webapp up` ships the folder it's standing in. Deploying the solution root is the #1 failure tonight.
 
 > [!WARNING]
-> Keep apps deployed until grades post — the grader visits the live URL. Week 16 shows how to delete them, once your final grade is in.
+> Keep apps deployed until grades post — the grader visits the live URL. After that they're yours to keep.
 
 ## Wrap-up (10 min)
 

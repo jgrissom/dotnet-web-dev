@@ -89,7 +89,7 @@ az webapp up --name ff-web-XX1234 --sku F1 --os-type Linux \
 It remembers the app and just ships the new build. That's the whole update story.
 
 > [!WARNING]
-> **Leave the app deployed until grades post** — grading visits your live URL. Week 16 shows how to delete it once your final grade is in, or you can keep it: on the free tier it costs you nothing.
+> **Leave the app deployed until grades post** — grading visits your live URL. After that it's yours to keep: on the free tier it costs you nothing.
 
 ## 🆘 If it goes sideways
 

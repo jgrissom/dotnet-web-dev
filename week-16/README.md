@@ -26,21 +26,9 @@ The last night of the course. **Each student presents their semester project, li
 
 **About ten minutes each**: around seven to present, and a few for questions from your instructor. Your instructor calls the order.
 
-## After your final grade is in
+## After the course
 
-Your Azure app is yours. **On the free tier it costs nothing, so you can leave it running** as something to show people. To delete it, wait until your final grade is in Canvas, since the grade is checked against the live site. Then list your apps and the resource group each one is in:
-
-```bash
-az webapp list --query "[].{app:name, group:resourceGroup}" -o table
-```
-
-and delete a group:
-
-```bash
-az group delete --name <YOUR-RESOURCE-GROUP>
-```
-
-⚠️ **That deletes everything in the group**, which may be more than one week's app. Read the list first. Your database is on the college's server, not in Azure, so this doesn't touch it.
+**Your app is yours.** On the free tier it costs nothing, so you can leave it running as something to show people. Keep it deployed at least until your final grade is in: the grade is checked against the live site.
 
 ## 📋 Before class, don't forget
 

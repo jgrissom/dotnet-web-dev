@@ -44,7 +44,6 @@ Tonight there is nothing to type. Each student presents the app they started in 
 
 ## 3 · Close
 
-- [ ] *"That is everyone. Your app is yours to keep. On the free tier it costs nothing, so you can leave it running."*
-- [ ] *"If you want to delete it, wait until your final grade is in Canvas, because the grade is checked against the live site. The week 16 page has the two commands."*
+- [ ] *"That is everyone. Your app is yours to keep. On the free tier it costs nothing, so you can leave it running. Keep it up at least until your final grade is in, because the grade is checked against the live site."*
 - [ ] *"Grades go into Canvas. Thank you."*
 - [ ] **Then the class ends.** After everyone leaves, put the grading sheet's totals into Canvas's `Final Presentation` rubric
