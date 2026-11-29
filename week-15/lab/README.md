@@ -92,7 +92,7 @@ Cryptids.Web/
 |---|-------|------------|
 | 1 | *(check 1 is already green)* | Check your secrets, let `dotnet ef database update` confirm there's nothing to do, start the app and **sign in as yourself**. **No drop tonight.** **[Task 1 in full ↓](#task-1-in-full)** |
 | 2 | `AConfirmationSurvivesTheRedirect` | **A message after every change** — the archive's three writes, and the public report form. **[Task 2 in full ↓](#task-2-in-full)** |
-| 3 | `TheArchiveCanBeSearched` | **Sixty creatures from one insert**, then **a search box and a status filter**, in the address bar. **[Task 3 in full ↓](#task-3-in-full)** |
+| 3 | `TheArchiveCanBeSearched` | **Twenty-four creatures from one insert**, then **a search box and a status filter**, in the address bar. **[Task 3 in full ↓](#task-3-in-full)** |
 | 4 | `TheListComesInPages` | **Three to a page**, with a numbered link for each page. **[Task 4 in full ↓](#task-4-in-full)** |
 | 5 | `TheQueriesLiveInAService` | **A service** both controllers ask for. **[Task 5 in full ↓](#task-5-in-full)** |
 | 6 | `AChangeWithoutAReloadSaysSoToo` | **A toast when a script changes something** — closing a file and filing a report say so too. **[Task 6 in full ↓](#task-6-in-full)** |
@@ -229,12 +229,12 @@ dotnet test Cryptids.Checks
 
 **Check:** `Check3_TheArchiveCanBeSearched`
 
-**First, give the Registry sixty creatures.** Six fit on one screen, so a search and pages would change nothing you can see. This is the same move as the demo's 800 trucks. Open the **mssql panel** and start a new query on the school server. Paste this, change the ✏️ line to the `Database=` name from your connection string, and run it **once**:
+**First, give the Registry twenty-four creatures.** Six fit on one screen, so a search and pages would change nothing you can see. This is the same move as the demo's 800 trucks. Open the **mssql panel** and start a new query on the school server. Paste this, change the ✏️ line to the `Database=` name from your connection string, and run it **once**:
 
 ```sql
 USE [Cryptids_<COURSE-NUMBER>_<YOUR-INITIALS>];  -- ✏️ the Database= name from your connection string
 
--- Week 15: 54 made-up creatures, so the Registry has 60. None has a plate,
+-- Week 15: 18 made-up creatures, so the Registry has 24. None has a plate,
 -- so each card shows the "artist unknown" image.
 INSERT INTO Cryptids (Name, Region, FirstSighting, IsDebunked, LatinName, ImageUrl)
 SELECT a.Word + ' ' + c.Creature,
@@ -243,25 +243,21 @@ SELECT a.Word + ' ' + c.Creature,
        CASE WHEN (a.N + c.N) % 3 = 0 THEN 1 ELSE 0 END,
        CASE WHEN (a.N + c.N) % 4 = 0 THEN NULL ELSE c.Genus + ' ' + a.Epithet END,
        NULL
-FROM (VALUES (1, 'Lesser', 'minor'), (2, 'Greater', 'major'), (3, 'Pale', 'pallidus'),
-             (4, 'Howling', 'ululans'), (5, 'Northern', 'borealis'), (6, 'Spotted', 'maculatus'))
+FROM (VALUES (1, 'Lesser', 'minor'), (2, 'Greater', 'major'), (3, 'Pale', 'pallidus'))
      AS a(N, Word, Epithet)
 CROSS JOIN (VALUES (1, 'Marsh Hound', 'Horicon Marsh, Wisconsin', 'Canis'),
                    (2, 'Lake Serpent', 'Lake Winnebago, Wisconsin', 'Serpens'),
                    (3, 'Ridge Walker', 'Baraboo Hills, Wisconsin', 'Ambulator'),
                    (4, 'Fog Cat', 'Door County, Wisconsin', 'Felis'),
                    (5, 'River Imp', 'Wisconsin Dells', 'Daemonculus'),
-                   (6, 'Pine Wolf', 'Nicolet Forest, Wisconsin', 'Lupus'),
-                   (7, 'Cave Crawler', 'Cave of the Mounds, Wisconsin', 'Reptator'),
-                   (8, 'Dune Strider', 'Sleeping Bear Dunes, Michigan', 'Gradior'),
-                   (9, 'Bog Lantern', 'Cedarburg Bog, Wisconsin', 'Lucerna'))
+                   (6, 'Pine Wolf', 'Nicolet Forest, Wisconsin', 'Lupus'))
      AS c(N, Creature, Region, Genus);
 ```
 
-The Messages tab says **`54 rows affected`**. Reload `/Cryptids`: **`60 creatures on file.`**, and a long scroll. Your home page's featured creature is now usually one of the new ones.
+The Messages tab says **`18 rows affected`**. Reload `/Cryptids`: **`24 creatures on file.`**, and a page you have to scroll. Your home page's featured creature is now usually one of the new ones.
 
 > [!NOTE]
-> **The checks still count six, and that's correct.** They run on their own in-memory database, seeded from your `HasData`, and never see this insert. So from here on a check's message talks about 6 creatures while your browser shows 60. Both are right.
+> **The checks still count six, and that's correct.** They run on their own in-memory database, seeded from your `HasData`, and never see this insert. So from here on a check's message talks about 6 creatures while your browser shows 24. Both are right.
 
 **The page needs more than a list now, so it gets a ViewModel.** Create `ViewModels/CryptidListViewModel.cs`:
 
@@ -357,7 +353,7 @@ public class CryptidListViewModel
 > [!TIP]
 > **The page shows a `500` between edits.** While the action and the view disagree about the model, you get `The model item passed into the ViewDataDictionary is of type …`. Finish both, then reload.
 
-**See it work.** Search `hodag`, and read the address bar: `/Cryptids?search=hodag&status=`. Bookmark it if you like; it's only a URL. Search a Latin name. Pick **Debunked**: 20 of the 60. Then pick **Debunked** and search `hodag`, then `mothman`: The Hodag, then nothing, because Mothman isn't debunked. The two `Where`s add up.
+**See it work.** Search `hodag`, and read the address bar: `/Cryptids?search=hodag&status=`. Bookmark it if you like; it's only a URL. Search a Latin name. Pick **Debunked**: 8 of the 24. Then pick **Debunked** and search `hodag`, then `mothman`: The Hodag, then nothing, because Mothman isn't debunked. The two `Where`s add up.
 
 **Run the checks, in terminal 3:**
 
@@ -365,7 +361,7 @@ public class CryptidListViewModel
 dotnet test Cryptids.Checks
 ```
 
-**`Passed: 3`** — checks 1 to 3. Check 4's message says `/Cryptids` lists 6 creatures, the checks' six, not your sixty. That's correct: task 4 cuts it to three.
+**`Passed: 3`** — checks 1 to 3. Check 4's message says `/Cryptids` lists 6 creatures, the checks' six, not your twenty-four. That's correct: task 4 cuts it to three.
 
 > [!NOTE]
 > **In class, stop here.** Task 4 comes after the next part of the demo. Checks 4 to 6 are still red, and that's expected. Finished early? Add a line under the `<h1>` that says what's being searched for, only when something is. Or help a classmate whose search does nothing: the input's `name` has to match the action's parameter. Working at home? Carry straight on.
@@ -374,7 +370,7 @@ dotnet test Cryptids.Checks
 
 **Check:** `Check4_TheListComesInPages`
 
-**Three to a page**, not the demo's twelve: the checks' six creatures have to make two pages. Your sixty make twenty in the browser.
+**Three to a page**, not the demo's twelve: the checks' six creatures have to make two pages. Your twenty-four make eight in the browser.
 
 **The ViewModel gets three numbers** — `ViewModels/CryptidListViewModel.cs`, the whole file:
 
@@ -484,7 +480,7 @@ public class CryptidListViewModel
 
 </details>
 
-**See it work,** after `Ctrl+R` if you haven't pressed it since the ViewModel changed. Page 1 is Bigfoot, Chupacabra and Greater Bog Lantern, above twenty numbered links. Click **2**. Pick **Unconfirmed** and search `e`: `38 creatures on file.`, thirteen links. Click **2**, and read the address bar. Then type `/Cryptids?page=99` and `/Cryptids?page=0`: pages 20 and 1, the nearest real ones, and no error.
+**See it work,** after `Ctrl+R` if you haven't pressed it since the ViewModel changed. Page 1 is Bigfoot, Chupacabra and Greater Fog Cat, above eight numbered links. Click **2**. Pick **Unconfirmed** and search `e`: `16 creatures on file.`, six links. Click **2**, and read the address bar. Then type `/Cryptids?page=99` and `/Cryptids?page=0`: pages 8 and 1, the nearest real ones, and no error.
 
 **Run the checks, in terminal 3:**
 
@@ -741,14 +737,13 @@ Keep `Name` as a tiebreaker if you like, with `ThenBy`. **Notice what changed wh
 - **`The name 'name' does not exist in the current context`** in `SightingsController.cs` — the lookup has to come before the `TempData` line.
 - **`The model item passed into the ViewDataDictionary is of type …`** — the action and the view disagree about the model. Finish both. [Task 3 in full ↑](#task-3-in-full)
 - **The insert says `Database 'Cryptids_…' does not exist`** — the ✏️ `USE` line doesn't match the `Database=` name in your connection string (`dotnet user-secrets list` in terminal 2 shows it). Nothing was added. No connection in the mssql panel at all? Add one the way [week 7's Setup](../../week-07/lab/README.md#setup) did: the server only, the database field blank. [Task 3 in full ↑](#task-3-in-full)
-- **`114 creatures on file`, or more if you've filed some** — the insert ran twice. Run this, with the same ✏️ name, then the insert once more. It deletes only the made-up creatures, every copy; the six you started with and anything you filed stay:
+- **`42 creatures on file`, or more if you've filed some** — the insert ran twice. Run this, with the same ✏️ name, then the insert once more. It deletes only the made-up creatures, every copy; the six you started with and anything you filed stay:
   ```sql
   USE [Cryptids_<COURSE-NUMBER>_<YOUR-INITIALS>];  -- ✏️ the same name as before
 
   DELETE FROM Cryptids
   WHERE Region IN ('Horicon Marsh, Wisconsin', 'Lake Winnebago, Wisconsin', 'Baraboo Hills, Wisconsin',
-                   'Door County, Wisconsin', 'Wisconsin Dells', 'Nicolet Forest, Wisconsin',
-                   'Cave of the Mounds, Wisconsin', 'Sleeping Bear Dunes, Michigan', 'Cedarburg Bog, Wisconsin')
+                   'Door County, Wisconsin', 'Wisconsin Dells', 'Nicolet Forest, Wisconsin')
     AND ImageUrl IS NULL;
   ```
 - **The search box does nothing** — the input's `name` and the action's parameter have to match: `search` and `search`.
