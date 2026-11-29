@@ -751,6 +751,7 @@ Keep `Name` as a tiebreaker if you like, with `ThenBy`. **Notice what changed wh
 - **A `500` over code you're sure is right** — terminal 1 may be asking `Do you want to restart your app?`. Answer `a`. If it says `Press "Ctrl + R" to restart.`, press it.
 - **Your edit isn't showing up** — a compile error under `dotnet watch` can be silent: the app keeps serving the last good build. Run `dotnet test Cryptids.Checks` in terminal 3, which prints the file and line.
 - **No toast, and the console says `showToast is not defined`** — it isn't in `wwwroot/js/site.js`, or it's spelled differently there. [Task 5 in full ↑](#task-5-in-full)
+- **Check 5 passes, but File it reloads the page and your typing lands in the address bar** (`?cryptidId=2&witness=…`) — the report was never sent, because the browser got an empty copy of `report.js` from the running app. Your file is fine. `Ctrl+R` in terminal 1, wait for `Now listening on:`, then reload the page. [Task 5 in full ↑](#task-5-in-full)
 - **No toast, and the console says `Cannot read properties of null (reading 'querySelector')`** — the page has no `id="toast"`. The block goes in `_Layout.cshtml`, not one view.
 - **"Could not find a MSBuild project file"** — that terminal is standing in `CryptidsPolish`, which holds two projects. `dotnet watch`, `dotnet ef` and `dotnet user-secrets` need one: run `cd Cryptids.Web` in terminals 1 and 2.
 
