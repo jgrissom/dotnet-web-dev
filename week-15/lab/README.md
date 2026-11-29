@@ -451,7 +451,11 @@ public class CryptidListViewModel
 
 </details>
 
-**In `Views/Cryptids/Index.cshtml`**, the count line reads `Model.TotalCount`, so it still says 6 on a page of three.
+**In `Views/Cryptids/Index.cshtml`**, change the count line under the `<h1>`. It counts `Model.Cryptids`, which is now one page of three. Replace it with this, which counts everything that matched:
+
+```cshtml
+<p class="text-muted">@Model.TotalCount creature@(Model.TotalCount == 1 ? "" : "s") on file.</p>
+```
 
 > [!IMPORTANT]
 > **Press `Ctrl+R` in terminal 1 once this view is saved, before you reload.** You added properties to the ViewModel and a view now reads them. Hot reload can print `Hot reload succeeded` and then answer every page with a 500: `Token 2000000 is not valid in the scope of module`. Your code is fine, and a restart clears it.
