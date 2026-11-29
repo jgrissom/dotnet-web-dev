@@ -54,7 +54,8 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
   ```
   Seven migrations replay. **No new migration tonight:** nothing in the model changes
 - [ ] **Rehearse the whole script once in a separate copy.** Stop the rehearsal's `dotnet watch` when you're done — both copies use the same port
-- [ ] 🚨 **Then rebuild the database again** — drop and update. A separate *copy* is not a separate database: your rehearsal left Noodle Nomad on the street and Ada registered, and §4's page counts come from exactly eight trucks. **Last thing before class, always: drop, update**
+- [ ] 🚨 **Then rebuild the database again** — drop and update. A separate *copy* is not a separate database: your rehearsal left Noodle Nomad, §3's 792 trucks and Ada behind, and every count from §3 on assumes the insert lands on exactly eight trucks. **Last thing before class, always: drop, update**
+- [ ] **mssql extension** signed in, saved connection to Curbside's database tested, panel closed. It has **one** appearance tonight: §3's insert of 792 trucks
 - [ ] Run it, same terminal:
   ```bash
   dotnet watch
@@ -70,7 +71,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 > [!NOTE]
 > **🖥️ On screen, at curtain**
 >
-> - **VS Code** — left half, `instructor/week-15/Curbside` open, one integrated terminal running `dotnet watch`
+> - **VS Code** — left half, `instructor/week-15/Curbside` open, one integrated terminal running `dotnet watch`, and the mssql panel signed in but closed
 > - **Browser** — right half, two tabs: `/` (Curbside's front page, **signed in as Ada**) and `/Trucks`
 
 ## 1 · The silent save *(slide 1)*
@@ -156,9 +157,44 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 
 ## 3 · Search and a filter *(slide 3)*
 
+### Eight hundred trucks
+
+- [ ] **Swipe to the browser**, `/Trucks`. Say the goal: *"Eight trucks on the street, and I can read every card. A real site would have hundreds. So before I build anything, I am giving Curbside eight hundred."*
+- [ ] **Swipe to the editor** and open the **mssql panel**: a new query on Curbside's database. Say what it does before you paste: *"This is one insert. Twenty-four words, like Rolling and Smoky, times thirty-three foods, like Taco and Brat. Every pairing becomes a truck, and that is seven hundred ninety-two made-up trucks."* Paste it and run it:
+  ```sql
+  -- Week 15: 792 made-up trucks, so Curbside has 800. Every name is two words, and none is Korean.
+  -- The rebuild in §0 drops the database, which takes them away again.
+  INSERT INTO Trucks (Name, Cuisine, City, Rating, IsOpenLate, Slogan)
+  SELECT a.Word + ' ' + f.Food,
+         f.Cuisine,
+         CHOOSE((a.N + f.N) % 6 + 1, 'Madison', 'Green Bay', 'Milwaukee', 'Stevens Point', 'Eau Claire', 'Waukesha'),
+         3.0 + ((a.N * 7 + f.N) % 21) / 10.0,
+         CASE WHEN (a.N + f.N) % 3 = 0 THEN 1 ELSE 0 END,
+         NULL
+  FROM (VALUES (1, 'Rolling'), (2, 'Roadside'), (3, 'Hungry'), (4, 'Midnight'), (5, 'Lakeside'), (6, 'Northwoods'),
+               (7, 'Golden'), (8, 'Smoky'), (9, 'Prairie'), (10, 'Harbor'), (11, 'Badger'), (12, 'Little'),
+               (13, 'Big Sky'), (14, 'Sunny'), (15, 'Corner'), (16, 'Downtown'), (17, 'Fireside'), (18, 'Lucky'),
+               (19, 'Happy'), (20, 'Wandering'), (21, 'Brick Street'), (22, 'Maple'), (23, 'Riverside'), (24, 'Copper'))
+       AS a(N, Word)
+  CROSS JOIN (VALUES (1, 'Taco', 'Mexican'), (2, 'Burrito', 'Mexican'), (3, 'Tamale', 'Mexican'),
+                     (4, 'Brat', 'German'), (5, 'Pretzel', 'German'), (6, 'Pierogi', 'Polish'),
+                     (7, 'Kielbasa', 'Polish'), (8, 'Gyro', 'Greek'), (9, 'Falafel', 'Mediterranean'),
+                     (10, 'Kebab', 'Mediterranean'), (11, 'Burger', 'Burgers'), (12, 'Slider', 'Burgers'),
+                     (13, 'Noodle', 'Thai'), (14, 'Curry', 'Indian'), (15, 'Samosa', 'Indian'),
+                     (16, 'Pho', 'Vietnamese'), (17, 'Banh Mi', 'Vietnamese'), (18, 'Dumpling', 'Chinese'),
+                     (19, 'Bao', 'Chinese'), (20, 'Pizza', 'Pizza'), (21, 'Calzone', 'Italian'),
+                     (22, 'Brisket', 'BBQ'), (23, 'Rib', 'BBQ'), (24, 'Wing', 'Comfort'),
+                     (25, 'Curd', 'Comfort'), (26, 'Fish Fry', 'Comfort'), (27, 'Biscuit', 'Breakfast'),
+                     (28, 'Waffle', 'Breakfast'), (29, 'Donut', 'Dessert'), (30, 'Crepe', 'Dessert'),
+                     (31, 'Kringle', 'Dessert'), (32, 'Empanada', 'Latin'), (33, 'Arepa', 'Latin'))
+       AS f(N, Food, Cuisine);
+  ```
+  🎯 The Messages tab: **`792 rows affected`**
+- [ ] **Swipe to the browser**, reload `/Trucks`. 🎯 **`800 trucks on the street.`** Start scrolling, and keep going. *"Eight hundred cards, all on one page. If I want a taco in Milwaukee, I read every one of them."*
+
 ### The page's own model
 
-- [ ] In the editor — the deck stays down for the first part. Say the goal: *"Eight trucks is fine, and eight hundred is not. I want a search box and a dropdown of cities. The page now needs more than a list of trucks: it needs what was searched for, so the box can show it. A page that needs several things gets a ViewModel, the same as week 9."* Create `ViewModels/TruckListViewModel.cs` and paste:
+- [ ] **Swipe to the editor** — the deck stays down for the first part. Say the goal: *"I want a search box and a dropdown of cities. The page now needs more than a list of trucks: it needs what was searched for, so the box can show it. A page that needs several things gets a ViewModel, the same as week 9."* Create `ViewModels/TruckListViewModel.cs` and paste:
   ```csharp
   using Curbside.Models;
 
@@ -286,7 +322,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 - [ ] *"I typed korean in lowercase and the database said Korean. SQL Server ignores case by default, and that is the database's setting, not my code."*
 - [ ] 🎞️ **GO TO SLIDE 3** — *The address bar is the search* · *"Those are the same names. search in the address, search in the action. That is model binding, the same as question mark name equals Ada in week 3."*
 - [ ] Still on slide 3, the last line: *"A form that POSTs carries an antiforgery token, because it changes something. This form has no token, because a search changes nothing. So a visitor who is not signed in can use it, and I can bookmark this address or send it to someone."*
-- [ ] **Swipe to the browser.** Clear the box. Pick **Milwaukee** in the dropdown and press **Search**: Banh Mi Mobile and Taco Tornado. Then type `taco` in the box too, and **Search**: Taco Tornado. *"Both Wheres ran. Each one narrows what the last one left."*
+- [ ] **Swipe to the browser.** Clear the box. Pick **Milwaukee** in the dropdown and press **Search**: `134 trucks on the street.` Then type `taco` in the box too, and **Search**: `5 trucks on the street.`, Taco Tornado and four made-up ones. *"Eight hundred, then a hundred thirty-four, then five. Both Wheres ran. Each one narrows what the last one left."*
 - [ ] Type `zzz`, **Search**: *No trucks match that.* *"And a search with no answer says so."*
 
 ## Lab C · Task 3 — 17 minutes
@@ -372,7 +408,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
           });
       }
   ```
-- [ ] **Say what it is, with it on screen:** *"A new page parameter that starts at one. Everything above the Count line is what I already had. The Count runs first. Then the arithmetic, then Skip and Take. The double in that division matters, because in C# eight divided by three as whole numbers is two, and I need three pages. Math.Clamp keeps the page number between one and the last page, because anybody can type a page number into the address bar. On SQL Server, page zero would mean a negative offset, and the database refuses that."*
+- [ ] **Say what it is, with it on screen:** *"A new page parameter that starts at one. Everything above the Count line is what I already had. The Count runs first. Then the arithmetic, then Skip and Take. The double in that division matters, because in C# eight hundred divided by three as whole numbers is two hundred sixty-six, and the last two trucks need a page too. Math.Clamp keeps the page number between one and the last page, because anybody can type a page number into the address bar. On SQL Server, page zero would mean a negative offset, and the database refuses that."*
 - [ ] Say the goal: *"Last, the links. Previous and Next, and each one carries the search and the city."* `Views/Trucks/Index.cshtml` — select everything and paste:
   ```cshtml
   @model TruckListViewModel
@@ -476,11 +512,11 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 
 ### Walk it
 
-- [ ] **Swipe to the browser**, `/Trucks`. 🎯 **Three cards, `8 trucks on the street.`, `Page 1 of 3`.** Click **Next →**: `/Trucks?page=2`. Click **Next →**: page 3 has two cards. *"Eight trucks, three to a page, three pages, and the last one is short."*
-- [ ] Say what to look at: *"Every list is in name order now, because of the OrderBy."* Then type **`/Trucks?page=0`** into the address bar. Page 1. Then **`/Trucks?page=99`**. Page 3. *"Math.Clamp. Nobody gets an error for typing a number."*
-- [ ] Type `a` in the search box, **Search**. `Page 1 of 3`. Click **Next →**. 🎯 Point at the address bar: **`/Trucks?page=2&search=a`**. *"The link carried the search. Without asp-route-search on it, page 2 would be page 2 of everything, and the search would be gone with no warning."*
-- [ ] Go to **`/Trucks?page=2`** and click **Show the menu** under **Roll Models**. 🎯 `Kimchi Fries · Friday · $9.50` and `Bulgogi Bowl · Saturday · $12.00` under its card, and the address is still `/Trucks?page=2`. *"Last week's script does not care which page this is. It works on whatever cards the server drew."*
-  > 💡 **If someone asks about the add form on a paged list:** measured, an add on page 2 puts the new card on page 2 as a fourth card, and the count stays put. A reload files it on whatever page its name sorts to. It is week 14's lesson again: the script changes only the part of the page it touched.
+- [ ] **Swipe to the browser**, `/Trucks`. 🎯 **Three cards, `800 trucks on the street.`, `Page 1 of 267`.** Click **Next →**: `/Trucks?page=2`. Then type **`/Trucks?page=267`** into the address bar: two cards, Wandering Waffle and Wandering Wing. *"Eight hundred trucks, three to a page, two hundred sixty-seven pages, and the last one is short."*
+- [ ] Say what to look at: *"Every list is in name order now, because of the OrderBy."* Then type **`/Trucks?page=0`** into the address bar. Page 1. Then **`/Trucks?page=9999`**. `Page 267 of 267`. *"Math.Clamp. Nobody gets an error for typing a number."*
+- [ ] Type `a` in the search box, **Search**. `767 trucks on the street.`, `Page 1 of 256`. Click **Next →**. 🎯 Point at the address bar: **`/Trucks?page=2&search=a`**. *"The link carried the search. Without asp-route-search on it, page 2 would be page 2 of everything, and the search would be gone with no warning."*
+- [ ] Go to **`/Trucks?page=222`**: Roll Models is the middle card. Click **Show the menu** under it. 🎯 `Kimchi Fries · Friday · $9.50` and `Bulgogi Bowl · Saturday · $12.00` under its card, and the address is still `/Trucks?page=222`. *"Last week's script does not care which page this is. It works on whatever cards the server drew."*
+  > 💡 **If someone asks about the add form on a paged list:** measured, an add on page 222 puts the new card there as a fourth card, and the count stays put. A reload files it on whatever page its name sorts to. It is week 14's lesson again: the script changes only the part of the page it touched.
 
 ## Lab D · Task 4 — 15 minutes
 
@@ -617,7 +653,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
   builder.Services.AddScoped<ITruckService, TruckService>();
   ```
 - [ ] **Say what it is:** *"One line. When anything asks for an ITruckService, hand it a TruckService."* The terminal restarts by itself — that is the `a`
-- [ ] **Swipe to the browser**, reload. 🎯 **Three cards, `Page 1 of 3`.** *"The same page as before, from the same query. Index is one line now, and the query is called GetList."*
+- [ ] **Swipe to the browser**, reload. 🎯 **Three cards, `Page 1 of 267`.** *"The same page as before, from the same query. Index is one line now, and the query is called GetList."*
 
 ### One line changes *(slide 6)*
 

@@ -42,7 +42,7 @@ By the end of this session, students can:
 | 0:30 | 15 min | **A message that survives** *(slide 2, demo §2)*. `ViewData` in the POST, the block in `_Layout`: 🎯 **no message**. Slide 2: a redirect is a second request. `TempData`: the message, then reload, and it's gone. Edit and Delete get a line each. |
 | 0:45 | 15 min | **Lab B · Task 2**. All three writes, then the **public** report form, whose POST only has an id. **Stop at `Passed: 2`.** |
 | 1:00 | 10 min | **☕ Break** |
-| 1:10 | 18 min | **Search and a filter** *(slide 3, demo §3)*. `TruckListViewModel`, the form, the query built in stages. Search `korean`, watch the address bar. Slide 3: the address bar is the search. Pick a city; the two `Where`s add up. |
+| 1:10 | 18 min | **Search and a filter** *(slide 3, demo §3)*. An insert in the mssql panel takes Curbside to 800 trucks. `TruckListViewModel`, the form, the query built in stages. Search `korean`, watch the address bar. Slide 3: the address bar is the search. Pick a city; the two `Where`s add up. |
 | 1:28 | 17 min | **Lab C · Task 3**. A search across three columns, one nullable, and a status dropdown whose values aren't column values. **Stop at `Passed: 3`.** |
 | 1:45 | 17 min | **Pages** *(slide 4, demo §4)*. Slide 4 first: the arithmetic and the order. `Skip`, `Take`, `Count`, `Math.Clamp`. ⚠️ **Ctrl+R before the first reload.** 🎯 **Search, click Next: the address bar still holds the search**, because the link carries it. Say what it would do without `asp-route-search`. |
 | 2:02 | 15 min | **Lab D · Task 4**. Numbered links with a `for` loop, carrying **two** parameters. **Stop at `Passed: 4`.** |
