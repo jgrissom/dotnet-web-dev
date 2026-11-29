@@ -15,10 +15,10 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 > Lost your place? **The nearest 🎞️ above you is the slide that should be showing** — and every slide's footer names the section and beat of this sheet it belongs to, so you can go the other way too.
 
 > [!IMPORTANT]
-> **Tonight the lab comes in six short blocks, one after each part of the demo that it practices.** Each block has its own `## Lab` section below — what to say, what to watch for, and the README note it stops at. There is no lab slide.
+> **Tonight the lab comes in five short blocks, one after each part of the demo that it practices.** Each block has its own `## Lab` section below — what to say, what to watch for, and the README note it stops at. There is no lab slide.
 
 > [!IMPORTANT]
-> **Two things tonight get broken, and both are put back.** §5 swaps in `EmptyTruckService` and swaps it out, and §6 changes `AddScoped` to `AddSingleton` and changes it back. Everything else is forward. §2's missing message is the right code in the wrong place, and it gets replaced rather than undone.
+> **Nothing tonight is broken on purpose.** §2's missing message is the right code in the wrong place, and it gets replaced rather than undone. Everything else is forward.
 
 ## 0 · Before class
 
@@ -62,10 +62,9 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
   ```
 - [ ] **Register Ada.** Browse to `/Account/Register`: **Email** `ada@example.com`, **What should we call you?** `Ada`, `Curbside-2026` in **Password** and again in **Confirm password**
 - [ ] **Press Ctrl+R in the terminal, then sign out and back in as Ada.** The seeder hands the role out at startup, so it needs a restart after she registers, and her cookie needs a fresh sign-in after that. Check it: `/Trucks` shows **＋ Add a truck**
-- [ ] ⚠️ **Know the one prompt, and where it comes.** It is **not** in §2, §3 or §4: those edits never ask. *(§4 does need a Ctrl+R that you press yourself; the beat says when.)* It is in **§5, when the `TrucksController` edits are saved** — `ENC0004: Updating the modifiers of const field requires restarting the application`, then **`Do you want to restart your app? Yes (y) / No (n) / Always (a) / Never (v)`**. **Answer `a`.** After that, `watch` restarts by itself for every `Program.cs` edit. *(Measured on a pty-driven `dotnet watch`.)*
-- [ ] ⚠️ **Every restart tonight is Ctrl+R in the terminal, never Ctrl+C + `dotnet watch`.** *Always* belongs to the `watch` session; Ctrl+C ends it
+- [ ] ⚠️ **The one restart tonight is Ctrl+R in the terminal, never Ctrl+C + `dotnet watch`.** It comes in §4, and the beat says when
 - [ ] **Park two browser tabs**: `/` and `/Trucks`
-- [ ] **Say the no-typing line out loud in the first minute.** Tonight is watched, not typed along with: *"Nothing I type tonight is yours to type. Curbside is my app, and the Registry is yours. Your keyboard time is the lab blocks. There are six of them tonight."*
+- [ ] **Say the no-typing line out loud in the first minute.** Tonight is watched, not typed along with: *"Nothing I type tonight is yours to type. Curbside is my app, and the Registry is yours. Your keyboard time is the lab blocks. There are five of them tonight."*
 - [ ] Teaching profile on, notifications off, editor font sized for the back of the room and for a small laptop screen
 
 > [!NOTE]
@@ -76,7 +75,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 
 ## 1 · The silent save *(slide 1)*
 
-- [ ] 🎞️ **GO TO SLIDE 1** — *Week 15 — Polish* · it is still up from the gallery — talk to its list before you swipe away from it: *"Nothing tonight adds a table. The app you have works. Tonight it gets easier to use, and then easier to read. First, a message after every change. Then a search box and a filter, then pages. Then where underscore context comes from, which this course has not explained since it arrived in week 7. And last, how long a service lasts."*
+- [ ] 🎞️ **GO TO SLIDE 1** — *Week 15 — Polish* · it is still up from the gallery — talk to its list before you swipe away from it: *"Nothing tonight adds a table. The app you have works. Tonight it gets easier to use. First, a message after every change. Then a search box and a filter, then pages. And last, one I will not show you: when a script changes something and nothing redirects, the script says so itself."*
 
 ### Nothing says so
 
@@ -86,9 +85,9 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 
 ## Lab A · Setup and task 1 — 8 minutes
 
-- [ ] *"Tonight the lab comes in six short blocks. After each part of my demo, you do the same kind of thing to your Registry, plus one thing I did not show. Each block but the last ends at a note that says In class, stop here."*
+- [ ] *"Tonight the lab comes in five short blocks. After each part of my demo, you do the same kind of thing to your Registry, plus one thing I did not show. Each block but the last ends at a note that says In class, stop here."*
 - [ ] *"The first block is setup and task 1. There is no database drop tonight. This starter has the same migrations as last week's, so your database, your account and your curator role are all still there. You run update, it applies nothing, and you sign in."*
-- [ ] *"If your secrets are gone, because you are on a frozen lab PC, task 1 has both commands. Tonight's in-class target is all six checks."*
+- [ ] *"If your secrets are gone, because you are on a frozen lab PC, task 1 has both commands. Tonight's in-class target is all five checks."*
 - [ ] 👀 **Watch for:** `There is already an object named 'Cryptids'` on `database update` — they never ran week 12's lab, so their database has their own week-11 migrations; the callout in task 1 is for them. `The ConnectionString property has not been initialized` before `Now listening on:` — the secret is gone; set it again. No **＋ Open a new file** after signing in — `Admin:Email` is missing or holds a different email. `Could not find a MSBuild project file` — terminal 1 or 2 never ran `cd Cryptids.Web`
 - [ ] **Stop:** the note after **Task 1 in full**. Where they should be: `dotnet test` prints **`Passed: 1`**, the app is running in terminal 1, and they are signed in as their curator
 
@@ -528,204 +527,18 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 
 ## ☕ Break
 
-## 5 · Where `_context` comes from *(slides 5–6)*
+## Lab E · Task 5, then the stretches — 25 minutes
 
-### Move the query out
-
-- [ ] **Swipe to the editor, `TrucksController.cs`, the `Index` method.** Say the goal: *"Look at this action. It is nearly forty lines, and all it does is read a list. A controller's job is to take a request and hand back a page. So this query is moving into a class of its own, called a service. The service needs the context too, and getting it there shows where underscore context has been coming from."*
-- [ ] First, what the service promises. Create `Services/ITruckService.cs` and paste:
-  ```csharp
-  using Curbside.ViewModels;
-
-  namespace Curbside.Services;
-
-  // What the app can ask of a truck service. Controllers depend on this, not on
-  // the class underneath it.
-  public interface ITruckService
-  {
-      TruckListViewModel GetList(string? search, string? city, int page);
-  }
-  ```
-- [ ] **Say what it is:** *"An interface: one method, with no code in it. It says what a truck service can do, and nothing about how. If you have used interfaces in your C# course, this is the same thing."*
-- [ ] Now the class that does it. Create `Services/TruckService.cs` and paste:
-  ```csharp
-  using Microsoft.EntityFrameworkCore;
-  using Curbside.Data;
-  using Curbside.ViewModels;
-
-  namespace Curbside.Services;
-
-  // The list query, moved out of TrucksController. It asks for the context in its
-  // constructor, the same way the controller did.
-  public class TruckService : ITruckService
-  {
-      private const int PageSize = 12;
-
-      private readonly CurbsideContext _context;
-
-      public TruckService(CurbsideContext context)
-      {
-          _context = context;
-      }
-
-      public TruckListViewModel GetList(string? search, string? city, int page)
-      {
-          // Nothing runs yet: this builds the query, and each Where adds to it.
-          var trucks = _context.Trucks
-              .Include(t => t.Specials)
-              .AsQueryable();
-
-          if (!string.IsNullOrWhiteSpace(search))
-          {
-              trucks = trucks.Where(t => t.Name.Contains(search)
-                                      || t.Cuisine.Contains(search)
-                                      || t.City.Contains(search));
-          }
-
-          if (!string.IsNullOrEmpty(city))
-          {
-              trucks = trucks.Where(t => t.City == city);
-          }
-
-          // Count what matched, before cutting it down to one page.
-          var total = trucks.Count();
-          var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)PageSize));
-          page = Math.Clamp(page, 1, totalPages);
-
-          return new TruckListViewModel
-          {
-              Trucks = trucks
-                  .OrderBy(t => t.Name)
-                  .Skip((page - 1) * PageSize)
-                  .Take(PageSize)
-                  .ToList(),
-              Search = search,
-              City = city,
-              Cities = _context.Trucks.Select(t => t.City).Distinct().OrderBy(c => c).ToList(),
-              Page = page,
-              TotalPages = totalPages,
-              TotalCount = total
-          };
-      }
-  }
-  ```
-- [ ] **Say what it is, with it on screen:** *"This is the query from the controller, moved here. Two things are new, both at the top. The colon and ITruckService on the class line are a promise that this class has every method the interface lists. And the class asks for the context in its constructor, the same way the controller always did."*
-- [ ] Say the goal: *"Now the controller gets short. It asks for the service, and the action is one line."* ⚠️ **Make all three edits below, then save once.** The file does not compile between them, and a save in the middle stops the app. `Controllers/TrucksController.cs`: first add the using at the top:
-  ```csharp
-  using Curbside.Services;
-  ```
-  Then replace the field, the `PageSize` line and the constructor with:
-  ```csharp
-      private readonly CurbsideContext _context;
-
-      // Week 15: the list comes from a service. Same move as the context: ask
-      // for it in the constructor, and it is handed over.
-      private readonly ITruckService _trucks;
-
-      public TrucksController(CurbsideContext context, ITruckService trucks)
-      {
-          _context = context;
-          _trucks = trucks;
-      }
-  ```
-  Then replace the whole `Index` method:
-  ```csharp
-      public IActionResult Index(string? search, string? city, int page = 1)
-      {
-          return View(_trucks.GetList(search, city, page));
-      }
-  ```
-- [ ] **Save.** ⚠️ **The terminal — the prompt.** It prints `ENC0004: Updating the modifiers of const field requires restarting the application`, then `Do you want to restart your app?` **Answer `a`.** Say why while it restarts: *"Removing the PageSize constant is a change hot reload cannot make, so dotnet watch asks to restart. I answer a, for always, and from now on it restarts by itself."*
-- [ ] Say what to watch: *"Nothing is left in Index but one line. Watch the page."* **Swipe to the browser**, reload `/Trucks`. 🎯 **A 500: `Unable to resolve service for type 'Curbside.Services.ITruckService' while attempting to activate 'Curbside.Controllers.TrucksController'`**
-
-### The container *(slide 5)*
-
-- [ ] **In the browser**, point at the line under *An unhandled exception occurred while processing the request.*: `InvalidOperationException: Unable to resolve service for type 'Curbside.Services.ITruckService' while attempting to activate 'Curbside.Controllers.TrucksController'.` Say what it means: *"This error names two classes. TrucksController is the one ASP.NET was trying to make. ITruckService is what that controller's constructor asks for, and ASP.NET had nothing to give it. So something has been building my controllers all along, and filling in their constructors."*
-- [ ] 🎞️ **GO TO SLIDE 5** — *Where `_context` comes from* · *"Here is where underscore context comes from. In Program.cs, AddDbContext puts the context on a list. That list is called the container. When a request needs a controller, ASP.NET looks at its constructor and hands it what it asks for from the container. Nothing in my code has ever said new TrucksController. That is dependency injection."*
-- [ ] Still on slide 5, the second row: *"The second row is the same idea. AccountController asks for a UserManager, and AddIdentity is what registered it. The last row is what is missing: nothing has told the container about ITruckService."*
-- [ ] **Swipe to the editor.** `Program.cs` — add the using at the top:
-  ```csharp
-  using Curbside.Services;
-  ```
-  and paste this **just above `var app = builder.Build();`**:
-  ```csharp
-  // Week 15: when anything asks for an ITruckService, hand it a TruckService.
-  // One per request, the same lifetime AddDbContext gives the context.
-  builder.Services.AddScoped<ITruckService, TruckService>();
-  ```
-- [ ] **Say what it is:** *"One line. When anything asks for an ITruckService, hand it a TruckService."* The terminal restarts by itself — that is the `a`
-- [ ] **Swipe to the browser**, reload. 🎯 **Twelve cards, `Page 1 of 67`.** *"The same page as before, from the same query. Index is one line now, and the query is called GetList."*
-
-### One line changes *(slide 6)*
-
-- [ ] **Swipe to the editor.** Say the goal: *"Why an interface, and not just the class? Here is a second service with the same one method. It returns nothing at all, and it never touches the database. It is a throwaway."* Create `Services/EmptyTruckService.cs` and paste:
-  ```csharp
-  using Curbside.ViewModels;
-
-  namespace Curbside.Services;
-
-  // A throwaway, to prove a point: same interface, no database.
-  public class EmptyTruckService : ITruckService
-  {
-      public TruckListViewModel GetList(string? search, string? city, int page)
-      {
-          return new TruckListViewModel { Page = 1, TotalPages = 1 };
-      }
-  }
-  ```
-- [ ] `Program.cs` — on the `AddScoped` line, change `TruckService` to `EmptyTruckService`:
-  ```csharp
-  builder.Services.AddScoped<ITruckService, EmptyTruckService>();
-  ```
-  The terminal restarts by itself
-- [ ] **Swipe to the browser**, reload. 🎯 ***No trucks match that.***
-- [ ] 🎞️ **GO TO SLIDE 6** — *Why ask for the interface* · *"I changed one line in Program.cs. I did not open the controller. It asks for ITruckService and it never names a class, so it took whatever it was handed."*
-- [ ] Still on slide 6, the last line: *"So a test can give the controller a fake ITruckService, and a new version of the service can replace this one, and the controller's code does not change. That is why it asks for the interface."*
-- [ ] **Swipe to the editor.** `Program.cs` — change it back:
-  ```csharp
-  builder.Services.AddScoped<ITruckService, TruckService>();
-  ```
-- [ ] **Swipe to the browser**, reload: the trucks are back
-- [ ] ⚠️ **Only now**, in the Explorer, delete `Services/EmptyTruckService.cs`. *Measured: deleting it in the same moment as the `Program.cs` save crashed `dotnet watch` on two runs of three; one at a time is clean*
-
-## Lab E · Task 5 — 15 minutes
-
-- [ ] *"Task 5 moves your list query into a CryptidService behind an ICryptidService, and registers it. Same moves as mine."*
-- [ ] ⚠️ *"Then the one I did not show. Your home page has a query of its own, the featured creature. It moves into the same service, so one service has two callers. And when that is done, HomeController has no reason to hold the context at all, so it stops asking for it."*
-- [ ] *"Terminal 1 will tell you to press Ctrl+R, or ask to restart. Do what it says, and answer a."*
-- [ ] 👀 **Watch for:** every check red at once — `Unable to resolve service`: the `AddScoped` line is missing or below `builder.Build()`. `Press "Ctrl + R" to restart.` ignored — the edit to `Program.cs` isn't live until they press it. `The type or namespace name 'CryptidListViewModel' could not be found` in the service — the `using`. Check 5 saying `HomeController` still asks for the context — remove the field, the parameter and the two usings. **Sweep the room here** — this is tonight's in-class target
-- [ ] **Stop:** the note after **Task 5 in full**. Where they should be: **`Passed: 5`**. Check 6 is the last block's
-
-## 6 · How long one lasts *(slide 7)*
-
-### The wrong word
-
-- [ ] **Swipe to the editor.** `Program.cs`. Say the goal: *"I have been pasting AddScoped without saying why. There are three words that could go there. Let me try another one."* Change `AddScoped` to `AddSingleton`:
-  ```csharp
-  builder.Services.AddSingleton<ITruckService, TruckService>();
-  ```
-- [ ] 🎯 **The terminal.** The app stops: `Cannot consume scoped service 'Curbside.Data.CurbsideContext' from singleton 'Curbside.Services.ITruckService'`, then `Waiting for a file to change before restarting`. *"The app will not even start, and that is a useful error. A singleton is one object for the life of the app. TruckService is a singleton now, and it asks for the context, which is meant to last for one request."*
-- [ ] 🎞️ **GO TO SLIDE 7** — *How long one lasts* · *"The word for this is a service's lifetime. The row to remember is the middle one: one per request, so everything that runs during one page load shares the same context."*
-- [ ] Still on slide 7, the table: *"The context remembers what it has loaded, and that memory should not carry from one visitor's request to another's. So anything that holds the context is scoped too, which is why the line says AddScoped."*
-- [ ] Still on slide 7, the last line: *"Week 12's seeder had a line called CreateScope. A request gets a scope automatically. At startup there is no request, so the seeder had to make a scope for itself."*
-- [ ] **Swipe to the editor.** Change it back:
-  ```csharp
-  builder.Services.AddScoped<ITruckService, TruckService>();
-  ```
-  The terminal restarts, because it was waiting for that file. Reload `/Trucks` to show it
-
-## Lab F · Task 6, then the stretch — 25 minutes
-
-- [ ] *"This is the last block, and it has no stop. Task 6 is one I have not shown you. Two changes in the Registry never redirect: closing a file from the list, and filing a report from a creature's page. Both go through the API, so TempData cannot help them. Task 6 gives them a toast: a small message in the corner that a script shows, and that hides itself."*
-- [ ] *"The README has every line of it. The function has to be called showToast, because check 6 looks for that name. Tonight's in-class target is all six checks."*
-- [ ] *"If you are at six, the stretch adds a sort order to the Registry, and it goes through everything tonight: a parameter, the service, the form and the page links. It has no check and no points."*
-- [ ] 👀 **Watch for:** `showToast is not defined` in the console — it isn't in `site.js`, or it's spelled differently there. `Cannot read properties of null (reading 'querySelector')` — no `id="toast"` on the page, usually because the block went into a view instead of `_Layout.cshtml`. Anyone still red on check 5 — have them read its message first; it names the one thing missing
+- [ ] *"This is the last block, and it has no stop. Task 5 is one I have not shown you. Two changes in the Registry never redirect: closing a file from the list, and filing a report from a creature's page. Both go through the API, so TempData cannot help them. Task 6 gives them a toast: a small message in the corner that a script shows, and that hides itself."*
+- [ ] *"The README has every line of it. The function has to be called showToast, because check 5 looks for that name. Tonight's in-class target is all five checks."*
+- [ ] *"If you are at five, there are two stretches. The first moves your queries out of the controllers into a class of their own, called a service. The second adds a sort order. Neither has a check or points."*
+- [ ] 👀 **Watch for:** `showToast is not defined` in the console — it isn't in `site.js`, or it's spelled differently there. `Cannot read properties of null (reading 'querySelector')` — no `id="toast"` on the page, usually because the block went into a view instead of `_Layout.cshtml`. Anyone still red on check 4 — have them read its message first; it names the one thing missing
 - [ ] 👀 **Stretch:** the sort lost on page 2 — the third `asp-route`. `CS0535` on `CryptidService` — the interface changed and the class didn't yet; every caller changes when the signature does, which is the moment to say so
-- [ ] **No stop.** This block takes whatever time is left before the wrap-up. Anyone finished: the stretch, **🚀 Done early?** at the bottom of the README, or help a classmate
+- [ ] **No stop.** This block takes whatever time is left before the wrap-up. Anyone finished: the stretches, **🚀 Done early?** at the bottom of the README, or help a classmate
 
-## 7 · Wrap-up, after the lab *(slide 8)*
+## 5 · Wrap-up, after the lab *(slide 5)*
 
-- [ ] 🎞️ **GO TO SLIDE 8** — *Tonight, in one picture* · *"The message survives the redirect because it is TempData. A search is a GET, so the address bar holds the result. A page is Where, Count and OrderBy, then Skip and Take. A service takes the query out of the controller. And every constructor in your app has been filled in from a list in Program.cs since week 7. If you only remember one row, remember that one."*
+- [ ] 🎞️ **GO TO SLIDE 5** — *Tonight, in one picture* · *"The message survives the redirect because it is TempData. A search is a GET, so the address bar holds the result. A page is Where, Count and OrderBy, then Skip and Take. And when a script changes something and nothing redirects, the script shows its own message."*
 - [ ] ⚠️ **There is no homework tonight, so say that first.** *"There is no homework from tonight. Your project and your presentation come first. If you want these four moves on your own app, the stretch file has them with a self-check, and it is worth no points."*
 - [ ] Say what that self-check can't see: *"That self-check only reads your pages, so it never signs you out. It also cannot see your message or your service. To test the message, sign in, change something, read it, and reload."*
 - [ ] 💡 *"My Curbside is on localhost. Nothing is deployed for it."*

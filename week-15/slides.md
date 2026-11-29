@@ -31,13 +31,12 @@ style: |
 
 .NET Web Development · Week 15 of 16
 
-**Tonight: the same app, easier to use and easier to read**
+**Tonight: the same app, easier to use**
 
 1. **A message after every change** — and why it needs `TempData`
 2. **Search and a filter** — in the address bar
 3. **Pages** — `Skip` and `Take`
-4. **Services** — where `_context` has been coming from
-5. **How long a service lasts** — `AddScoped` and its two neighbors
+4. **A toast** — when a script changes something, it says so too
 
 ---
 
@@ -93,60 +92,7 @@ Search before you cut. Sort before you cut.
 
 ---
 
-<!-- _footer: '🖥️ Demo §5 · where the context comes from' -->
-
-## Where `_context` comes from
-
-```
-Program.cs                         a constructor asks
-───────────────────────────        ─────────────────────────
-AddDbContext<CurbsideContext>  ◀── CurbsideContext context
-AddIdentity<AppUser, …>        ◀── UserManager<AppUser>
-AddScoped<ITruckService, …>    ◀── ITruckService trucks
-```
-
-Everything registered in `Program.cs` goes in **the container**.
-A class asks in its constructor, and the container builds it and hands it over.
-That is **dependency injection**.
-
----
-
-<!-- _footer: '🖥️ Demo §5 · one line changes' -->
-
-## Why ask for the interface
-
-```csharp
-builder.Services.AddScoped<ITruckService, TruckService>();
-builder.Services.AddScoped<ITruckService, EmptyTruckService>();
-```
-
-`TrucksController` asks for `ITruckService`. **It never names a class.**
-
-Change one line in `Program.cs`, and every page that asks gets the new one.
-The controller doesn't change.
-
----
-
-<!-- _footer: '🖥️ Demo §6 · how long one lasts' -->
-
-<style scoped>
-  section table { font-size: 0.74em; }
-</style>
-
-## How long one lasts
-
-| Registered with | You get | Use it for |
-|---|---|---|
-| `AddTransient` | a new one every time it's asked for | small, stateless helpers |
-| **`AddScoped`** | **one per request** | **anything that holds the context** |
-| `AddSingleton` | one for the whole app | something shared, with no context |
-
-`AddDbContext` registers the context as **scoped**.
-At startup there is no request, so the seeder needs **`CreateScope`**.
-
----
-
-<!-- _footer: '🖥️ Demo §7 · wrap-up' -->
+<!-- _footer: '🖥️ Demo §5 · wrap-up' -->
 
 ## Tonight, in one picture
 
@@ -155,5 +101,4 @@ At startup there is no request, so the seeder needs **`CreateScope`**.
 | **The message** | `TempData`: survives the redirect, read once |
 | **Search** | a GET, so the address bar holds the result |
 | **Pages** | `Where`, `Count`, `OrderBy`, then `Skip` and `Take` |
-| **A service** | the query moves out; the controller asks for an interface |
-| **The container** | `Program.cs` decides what every constructor gets |
+| **The toast** | a script's own message, when nothing redirects |

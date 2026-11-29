@@ -1,6 +1,6 @@
-# Week 15 — Dependency Injection, TempData, Paging, Filtering and Search
+# Week 15 — TempData, Paging, Filtering and Search
 
-**What this covers:** a confirmation message that survives a redirect; a search box and a filter that live in the address bar; a list that comes in pages; moving a query into a service behind an interface; where every constructor's arguments have been coming from since week 7; and how long each of those things lasts.
+**What this covers:** a confirmation message that survives a redirect; a search box and a filter that live in the address bar; and a list that comes in pages. Then, for the lab's Stretch 1: moving a query into a service behind an interface, where every constructor's arguments have been coming from since week 7, and how long each of those things lasts.
 
 **Nothing here changes your tables.** There is no migration this week.
 
@@ -355,6 +355,9 @@ The count at the top reads `Model.TotalCount`, so it still says 800 on a page of
 ---
 
 ## Part 4: Where `_context` comes from
+
+> [!NOTE]
+> **Parts 4, 5 and 6 aren't in tonight's demo.** They're the reading behind the lab's [Stretch 1](lab/README.md#stretch-1-move-the-queries-into-a-service): no check, no points. The examples use Curbside, the app from the demo.
 
 Since week 7, every controller has started like this:
 

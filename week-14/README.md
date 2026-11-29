@@ -31,4 +31,4 @@ The night the pages call the API. Last week the app learned to answer programs; 
 - Remind students to `git pull` the starters repo for the week-14 folder
 - **Say this is the last homework**
 
-**Prev:** [← Week 13 — Introduction to Web API](../week-13/README.md) · **Next:** [Week 15 — Dependency Injection, TempData, Paging, Filtering and Search →](../week-15/README.md)
+**Prev:** [← Week 13 — Introduction to Web API](../week-13/README.md) · **Next:** [Week 15 — TempData, Paging, Filtering and Search →](../week-15/README.md)

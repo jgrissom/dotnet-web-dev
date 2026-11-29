@@ -2,9 +2,9 @@
 
 The Registry works. Nobody could call it easy to use: a curator files a creature and nothing says so, the list has no search box, and every query lives inside a controller.
 
-Tonight it says what just happened, it can be searched and filtered, it comes in pages, and the queries move into a service that two controllers share. **No table changes, and there is no migration.**
+Tonight it says what just happened, it can be searched and filtered, it comes in pages, and a change a script makes says so too. **No table changes, and there is no migration.**
 
-**Time:** ~95 minutes in class, in six short blocks — each one follows the part of the demo it practices, and every block but the last ends at an **In class, stop here** note. The blocks are: **Setup and task 1** · task 2 · task 3 · task 4 · task 5 · and **task 6** in the last block, which has no demo before it. **In-class target: all six checks green.**
+**Time:** ~80 minutes in class, in five short blocks — each one follows the part of the demo it practices, and every block but the last ends at an **In class, stop here** note. The blocks are: **Setup and task 1** · task 2 · task 3 · task 4 · and **task 5** in the last block, which has no demo before it. **In-class target: all five checks green.**
 
 ## Setup
 
@@ -58,7 +58,7 @@ dotnet test Cryptids.Checks
 **Now carry straight on to [Task 1](#task-1-in-full)** — it's part of this first block, which ends at the **In class, stop here** note after it.
 
 > [!IMPORTANT]
-> **Tonight, restart the app with `Ctrl+R` in terminal 1 — not `Ctrl+C` and `dotnet watch` again.** Task 5 is where `dotnet watch` first asks *Do you want to restart your app?* and you answer `a`, for always. That answer belongs to the running `watch`, and `Ctrl+C` ends it.
+> **Tonight, restart the app with `Ctrl+R` in terminal 1 — not `Ctrl+C` and `dotnet watch` again.** Task 4 needs one restart. And if `dotnet watch` ever asks *Do you want to restart your app?*, answer `a`, for always. That answer belongs to the running `watch`, and `Ctrl+C` ends it.
 
 ## Where tonight's work happens
 
@@ -66,23 +66,22 @@ Every file you touch is in `Cryptids.Web`:
 
 ```
 Cryptids.Web/
-├─ Program.cs                       ← task 5 (one line, one using)
-├─ Services/
-│   ├─ ICryptidService.cs           ← task 5 (new)
-│   └─ CryptidService.cs            ← task 5 (new)
 ├─ ViewModels/
 │   └─ CryptidListViewModel.cs      ← tasks 3 and 4 (new)
 ├─ Controllers/
-│   ├─ CryptidsController.cs        ← tasks 2, 3, 4 and 5
-│   ├─ SightingsController.cs       ← task 2
-│   └─ HomeController.cs            ← task 5
-└─ Views/
-    ├─ Shared/_Layout.cshtml        ← task 2
-    └─ Cryptids/Index.cshtml        ← tasks 3 and 4
+│   ├─ CryptidsController.cs        ← tasks 2, 3 and 4
+│   └─ SightingsController.cs       ← task 2
+├─ Views/
+│   ├─ Shared/_Layout.cshtml        ← tasks 2 and 5
+│   └─ Cryptids/Index.cshtml        ← tasks 3 and 4
+└─ wwwroot/js/
+    ├─ site.js                      ← task 5
+    ├─ archive.js                   ← task 5
+    └─ report.js                    ← task 5
 ```
 
 > [!NOTE]
-> **The checks never connect to SQL Server** — in-memory, seeded from your `HasData`, no wifi needed. **6/6 does not prove your connection string works.** Your browser proves that. Do both.
+> **The checks never connect to SQL Server** — in-memory, seeded from your `HasData`, no wifi needed. **5/5 does not prove your connection string works.** Your browser proves that. Do both.
 >
 > ⚠️ **One difference you'll see tonight:** SQL Server ignores capitals when it compares text, and the in-memory database doesn't. `hodag` finds The Hodag in your browser. The checks search with the right capitals, so this never fails a check.
 
@@ -94,9 +93,8 @@ Cryptids.Web/
 | 2 | `AConfirmationSurvivesTheRedirect` | **A message after every change** — the archive's three writes, and the public report form. **[Task 2 in full ↓](#task-2-in-full)** |
 | 3 | `TheArchiveCanBeSearched` | **Twenty-four creatures from one insert**, then **a search box and a status filter**, in the address bar. **[Task 3 in full ↓](#task-3-in-full)** |
 | 4 | `TheListComesInPages` | **Three to a page**, with a numbered link for each page. **[Task 4 in full ↓](#task-4-in-full)** |
-| 5 | `TheQueriesLiveInAService` | **A service** both controllers ask for. **[Task 5 in full ↓](#task-5-in-full)** |
-| 6 | `AChangeWithoutAReloadSaysSoToo` | **A toast when a script changes something** — closing a file and filing a report say so too. **[Task 6 in full ↓](#task-6-in-full)** |
-| ⭐ | — | **Stretch: sort the list.** No check, no points. **[Stretch in full ↓](#stretch-sort-the-list)** |
+| 5 | `AChangeWithoutAReloadSaysSoToo` | **A toast when a script changes something** — closing a file and filing a report say so too. **[Task 5 in full ↓](#task-5-in-full)** |
+| ⭐ | — | **Stretches: a service, then a sort.** No check, no points. **[Stretch 1 ↓](#stretch-1-move-the-queries-into-a-service)** |
 
 ### Task 1 in full
 
@@ -160,7 +158,7 @@ dotnet test Cryptids.Checks
 **`Passed: 1`** — the same as when you started. Check 2's message says the page after filing a creature shows no message. That's correct: task 2 adds it.
 
 > [!NOTE]
-> **In class, stop here.** Task 2 comes after the next part of the demo. Checks 2 to 6 are still red, and that's expected. Finished early? File a creature and look at what the site tells you. Nothing. That is what tonight starts with. Or help a classmate get signed in. Working at home? Carry straight on.
+> **In class, stop here.** Task 2 comes after the next part of the demo. Checks 2 to 5 are still red, and that's expected. Finished early? File a creature and look at what the site tells you. Nothing. That is what tonight starts with. Or help a classmate get signed in. Working at home? Carry straight on.
 
 ### Task 2 in full
 
@@ -223,7 +221,7 @@ dotnet test Cryptids.Checks
 **`Passed: 2`** — checks 1 and 2. Check 3's message says there's no search box. That's correct: task 3 builds it.
 
 > [!NOTE]
-> **In class, stop here.** Task 3 comes after the break and the next part of the demo. Checks 3 to 6 are still red, and that's expected. Finished early? Change `TempData` to `ViewData` in one action and in the layout, and watch the message disappear, then change them back. Or help a classmate. Working at home? Carry straight on.
+> **In class, stop here.** Task 3 comes after the break and the next part of the demo. Checks 3 to 5 are still red, and that's expected. Finished early? Change `TempData` to `ViewData` in one action and in the layout, and watch the message disappear, then change them back. Or help a classmate. Working at home? Carry straight on.
 
 ### Task 3 in full
 
@@ -364,7 +362,7 @@ dotnet test Cryptids.Checks
 **`Passed: 3`** — checks 1 to 3. Check 4's message says `/Cryptids` lists 6 creatures, the checks' six, not your twenty-four. That's correct: task 4 cuts it to three.
 
 > [!NOTE]
-> **In class, stop here.** Task 4 comes after the next part of the demo. Checks 4 to 6 are still red, and that's expected. Finished early? Add a line under the `<h1>` that says what's being searched for, only when something is. Or help a classmate whose search does nothing: the input's `name` has to match the action's parameter. Working at home? Carry straight on.
+> **In class, stop here.** Task 4 comes after the next part of the demo. Checks 4 and 5 are still red, and that's expected. Finished early? Add a line under the `<h1>` that says what's being searched for, only when something is. Or help a classmate whose search does nothing: the input's `name` has to match the action's parameter. Working at home? Carry straight on.
 
 ### Task 4 in full
 
@@ -492,14 +490,76 @@ public class CryptidListViewModel
 dotnet test Cryptids.Checks
 ```
 
-**`Passed: 4`** — checks 1 to 4. Check 5's message says there's no `ICryptidService`. That's correct: task 5 creates it.
+**`Passed: 4`** — checks 1 to 4. Check 5's message says `/Cryptids` has no toast. That's correct: task 5 adds it.
 
 > [!NOTE]
-> **In class, stop here.** Task 5 comes after the break and the next part of the demo. Checks 5 and 6 are still red, and that's expected. Finished early? Count the lines in `Index`. It only reads a list. That is what task 5 is for. Or help a classmate: if page 1 shows the wrong three, the `OrderBy` is missing or comes after `Take`. Working at home? Carry straight on.
+> **In class, stop here.** Task 5 comes after the break. Check 5 is still red, and that's expected. Finished early? Help a classmate: if page 1 shows the wrong three, the `OrderBy` is missing or comes after `Take`. Working at home? Carry straight on.
 
 ### Task 5 in full
 
-**Check:** `Check5_TheQueriesLiveInAService`
+**Check:** `Check5_AChangeWithoutAReloadSaysSoToo`
+
+**The goal:** task 2 gave every change that redirects a message. Two changes never redirect: week 14's **🗑️ Close the file** on the list, and the report form on a creature's own page. Both happen in the browser, through the API, and the API has no `TempData`. So the script says so itself, with a Bootstrap **toast**: a small box in the bottom-right corner, with an **×**, that hides itself after a few seconds. **The demo doesn't show this one. It's yours.**
+
+**One name is fixed: `showToast`.** Check 5 finds your work by it.
+
+**First, the toast itself.** In `Views/Shared/_Layout.cshtml`, just above the `<footer`:
+
+```cshtml
+@* Week 15: where a script's message appears. site.js's showToast fills it. *@
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toast" class="toast text-bg-success" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+```
+
+It's in the layout, so every page has one, and it starts hidden: Bootstrap only shows it when a script asks.
+
+**Then the function that shows it.** At the bottom of `wwwroot/js/site.js`, the template's own file. Every page loads it, before the page's own script, so `archive.js` and `report.js` can both call what's in it:
+
+```js
+// Week 15: a message after a change a script makes, the way TempData's box
+// does after a redirect. Every page loads this file, so every script can call it.
+const showToast = (text) => {
+    const toast = document.querySelector("#toast");
+    toast.querySelector(".toast-body").textContent = text;
+    bootstrap.Toast.getOrCreateInstance(toast).show();
+};
+```
+
+The words go in with `textContent`, the same rule as week 14: never `innerHTML`. Then `bootstrap.Toast` shows it. That comes from the Bootstrap script the layout already loads.
+
+**Then the two calls.** In `wwwroot/js/archive.js`, in `closeFile`, just below `card.remove();`, inside the same `if`:
+
+```js
+        showToast(`The file on ${name} is closed.`);
+```
+
+In `wwwroot/js/report.js`, at the very end of the submit handler, just below `form.reset();`:
+
+```js
+    showToast(`Your report on ${cryptid.name} is filed. Thank you.`);
+```
+
+Each goes where the change is known to have worked: after the read-back answered `404`, and after the `201`. **They're the same words as task 2's messages**, so closing a file reads the same whichever button did it.
+
+**See it work.** Signed out, open Bigfoot's page and file a report: the toast says `Your report on Bigfoot is filed. Thank you.` Then sign in as your curator, add a test creature with **＋ Open a new file**, and close its file from the list: the card goes, and the toast says so. Don't close a creature you want to keep.
+
+**Run the checks, in terminal 3:**
+
+```bash
+dotnet test Cryptids.Checks
+```
+
+**`Passed: 5`** — all five, tonight's in-class target. 🎉 Check 5 reads your scripts rather than running them, because there's no browser in a check: it can't watch the toast appear, so **See it work** is how you know it does.
+
+### Stretch 1: move the queries into a service
+
+**No check, no points.** In class it comes after task 5, in the last block. The demo doesn't show it; [Part 5 of the notes](../lecture-notes.md#part-5-move-the-query-out) does, with Curbside, and [Part 4](../lecture-notes.md#part-4-where-_context-comes-from) says where `_context` has been coming from all along. When you're done the app does exactly what it did before. What changes is where the queries live.
 
 **Move the query out.** Create `Services/ICryptidService.cs`:
 
@@ -518,7 +578,7 @@ public interface ICryptidService
 }
 ```
 
-Two methods, not the demo's one: the list, and the featured creature your home page shows.
+Two methods: the list, and the featured creature your home page shows.
 
 **Create `Services/CryptidService.cs`.** Move your list query out of `Index` and into `GetList`, along with `PageSize`. It asks for the context in its constructor, the same way the controller always did. `GetFeaturedAsync` is the query from `HomeController`.
 
@@ -627,7 +687,7 @@ public IActionResult Index(string? search, string? status, int page = 1)
 > [!IMPORTANT]
 > **Terminal 1 now stops and asks:** `ENC0004: Updating the modifiers of const field requires restarting the application`, then `Do you want to restart your app? Yes (y) / No (n) / Always (a) / Never (v)`. **Answer `a`.**
 
-**The part the demo didn't do: `HomeController`.** Its only query is the featured creature, and that's in the service now. So it asks for `ICryptidService` **instead of** the context. Add `using Cryptids.Web.Services;`, replace the `_context` field with `private readonly ICryptidService _cryptids;`, change the constructor to match, and `Index` becomes:
+**Then `HomeController`.** Its only query is the featured creature, and that's in the service now. So it asks for `ICryptidService` **instead of** the context. Add `using Cryptids.Web.Services;`, replace the `_context` field with `private readonly ICryptidService _cryptids;`, change the constructor to match, and `Index` becomes:
 
 ```csharp
 public async Task<IActionResult> Index()
@@ -638,82 +698,11 @@ public async Task<IActionResult> Index()
 
 Then remove the `using` lines nothing needs any more. **A controller with no context** is the point: two controllers share one query, and neither one writes it.
 
-**Run the checks, in terminal 3:**
+**See it work:** every page looks exactly as it did, and the checks still say **`Passed: 5`**. If every page is a `500` that says `Unable to resolve service for type 'Cryptids.Web.Services.ICryptidService'`, the `AddScoped` line is missing, or terminal 1 is waiting for `Ctrl+R`.
 
-```bash
-dotnet test Cryptids.Checks
-```
+### Stretch 2: sort the list
 
-**`Passed: 5`** — check 6 is still red, and task 6 turns it. Check 5 doesn't read your code: it wraps your service in a recorder, loads `/Cryptids` and `/`, and checks your service was really called.
-
-> [!NOTE]
-> **In class, stop here.** The last part of the demo comes next, then task 6 in the last block. Finished early? Read `CryptidsController`'s constructor and say where each argument comes from. Or help a classmate. Working at home? Carry straight on.
-
-### Task 6 in full
-
-**Check:** `Check6_AChangeWithoutAReloadSaysSoToo`
-
-**The goal:** task 2 gave every change that redirects a message. Two changes never redirect: week 14's **🗑️ Close the file** on the list, and the report form on a creature's own page. Both happen in the browser, through the API, and the API has no `TempData`. So the script says so itself, with a Bootstrap **toast**: a small box in the bottom-right corner, with an **×**, that hides itself after a few seconds. **The demo doesn't show this one. It's yours.**
-
-**One name is fixed: `showToast`.** Check 6 finds your work by it.
-
-**First, the toast itself.** In `Views/Shared/_Layout.cshtml`, just above the `<footer`:
-
-```cshtml
-@* Week 15: where a script's message appears. site.js's showToast fills it. *@
-<div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div id="toast" class="toast text-bg-success" role="status" aria-live="polite" aria-atomic="true">
-        <div class="d-flex">
-            <div class="toast-body"></div>
-            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-        </div>
-    </div>
-</div>
-```
-
-It's in the layout, so every page has one, and it starts hidden: Bootstrap only shows it when a script asks.
-
-**Then the function that shows it.** At the bottom of `wwwroot/js/site.js`, the template's own file. Every page loads it, before the page's own script, so `archive.js` and `report.js` can both call what's in it:
-
-```js
-// Week 15: a message after a change a script makes, the way TempData's box
-// does after a redirect. Every page loads this file, so every script can call it.
-const showToast = (text) => {
-    const toast = document.querySelector("#toast");
-    toast.querySelector(".toast-body").textContent = text;
-    bootstrap.Toast.getOrCreateInstance(toast).show();
-};
-```
-
-The words go in with `textContent`, the same rule as week 14: never `innerHTML`. Then `bootstrap.Toast` shows it. That comes from the Bootstrap script the layout already loads.
-
-**Then the two calls.** In `wwwroot/js/archive.js`, in `closeFile`, just below `card.remove();`, inside the same `if`:
-
-```js
-        showToast(`The file on ${name} is closed.`);
-```
-
-In `wwwroot/js/report.js`, at the very end of the submit handler, just below `form.reset();`:
-
-```js
-    showToast(`Your report on ${cryptid.name} is filed. Thank you.`);
-```
-
-Each goes where the change is known to have worked: after the read-back answered `404`, and after the `201`. **They're the same words as task 2's messages**, so closing a file reads the same whichever button did it.
-
-**See it work.** Signed out, open Bigfoot's page and file a report: the toast says `Your report on Bigfoot is filed. Thank you.` Then sign in as your curator, add a test creature with **＋ Open a new file**, and close its file from the list: the card goes, and the toast says so. Don't close a creature you want to keep.
-
-**Run the checks, in terminal 3:**
-
-```bash
-dotnet test Cryptids.Checks
-```
-
-**`Passed: 6`** — all six, tonight's in-class target. 🎉 Check 6 reads your scripts rather than running them, because there's no browser in a check: it can't watch the toast appear, so **See it work** is how you know it does.
-
-### Stretch: sort the list
-
-**No check, no points, and nobody needs this.** In class it comes after task 6, in the last block, and that block has no stop. If any of your checks are still red, finish those first.
+**No check, no points, and nobody needs this.** It comes after stretch 1, because it changes the service. If any of your checks are still red, finish those first.
 
 Let a visitor sort by name or by year first sighted. It touches everything tonight:
 
@@ -757,16 +746,16 @@ Keep `Name` as a tiebreaker if you like, with `ThenBy`. **Notice what changed wh
 - **Page 2 of a search shows everything** — the page links need `asp-route-search` and `asp-route-status`.
 - **A `500` with `Token 2000000 is not valid in the scope of module`, over correct code** — hot reload after a ViewModel change. `Ctrl+R` in terminal 1. [Task 4 in full ↑](#task-4-in-full)
 - **`The type or namespace name 'CryptidListViewModel' could not be found`** in `CryptidsController.cs` — `using Cryptids.Web.ViewModels;` at the top.
-- **`Unable to resolve service for type 'Cryptids.Web.Services.ICryptidService'`, and every check is red** — the `AddScoped` line is missing, it's below `builder.Build()`, or terminal 1 is waiting for `Ctrl+R`. [Task 5 in full ↑](#task-5-in-full)
-- **`Cannot consume scoped service … from singleton`** — it's `AddSingleton`; use `AddScoped`. The service holds the context, and the context lives for one request.
+- *(Stretch 1)* **`Unable to resolve service for type 'Cryptids.Web.Services.ICryptidService'`, and every check is red** — the `AddScoped` line is missing, it's below `builder.Build()`, or terminal 1 is waiting for `Ctrl+R`. [Stretch 1 ↑](#stretch-1-move-the-queries-into-a-service)
+- *(Stretch 1)* **`Cannot consume scoped service … from singleton`** — it's `AddSingleton`; use `AddScoped`. The service holds the context, and the context lives for one request.
 - **A `500` over code you're sure is right** — terminal 1 may be asking `Do you want to restart your app?`. Answer `a`. If it says `Press "Ctrl + R" to restart.`, press it.
 - **Your edit isn't showing up** — a compile error under `dotnet watch` can be silent: the app keeps serving the last good build. Run `dotnet test Cryptids.Checks` in terminal 3, which prints the file and line.
-- **No toast, and the console says `showToast is not defined`** — it isn't in `wwwroot/js/site.js`, or it's spelled differently there. [Task 6 in full ↑](#task-6-in-full)
+- **No toast, and the console says `showToast is not defined`** — it isn't in `wwwroot/js/site.js`, or it's spelled differently there. [Task 5 in full ↑](#task-5-in-full)
 - **No toast, and the console says `Cannot read properties of null (reading 'querySelector')`** — the page has no `id="toast"`. The block goes in `_Layout.cshtml`, not one view.
 - **"Could not find a MSBuild project file"** — that terminal is standing in `CryptidsPolish`, which holds two projects. `dotnet watch`, `dotnet ef` and `dotnet user-secrets` need one: run `cd Cryptids.Web` in terminals 1 and 2.
 
 ## 🚀 Done early?
 
-- **Do the stretch above.**
+- **Do the stretches above.**
 - **Show which page you're on in the title.** `ViewData["Title"]` can say *Field Reports — page 2*, which is what a bookmark and a browser tab show.
-- **Prove the interface earns its place.** Write a `StubCryptidService` that returns one hard-coded creature, swap one line in `Program.cs`, and see `/Cryptids` change with no controller edit. Then swap it back, reload, and only then delete the file: `dotnet watch` can trip over a file that vanishes during a save.
+- **After stretch 1, prove the interface earns its place.** Write a `StubCryptidService` that returns one hard-coded creature, swap one line in `Program.cs`, and see `/Cryptids` change with no controller edit. Then swap it back, reload, and only then delete the file: `dotnet watch` can trip over a file that vanishes during a save.
