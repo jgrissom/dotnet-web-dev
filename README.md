@@ -24,7 +24,7 @@ Full-stack web development with **ASP.NET Core MVC on .NET 10**, **Entity Framew
 | 13 | Intro to Web API: controllers vs. minimal APIs, JSON, testing endpoints | [`week-⁠13/`](week-13/) | ✅&nbsp;Ready |
 | 14 | Consuming your API with JavaScript fetch; production concerns (config, secrets); 🤝 in-class pair lab: branch → pull request → review → merge conflict | [`week-⁠14/`](week-14/) | ✅&nbsp;Ready |
 | 15 | ⚡ **Flex week** — polish topics: TempData, paging/filtering/search, with dependency injection & services as a lab stretch. *No homework, and the first thing to give way*: lose a session anywhere before it, or run a 15-week semester, and it is skipped. Nothing depends on it, and its topics live on as stretch goals | [`week-⁠15/`](week-15/) | ✅&nbsp;Ready |
-| 16 | Final project work & presentations *(individual)* | `week-⁠16/` | 🚧&nbsp;Planned |
+| 16 | Final project work & presentations *(individual)* | [`week-⁠16/`](week-16/) | ✅&nbsp;Ready |
 
 > [!IMPORTANT]
 > **The semester project starts in week 4.** Week 4's homework has each student build a list-and-details site on a topic they choose, and every week after that extends *that same app*: a real layout and theme (5), forms and validation (6), the hard-coded list moves into SQL Server (7), full CRUD (8), a second related table (9), and the midterm builds on whatever they've got. Choose the topic with week 9 in mind — it needs to support a second, related list.
