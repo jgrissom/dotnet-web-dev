@@ -542,4 +542,4 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 - [ ] ⚠️ **There is no homework tonight, so say that first.** *"There is no homework from tonight. Your project and your presentation come first. If you want these four moves on your own app, the stretch file has them with a self-check, and it is worth no points."*
 - [ ] Say what that self-check can't see: *"That self-check only reads your pages, so it never signs you out. It also cannot see your message or your service. To test the message, sign in, change something, read it, and reload."*
 - [ ] 💡 *"My Curbside is on localhost. Nothing is deployed for it."*
-- [ ] 🔗 Week 16: *"Next week you present."*
+- [ ] 🔗 Week 16: *"Next week you present. Your deployed site, running live, about ten minutes each. It works end to end, you show what you built, you explain one decision and why, and you say what you would do next. Bring your admin account, and open your site before class. The list is at the end of tonight's lab."*

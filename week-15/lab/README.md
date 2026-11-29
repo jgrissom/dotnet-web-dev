@@ -760,3 +760,12 @@ Keep `Name` as a tiebreaker if you like, with `ThenBy`. **Notice what changed wh
 - **Do the stretches above.**
 - **Show which page you're on in the title.** `ViewData["Title"]` can say *Field Reports — page 2*, which is what a bookmark and a browser tab show.
 - **After stretch 1, prove the interface earns its place.** Write a `StubCryptidService` that returns one hard-coded creature, swap one line in `Program.cs`, and see `/Cryptids` change with no controller edit. Then swap it back, reload, and only then delete the file: `dotnet watch` can trip over a file that vanishes during a save.
+
+## Bring to week 16
+
+Next week you present your app, live, for 40 points. [Week 16's page](../../week-16/README.md) has the details.
+
+- **Your deployed site's address, working.** You present the site your homework has been graded on, on screen from your own computer, for about ten minutes.
+- **Your admin account's email and password**, to show what your admin role unlocks.
+- **Open your site before class.** A free-tier app nobody has visited for a while is asleep, and its first page is slow.
+- **Four parts, 10 points each:** it runs end to end; you show what you built across the term; you explain one design decision and why; you say what you'd do next, or change.
