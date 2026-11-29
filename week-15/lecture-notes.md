@@ -206,13 +206,13 @@ Anything else, including nothing, leaves the list alone.
 
 ### The order matters
 
-Three to a page means two numbers: how many rows to **skip**, and how many to **take**.
+Twelve to a page means two numbers: how many rows to **skip**, and how many to **take**.
 
-| Page | `Skip((page - 1) * 3)` | `Take(3)` |
+| Page | `Skip((page - 1) * 12)` | `Take(12)` |
 |---|---|---|
-| 1 | 0 | rows 1–3 |
-| 2 | 3 | rows 4–6 |
-| 3 | 6 | rows 7–8, with eight trucks |
+| 1 | 0 | rows 1–12 |
+| 2 | 12 | rows 13–24 |
+| 67 | 792 | rows 793–800, with 800 trucks |
 
 Those two lines are short. Getting them in the right place is the actual work:
 
@@ -221,7 +221,7 @@ Those two lines are short. Getting them in the right place is the actual work:
 - **`Where` first,** or you only search the page you're on.
 - **`Count` before `Skip`,** or you only count the page you're on, and you can't work out how many pages there are.
 - **`OrderBy` before `Skip`.** A database promises no order without one, so a row can turn up on two pages, or none. EF Core warns you in the terminal: `The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator`.
-- **`Math.Clamp(page, 1, totalPages)`.** Anybody can type a page number. Page 0 means skipping −3 rows, and SQL Server answers with `The offset specified in a OFFSET clause may not be negative`, which is a 500. Clamping lands them on the nearest real page.
+- **`Math.Clamp(page, 1, totalPages)`.** Anybody can type a page number. Page 0 means skipping −12 rows, and SQL Server answers with `The offset specified in a OFFSET clause may not be negative`, which is a 500. Clamping lands them on the nearest real page.
 
 **The ViewModel gets three numbers** — `ViewModels/TruckListViewModel.cs`, the whole file:
 
@@ -244,7 +244,7 @@ public class TruckListViewModel
 }
 ```
 
-**Inside `TrucksController`:** one line just below the `_context` field, `private const int PageSize = 3;`, and this `Index`:
+**Inside `TrucksController`:** one line just below the `_context` field, `private const int PageSize = 12;`, and this `Index`:
 
 ```csharp
     public IActionResult Index(string? search, string? city, int page = 1)
@@ -288,7 +288,7 @@ public class TruckListViewModel
     }
 ```
 
-`int page = 1` is a default: `/Trucks` with no page number is page 1. `(double)` matters: in C#, dividing two whole numbers gives a whole number, so 8 / 3 is 2. `Math.Ceiling` rounds up, because eight trucks at three to a page is three pages, not 2.67. `Math.Max(1, …)` means an empty result still has one page.
+`int page = 1` is a default: `/Trucks` with no page number is page 1. `(double)` matters: in C#, dividing two whole numbers gives a whole number, so 800 / 12 is 66. `Math.Ceiling` rounds up, because 800 trucks at twelve to a page is 67 pages, not 66.67. `Math.Max(1, …)` means an empty result still has one page.
 
 ⚠️ **Your page size has to be smaller than your record count**, or there is nothing to page through. With a handful of records, 2 works fine; it's a constant, and it's one line to change as the app grows.
 
@@ -331,7 +331,7 @@ An `asp-route-…` attribute goes into the link's query string. Asking for `asp-
 
 ⚠️ **Every page link carries the search and every filter.** Leave `asp-route-search` off, and clicking **Next** on a search result shows page 2 of everything. The form doesn't have this problem: it sends no page number, so a new search starts at page 1.
 
-The count at the top reads `Model.TotalCount`, so it still says eight on a page of three.
+The count at the top reads `Model.TotalCount`, so it still says 800 on a page of twelve.
 
 **A numbered pager** is the same idea in a `for` loop, using Bootstrap's `pagination` classes. This one is the Registry's, whose filter is `Status`:
 
@@ -417,7 +417,7 @@ namespace Curbside.Services;
 // constructor, the same way the controller did.
 public class TruckService : ITruckService
 {
-    private const int PageSize = 3;
+    private const int PageSize = 12;
 
     private readonly CurbsideContext _context;
 

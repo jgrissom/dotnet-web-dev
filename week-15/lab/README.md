@@ -374,7 +374,7 @@ dotnet test Cryptids.Checks
 
 **Check:** `Check4_TheListComesInPages`
 
-**Three to a page.** Your sixty creatures make twenty pages in the browser. The checks' six make two.
+**Three to a page**, not the demo's twelve: the checks' six creatures have to make two pages. Your sixty make twenty in the browser.
 
 **The ViewModel gets three numbers** — `ViewModels/CryptidListViewModel.cs`, the whole file:
 

@@ -340,7 +340,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 - [ ] 🎞️ **GO TO SLIDE 4** — *A page is Skip and Take* · *"All of paging is one sum: the page number minus one, times the page size. That is how many rows to skip. The page number is the only thing the server needs from the visitor."*
 - [ ] Still on slide 4, the order line: *"The order of the LINQ statements is the part to remember. Filter first, or you would search one page. Count next, or you would only know how many are on this page. Sort before you cut, or the database can hand back the rows in any order, and a row can show up on two pages."*
 
-### Three to a page
+### Twelve to a page
 
 - [ ] **Swipe to the editor.** Say the goal: *"The page needs to know where it is. So the ViewModel gets three more numbers."* `ViewModels/TruckListViewModel.cs` — select everything and paste:
   ```csharp
@@ -365,7 +365,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 - [ ] Say the goal: *"Now the action. It counts, works out the pages, and cuts the query down."* `Controllers/TrucksController.cs` — just below `private readonly CurbsideContext _context;`:
   ```csharp
 
-      private const int PageSize = 3;
+      private const int PageSize = 12;
   ```
   Then replace the whole `Index` method again:
   ```csharp
@@ -409,7 +409,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
           });
       }
   ```
-- [ ] **Say what it is, with it on screen:** *"A new page parameter that starts at one. Everything above the Count line is what I already had. The Count runs first. Then the arithmetic, then Skip and Take. The double in that division matters, because in C# eight hundred divided by three as whole numbers is two hundred sixty-six, and the last two trucks need a page too. Math.Clamp keeps the page number between one and the last page, because anybody can type a page number into the address bar. On SQL Server, page zero would mean a negative offset, and the database refuses that."*
+- [ ] **Say what it is, with it on screen:** *"A new page parameter that starts at one. Everything above the Count line is what I already had. The Count runs first. Then the arithmetic, then Skip and Take. The double in that division matters, because in C# eight hundred divided by twelve as whole numbers is sixty-six, and the last eight trucks need a page too. Math.Clamp keeps the page number between one and the last page, because anybody can type a page number into the address bar. On SQL Server, page zero would mean a negative offset, and the database refuses that."*
 - [ ] Say the goal: *"Last, the links. Previous and Next, and each one carries the search and the city."* `Views/Trucks/Index.cshtml` — select everything and paste:
   ```cshtml
   @model TruckListViewModel
@@ -513,15 +513,15 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 
 ### Walk it
 
-- [ ] **Swipe to the browser**, `/Trucks`. 🎯 **Three cards, `800 trucks on the street.`, `Page 1 of 267`.** Click **Next →**: `/Trucks?page=2`. Then type **`/Trucks?page=267`** into the address bar: two cards, Wandering Waffle and Wandering Wing. *"Eight hundred trucks, three to a page, two hundred sixty-seven pages, and the last one is short."*
-- [ ] Say what to look at: *"Every list is in name order now, because of the OrderBy."* Then type **`/Trucks?page=0`** into the address bar. Page 1. Then **`/Trucks?page=9999`**. `Page 267 of 267`. *"Math.Clamp. Nobody gets an error for typing a number."*
-- [ ] Type `a` in the search box, **Search**. `767 trucks on the street.`, `Page 1 of 256`. Click **Next →**. 🎯 Point at the address bar: **`/Trucks?page=2&search=a`**. *"The link carried the search. Without asp-route-search on it, page 2 would be page 2 of everything, and the search would be gone with no warning."*
-- [ ] Go to **`/Trucks?page=222`**: Roll Models is the middle card. Click **Show the menu** under it. 🎯 `Kimchi Fries · Friday · $9.50` and `Bulgogi Bowl · Saturday · $12.00` under its card, and the address is still `/Trucks?page=222`. *"Last week's script does not care which page this is. It works on whatever cards the server drew."*
-  > 💡 **If someone asks about the add form on a paged list:** measured, an add on page 222 puts the new card there as a fourth card, and the count stays put. A reload files it on whatever page its name sorts to. It is week 14's lesson again: the script changes only the part of the page it touched.
+- [ ] **Swipe to the browser**, `/Trucks`. 🎯 **Twelve cards, `800 trucks on the street.`, `Page 1 of 67`.** Click **Next →**: `/Trucks?page=2`. Then type **`/Trucks?page=67`** into the address bar: eight cards, Wandering Pretzel to Wandering Wing. *"Eight hundred trucks, twelve to a page, sixty-seven pages, and the last one is short."*
+- [ ] Say what to look at: *"Every list is in name order now, because of the OrderBy."* Then type **`/Trucks?page=0`** into the address bar. Page 1. Then **`/Trucks?page=9999`**. `Page 67 of 67`. *"Math.Clamp. Nobody gets an error for typing a number."*
+- [ ] Type `a` in the search box, **Search**. `767 trucks on the street.`, `Page 1 of 64`. Click **Next →**. 🎯 Point at the address bar: **`/Trucks?page=2&search=a`**. *"The link carried the search. Without asp-route-search on it, page 2 would be page 2 of everything, and the search would be gone with no warning."*
+- [ ] Go to **`/Trucks?page=56`**: Roll Models is the fifth card. Click **Show the menu** under it. 🎯 `Kimchi Fries · Friday · $9.50` and `Bulgogi Bowl · Saturday · $12.00` under its card, and the address is still `/Trucks?page=56`. *"Last week's script does not care which page this is. It works on whatever cards the server drew."*
+  > 💡 **If someone asks about the add form on a paged list:** measured, an add on page 56 puts the new card there as a thirteenth card, and the count stays put. A reload files it on whatever page its name sorts to. It is week 14's lesson again: the script changes only the part of the page it touched.
 
 ## Lab D · Task 4 — 15 minutes
 
-- [ ] *"Task 4 is three to a page on your Registry, with the same order: Where, Count, OrderBy, Skip, Take. Your sixty creatures give you twenty pages."*
+- [ ] *"Task 4 puts your Registry in pages, with the same order: Where, Count, OrderBy, Skip, Take. Mine was twelve to a page. Yours is three, because your checks have six creatures and need two pages to test. Your sixty creatures give you twenty pages."*
 - [ ] ⚠️ *"Your links are different from mine. You want a numbered link for every page, so that is a for loop. And every link carries both of your parameters, the search and the status."*
 - [ ] 👀 **Watch for:** `Model.Cryptids.Count` still in the heading — check 4 wants `6 creatures on file` on a page of three. The wrong three creatures on page 1 — `OrderBy` is missing or after `Take`. Check 4 naming `search=e` — a page link with no `asp-route-status`. `/Cryptids?page=99` empty — `Math.Clamp`
 - [ ] **Stop:** the note after **Task 4 in full**. Where they should be: **`Passed: 4`**, and page 2 of a filtered list still filtered
@@ -559,7 +559,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
   // constructor, the same way the controller did.
   public class TruckService : ITruckService
   {
-      private const int PageSize = 3;
+      private const int PageSize = 12;
 
       private readonly CurbsideContext _context;
 
@@ -654,7 +654,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
   builder.Services.AddScoped<ITruckService, TruckService>();
   ```
 - [ ] **Say what it is:** *"One line. When anything asks for an ITruckService, hand it a TruckService."* The terminal restarts by itself — that is the `a`
-- [ ] **Swipe to the browser**, reload. 🎯 **Three cards, `Page 1 of 267`.** *"The same page as before, from the same query. Index is one line now, and the query is called GetList."*
+- [ ] **Swipe to the browser**, reload. 🎯 **Twelve cards, `Page 1 of 67`.** *"The same page as before, from the same query. Index is one line now, and the query is called GetList."*
 
 ### One line changes *(slide 6)*
 

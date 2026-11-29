@@ -81,11 +81,11 @@ Model binding, the same as week 3's `?name=Ada`.
 
 ## A page is Skip and Take
 
-| Page | `Skip((page - 1) * 3)` | `Take(3)` |
+| Page | `Skip((page - 1) * 12)` | `Take(12)` |
 |---|---|---|
-| 1 | 0 | rows 1–3 |
-| 2 | 3 | rows 4–6 |
-| 3 | 6 | rows 7–8 |
+| 1 | 0 | rows 1–12 |
+| 2 | 12 | rows 13–24 |
+| 67 | 792 | rows 793–800 |
 
 **The order matters:** `Where` → `Count` → `OrderBy` → `Skip` → `Take`
 
