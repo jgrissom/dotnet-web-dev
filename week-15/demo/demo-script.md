@@ -327,9 +327,10 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 
 ## Lab C · Task 3 — 17 minutes
 
-- [ ] *"Task 3 is a search box and a dropdown on your Registry. Yours searches three columns: the name, the region and the Latin name."*
+- [ ] *"Task 3 starts the way I did, with one insert in the mssql panel. Fifty-four made-up creatures, so your Registry has sixty. The first line names your database, so change it to the name in your connection string before you run it. Your checks still say six, because they have their own database."*
+- [ ] *"Then a search box and a dropdown on your Registry. Yours searches three columns: the name, the region and the Latin name."*
 - [ ] ⚠️ *"Two things are different from mine. Latin name can be null, so the compiler will warn you until you check it. And your dropdown is not a list out of the database. It is Unconfirmed or Debunked, and those words have to turn into a true or false on IsDebunked."*
-- [ ] 👀 **Watch for:** `The model item passed into the ViewDataDictionary is of type …` — the action or the view is still on the old model; finish both. `CS8602` on `LatinName` — the null check. Check 3 naming the status dropdown — the `Where` needs `c.IsDebunked`, not a comparison with the word. A search that does nothing — the input's `name` and the action's parameter differ
+- [ ] 👀 **Watch for:** `Database 'Cryptids_…' does not exist` — the ✏️ `USE` line still has the placeholder, or a typo. More than 60 on file — the insert ran twice; the 🆘 entry has the undo. `The model item passed into the ViewDataDictionary is of type …` — the action or the view is still on the old model; finish both. `CS8602` on `LatinName` — the null check. Check 3 naming the status dropdown — the `Where` needs `c.IsDebunked`, not a comparison with the word. A search that does nothing — the input's `name` and the action's parameter differ
 - [ ] **Stop:** the note after **Task 3 in full**. Where they should be: **`Passed: 3`**, and `hodag` finding The Hodag in their browser
 
 ## 4 · Pages *(slide 4)*
@@ -520,7 +521,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 
 ## Lab D · Task 4 — 15 minutes
 
-- [ ] *"Task 4 is three to a page on your Registry, with the same order: Where, Count, OrderBy, Skip, Take. Six creatures gives you two pages."*
+- [ ] *"Task 4 is three to a page on your Registry, with the same order: Where, Count, OrderBy, Skip, Take. Your sixty creatures give you twenty pages."*
 - [ ] ⚠️ *"Your links are different from mine. You want a numbered link for every page, so that is a for loop. And every link carries both of your parameters, the search and the status."*
 - [ ] 👀 **Watch for:** `Model.Cryptids.Count` still in the heading — check 4 wants `6 creatures on file` on a page of three. The wrong three creatures on page 1 — `OrderBy` is missing or after `Take`. Check 4 naming `search=e` — a page link with no `asp-route-status`. `/Cryptids?page=99` empty — `Math.Clamp`
 - [ ] **Stop:** the note after **Task 4 in full**. Where they should be: **`Passed: 4`**, and page 2 of a filtered list still filtered
