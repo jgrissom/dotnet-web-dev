@@ -640,7 +640,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 
 ### The container *(slide 5)*
 
-- [ ] Point at the message: *"Read that out with me. ASP.NET tried to make a TrucksController. It looked at the constructor, saw it needs an ITruckService, and could not find one. So something has been building my controllers all along, and it has been filling in that constructor."*
+- [ ] **In the browser**, point at the line under *An unhandled exception occurred while processing the request.*: `InvalidOperationException: Unable to resolve service for type 'Curbside.Services.ITruckService' while attempting to activate 'Curbside.Controllers.TrucksController'.` Say what it means: *"This error names two classes. TrucksController is the one ASP.NET was trying to make. ITruckService is what that controller's constructor asks for, and ASP.NET had nothing to give it. So something has been building my controllers all along, and filling in their constructors."*
 - [ ] 🎞️ **GO TO SLIDE 5** — *Where `_context` comes from* · *"Here is where underscore context comes from. In Program.cs, AddDbContext puts the context on a list. That list is called the container. When a request needs a controller, ASP.NET looks at its constructor and hands it what it asks for from the container. Nothing in my code has ever said new TrucksController. That is dependency injection."*
 - [ ] Still on slide 5, the second row: *"The second row is the same idea. AccountController asks for a UserManager, and AddIdentity is what registered it. The last row is what is missing: nothing has told the container about ITruckService."*
 - [ ] **Swipe to the editor.** `Program.cs` — add the using at the top:
