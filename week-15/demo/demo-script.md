@@ -338,7 +338,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Paste from 
 ### The arithmetic
 
 - [ ] 🎞️ **GO TO SLIDE 4** — *A page is Skip and Take* · *"All of paging is one sum: the page number minus one, times the page size. That is how many rows to skip. The page number is the only thing the server needs from the visitor."*
-- [ ] Still on slide 4, the order line: *"The order is the part to remember. Filter first, or you would search one page. Count next, or you would only know how many are on this page. Sort before you cut, or the database can hand back the rows in any order, and a row can show up on two pages."*
+- [ ] Still on slide 4, the order line: *"The order of the LINQ statements is the part to remember. Filter first, or you would search one page. Count next, or you would only know how many are on this page. Sort before you cut, or the database can hand back the rows in any order, and a row can show up on two pages."*
 
 ### Three to a page
 
