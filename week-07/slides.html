@@ -828,12 +828,12 @@ section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
 ;" data-marpit-pagination-total="19">
 <h2 id="the-deployed-app">The deployed app</h2>
 <p><strong>Two</strong> commands. Azure never saw your secret.</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">az webapp up --name your-app-XX1234 --sku F1 --os-type Linux \
-  --runtime DOTNETCORE:10.0 --location <span class="hljs-string">&quot;&lt;YOUR-US-REGION&gt;&quot;</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">az webapp up <span class="hljs-attr">--name</span> your-app-XX1234 <span class="hljs-attr">--sku</span> F1 <span class="hljs-attr">--os-type</span> Linux \
+  <span class="hljs-attr">--runtime</span> DOTNETCORE:10.0 <span class="hljs-attr">--location</span> <span class="hljs-string">&quot;&lt;YOUR-US-REGION&gt;&quot;</span>
 
-az webapp config appsettings <span class="hljs-built_in">set</span> --name your-app-XX1234 \
-  --resource-group &lt;RG&gt; \
-  --settings ConnectionStrings__DefaultConnection=<span class="hljs-string">&quot;...&quot;</span>
+az webapp config appsettings <span class="hljs-built_in">set</span> <span class="hljs-attr">--name</span> your-app-XX1234 \
+  <span class="hljs-attr">--resource-group</span> &lt;RG&gt; \
+  <span class="hljs-attr">--settings</span> ConnectionStrings__DefaultConnection=<span class="hljs-string">&quot;...&quot;</span>
 </code></pre>
 <p><code>__</code> is <code>:</code> — the bottom of the stack from slide 6.</p>
 <p><img class="emoji" draggable="false" alt="⚠️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/26a0.svg" data-marp-twemoji=""/> <strong>US region.</strong> Canadian regions can't reach the school server.</p>

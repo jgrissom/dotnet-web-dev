@@ -189,7 +189,7 @@ section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">dotnet add package Microsoft.VisualStudio.Web.CodeGeneration.Design
 dotnet add package Microsoft.EntityFrameworkCore.Tools
 
-dotnet tool install --global dotnet-aspnet-codegenerator
+dotnet tool install <span class="hljs-attr">--global</span> dotnet-aspnet-codegenerator
 </code></pre>
 <br />
 <p>The templates · the part that reads your <code>DbContext</code> ·</p>
@@ -235,10 +235,10 @@ section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
 ;" data-marpit-pagination-total="18">
 <h2 id="one-command">One command</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">dotnet aspnet-codegenerator controller \
-  -name TrucksScaffoldController \
-  -m Truck  -dc CurbsideContext \
-  --relativeFolderPath Controllers \
-  --useDefaultLayout --referenceScriptLibraries
+  <span class="hljs-attr">-name</span> TrucksScaffoldController \
+  <span class="hljs-attr">-m</span> Truck  <span class="hljs-attr">-dc</span> CurbsideContext \
+  <span class="hljs-attr">--relativeFolderPath</span> Controllers \
+  <span class="hljs-attr">--useDefaultLayout</span> <span class="hljs-attr">--referenceScriptLibraries</span>
 </code></pre>
 <br />
 <p><strong>One controller. Five views. A few seconds.</strong></p>
