@@ -38,7 +38,7 @@ dotnet-web-dev-course/
   💡 **Check it took:** `ls ~/Repos/dotnet-web-dev-course/instructor/week-04` prints nothing.
 - [ ] **Have VS Code's Open Folder dialog land somewhere sane** — open `~/Repos/dotnet-web-dev-course/instructor/week-04` once beforehand so the picker starts there in §0b, which happens live at 0:05 with the room watching
 - [ ] **Teaching profile in VS Code** (gear, bottom-left → **Profiles** → *Teaching*): C# and mssql extensions only, **no C# Dev Kit** — so your editor matches theirs pixel for pixel. Bump both font sizes **in that profile** so they stick: `terminal.integrated.fontSize` (start around **18**) and `editor.fontSize` (around **16**)
-- [ ] **Say it before you start: *"lids down for this part — you'll build your own tonight."*** They watch you build Curbside; their lab is the *Cryptid Registry* and their homework is a third app. **The predict-then-run tables are where they participate** — those only work if people are looking up
+- [ ] **Say it before you start: *"lids down while I demo — after each part, you do the same thing to your own app."*** They watch you build Curbside; their lab is the *Cryptid Registry* and their homework is a third app. **The predict-then-run tables are where they participate** — those only work if people are looking up
 - [ ] ⚠️ **Know the one prompt that will bite you, and answer it `a` the first time.** Creating a *new* `.cshtml` — §2's `Index.cshtml`, then §5's `Details.cshtml` — is a change hot reload can't apply, so `dotnet watch` stops and asks **`Do you want to restart your app? Yes (y) / No (n) / Always (a) / Never (v)`** in the terminal. Until you answer, the page keeps failing while the file on screen looks perfectly correct. Answer **`a`** at that first prompt and it never asks again all night
 - [ ] Decide now: you will **restore the route pattern** at the end of §1. Say it out loud when you break it
 
@@ -99,6 +99,18 @@ dotnet-web-dev-course/
 - [ ] **Break it #2** — delete `/{id?}` from the pattern, save, visit `/Home/Privacy/7` → **404**. Three segments, a two-segment pattern. **Restore it**
 - [ ] **✓ CHECKPOINT:** routing is configuration, not magic — and the pattern is back to normal (check it!)
 
+## Lab A · Setup — 8 minutes
+
+- [ ] **Say how the lab works, once:** *"The lab comes in five short blocks. After each part of my demo, you do the same thing to the Cryptid Registry. Every block but the last ends at a note in the lab README that says In class, stop here"*
+- [ ] Show **what done looks like** — the answer key **running on localhost** + `dotnet test Cryptids.Checks` printing **6 / 6**. That's `week-04/lab/solution` in the answer-keys repo, opened in a **second VS Code window** (`File → New Window`) so Curbside keeps running in the first; `dotnet run --project Cryptids.Web` in one terminal, the checks in another. Under a minute, a target not a walkthrough. **Nothing is deployed for this** — Azure is their homework, not tonight
+- [ ] **Close that window when you're done with it**, `Ctrl+C` first. Only Curbside should be on screen for the next part
+- [ ] Setup, said once: **`git -C dotnet-web-starters pull` → copy `week-04` out and rename it → open the folder holding *both* projects → two terminals → `dotnet test Cryptids.Checks`** → **1 / 6**, and that 1 is the harness proving itself
+- [ ] Say plainly: **nobody creates a project in the lab.** The model and the seed data ship in the starter — *"the lab is controllers, views and routing. Nobody types six creatures"*
+- [ ] **Say what they're rebuilding:** *"you built these six in flat HTML in week 2 — same creatures, same archive. Tonight the page comes off a model instead of being typed out six times"*
+- [ ] **In-class target: checks 1–4.** Checks 5–6 and the deploy roll into the homework by design — say so
+- [ ] 👀 **Watch for:** `Cryptids.Web` opened instead of the folder above it — `MSB1009` in terminal 2. Anyone typing `dotnet new`
+- [ ] **Stop:** the note at the end of **Setup**. Where they should be: `dotnet test` prints **`Passed: 1`**, and the app is running in terminal 1
+
 ## 2 · A second controller, in two steps *(slides 6–7)*
 
 ### A controller with no view
@@ -124,7 +136,7 @@ dotnet-web-dev-course/
 
 ### Then the view
 
-- [ ] 🎞️ **GO TO SLIDE 7** — *Prove one half at a time*. That's what `Content()` was for; now take the second half. *"Chances are you don't want to return a string (content). Mofe than likely you want to return markup like html, css, js - that's why we return razor views"*
+- [ ] 🎞️ **GO TO SLIDE 7** — *Prove one half at a time*. That's what `Content()` was for; now take the second half. *"Chances are you don't want to return a string (content). More than likely you want to return markup like html, css, js - that's why we return razor views"*
 - [ ] Now swap `Content("trucks!")` for `return View();` → refresh → **error: view not found**
 - [ ] **Read the error out loud.** It names the two paths it searched — `/Views/Trucks/Index.cshtml`, then `/Views/Shared/Index.cshtml`. *"This error doesn't say **broken** — it says **I looked here, and here**"*
 - [ ] Create `Views/Trucks/Index.cshtml` — **type it**:
@@ -135,6 +147,15 @@ dotnet-web-dev-course/
 - [ ] ⚠️ **This is that first restart prompt** — `dotnet watch` is asking in the terminal because the file is new. Answer **`a`**, and `/Trucks` works
 - [ ] **Misname on purpose:** rename the folder `Views/Trucks` → `Views/Truck`, refresh → the error is back. Rename it to `Trucks` again. Three names must agree
 - [ ] **✓ CHECKPOINT:** the room can say what `return View()` looks for, without hedging
+
+## Lab B · Task 2, a controller and its view — 6 minutes
+
+- [ ] *"The same two files I just made: a controller called `CryptidsController`, and a view in a folder called `Cryptids`. One heading in the view is enough for now"*
+- [ ] ⚠️ *"When you create the view, look at terminal 1. It stops and asks if you want to restart. Answer `a`"*
+- [ ] 👀 **Watch for:** `CryptidController`, with no *s*, which answers at `/Cryptid`. The view folder named for the class, `Views/CryptidsController`. The restart prompt waiting in terminal 1
+- [ ] **Stop:** the note after **Task 2**. Where they should be: **`Passed: 2`**
+
+## ☕ Break
 
 ## 3 · Razor playground *(slides 8–12)*
 
@@ -226,6 +247,15 @@ Everything here happens in `Views/Trucks/Index.cshtml`.
   ```
 - [ ] Only one survives. *"Notes-to-self go in `@* *@`"* — small beat, real security lesson
 - [ ] **✓ CHECKPOINT:** every student can answer "does the browser ever see a `foreach`?"
+
+## Lab C · A loop of your own — 5 minutes
+
+- [ ] *"No check on this one. Put an array and a `foreach` in your Index view, the way I just did, and then View Source. Count the list items in your file, and count them in the browser"*
+- [ ] *"Do not polish it. The next task replaces this page"*
+- [ ] 👀 **Watch for:** `@` in front of the `var` inside the block. View Source opened on the wrong tab
+- [ ] **Stop:** the note after **A loop of your own**. Where they should be: a short list on `/Cryptids`, and still **`Passed: 2`**
+
+## ☕ Break
 
 ## 4 · The model arrives *(slides 13–16)*
 
@@ -369,6 +399,13 @@ Everything here happens in `Views/Trucks/Index.cshtml`.
 - [ ] **Cash the contrast from a minute ago:** *"the mismatch needed a visitor to find it. The typo never even built. Same week, two different moments for something to go wrong"*
 - [ ] **✓ CHECKPOINT:** the room has seen typed data go from C# to a table without a single line of JavaScript
 
+## Lab D · Task 3, the archive — 7 minutes
+
+- [ ] *"Now real data. The controller passes `CryptidData.All`, the view declares `@model List<Cryptid>`, and one loop prints the table"*
+- [ ] ⚠️ **The one-letter trap, said again:** *"lowercase `@model` once, at the top. Capital `@Model` everywhere below it"*
+- [ ] 👀 **Watch for:** `CryptidData` red in the controller — the `using Cryptids.Web.Models;` line is missing; `Ctrl/Cmd + .` adds it
+- [ ] **Stop:** the note after **Task 3**. Where they should be: **`Passed: 3`**, and six creatures on `/Cryptids`
+
 ## 5 · Details, and an honest 404 *(slides 17–18)*
 
 ### The Details action
@@ -433,19 +470,16 @@ Everything here happens in `Views/Trucks/Index.cshtml`.
   ```
 - [ ] View Source: **six different hrefs**, each with its own id, generated by one line. Click through two or three
 - [ ] **✓ the moment:** `/Trucks` → click a row → `/Trucks/Details/4` → back. *"That's a website. We built the whole loop tonight"*
-- [ ] Segue to lab: "your turn — the *Cryptid Registry*, six checks, same moves, different data"
 
-## 6 · Hand off to the lab *(slide 19)*
+## Lab E · Tasks 4 to 6, the details page — 14 minutes
 
-- [ ] 🎞️ **GO TO SLIDE 19** — *Lab: Cryptid Registry 👻*. Leave it up for the whole lab; it's the task list
-- [ ] Show **what done looks like** — the answer key **running on localhost** + `dotnet test Cryptids.Checks` printing **6 / 6**. That's `week-04/lab/solution` in the answer-keys repo; `dotnet run` from `Cryptids.Web`, `dotnet test` from the folder above it. ~90 seconds, a target not a walkthrough. **Nothing is deployed for this** — Azure is their homework, not tonight
-- [ ] Setup on screen, said once: **`git -C dotnet-web-starters pull` → copy `week-04` out and rename it → open the folder holding *both* projects → `dotnet test Cryptids.Checks`** → **1 / 6**, and that 1 is the harness proving itself
-- [ ] Say plainly: **nobody creates a project tonight.** The model and the seed data ship in the starter — *"the lab is controllers, views and routing. Nobody types six creatures"*
-- [ ] **In-class target: checks 1–4.** Checks 5–6 and the deploy roll into the homework by design — say so
-- [ ] **Say what they're rebuilding:** *"you built these six in flat HTML in week 2 — same creatures, same archive. Tonight the page comes off a model instead of being typed out six times"*
+- [ ] *"Last block, and it has no stop. Task 4 is one creature on its own page. That is tonight's target. Task 5 is the 404, and task 6 is the link on every row"*
+- [ ] *"If you do not reach 5 and 6, they are Part 1 of your homework, and that is the plan"*
+- [ ] 👀 **Watch for:** `Details` passing the whole list — check 4 fails on purpose. *The model item passed into the ViewDataDictionary is of type…* — the controller and the `@model` line disagree. **Sweep the room for check 4**
+- [ ] **No stop.** This block takes whatever time is left before the wrap-up. Where they should be: **`Passed: 4`** or better
 
-## 7 · Wrap-up, after the lab *(slides 20–21)*
+## 6 · Wrap-up, after the lab *(slides 19–20)*
 
-- [ ] 🎞️ **GO TO SLIDE 20** — *Before next week*. The homework
+- [ ] 🎞️ **GO TO SLIDE 19** — *Before next week*. The homework
 - [ ] 🎯 **Spend the time on the second checkmark — it's the only one that outlives tonight:** *"the topic you pick this week is the app you keep extending for the rest of the semester. In week 9 you add a second related table to it, so pick something that can grow one"* — then land the slide's last line: **pick a topic you can live with**
-- [ ] 🎞️ **GO TO SLIDE 21** — *The chain, complete*. Walk it once: URL → route → controller → model → view
+- [ ] 🎞️ **GO TO SLIDE 20** — *The chain, complete*. Walk it once: URL → route → controller → model → view

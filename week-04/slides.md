@@ -348,19 +348,6 @@ Then visit `/Trucks/Details/999` on purpose.
 
 <!-- _footer: '🖥️ Demo §6' -->
 
-## Lab: Cryptid Registry 👻
-
-- Copy `week-04/` out of the starters clone
-- `dotnet test Cryptids.Checks` → **1 / 6 passing**
-- **Model and data are given** — you write controllers and views
-- A list · a details page · a 404 that's honest
-
-**⏱️ 40 minutes · tonight's target: checks 1–4.** The rest is homework.
-
----
-
-<!-- _footer: '🖥️ Demo §7' -->
-
 ## Before next week
 
 - ✅ Lab to **6 / 6** — not collected, do it anyway
@@ -372,7 +359,7 @@ You'll extend that app every week from here. **Pick a topic you can live with.**
 
 ---
 
-<!-- _footer: '🖥️ Demo §7' -->
+<!-- _footer: '🖥️ Demo §6' -->
 
 ## The chain, complete
 

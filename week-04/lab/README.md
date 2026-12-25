@@ -2,7 +2,7 @@
 
 Six legendary creatures, one archive — **the same six you hand-built in flat HTML back in week 2.** Tonight it stops being three static pages and becomes an app: a list page, a details page, and a 404 that tells the truth. Same rhythm as *First Flight* — run the checks, turn red into green.
 
-**Time:** ~40 minutes in class — **in-class target: checks 1–4 green.** Checks 5–6 (and deploying it) roll into the homework by design.
+**Time:** ~40 minutes in class, in five short blocks — each one follows the part of the demo it practices, and every block but the last ends at an **In class, stop here** note. The blocks are: **setup** · task 2 · a short loop · task 3 · tasks 4 to 6. **In-class target: checks 1–4 green.** Checks 5–6 (and deploying it) roll into the homework by design.
 
 ## Setup
 
@@ -60,6 +60,9 @@ dotnet test Cryptids.Checks
 > [!TIP]
 > **Browser for feel, checks for truth.** Keep the page open while you work — but let `dotnet test` decide when a task is actually done.
 
+> [!NOTE]
+> **In class, stop here.** `dotnet test` should end with **`Passed: 1`**, with your app running in terminal 1. Finished early? Read [What you're given](#what-youre-given) below, and open both files. Working at home? Carry straight on.
+
 ## What you're given
 
 **The model and the data already exist** — don't write them, and don't retype them. Tonight's work is controllers, views, and routing. (The notes explain [what a model class is](../lecture-notes.md#the-model-a-plain-c-class) and [why the list is `static`](../lecture-notes.md#the-seeded-list-a-database-that-isnt-one-yet) — worth reading before the homework, where you write your own.)
@@ -96,13 +99,13 @@ public static class CryptidData
 
 ## The tasks
 
+Check 1 is already green, so the first task is task 2. Each task number is the number of the check it turns green.
+
+### Task 2 — a controller and its view
+
 | # | Check | What to do |
 |---|-------|------------|
 | 2 | `CryptidsPageExists` | Add a `CryptidsController` with an `Index` action, and the matching view `Views/Cryptids/Index.cshtml`. **What's in the view doesn't matter yet** — `<h1>Cryptid Registry 👻</h1>` is plenty (an empty file would pass too). This check only proves the wiring: [three names must agree](../lecture-notes.md#conventions-three-names-that-must-agree). |
-| 3 | `IndexListsEveryCryptid` | Pass the archive to the view (`return View(CryptidData.All);`), declare it with [`@model List<Cryptid>`](../lecture-notes.md#strongly-typed-views-with-model), and [loop it out](../lecture-notes.md#loops-in-a-view) with `@foreach`. **The check only looks for each creature's `Name`** — the other properties are your call. A `<table>` with Name, Region and Sightings is the obvious build, and check 6 will want one more cell for the link. |
-| 4 | `DetailsShowsOneCryptid` | Add a `Details(int id)` action + `Details.cshtml` so `/Cryptids/Details/2` shows **that one creature** — its name *and* its region. [The Index → Details pair](../lecture-notes.md#index-and-details-the-classic-pair). |
-| 5 | `BadIdIsNotFound` | `/Cryptids/Details/999` must return a **404**, not a crash and not a blank page. [`FirstOrDefault` + `NotFound()`](../lecture-notes.md#details-and-the-notfound-guard). |
-| 6 | `IndexLinksToDetails` | Each row links to its own details page — `href="/Cryptids/Details/@cryptid.Id"` inside the loop. |
 
 > [!IMPORTANT]
 > **The first time you create a `.cshtml` file, terminal 1 stops and asks a question.** Hot reload can add code to a running app, but a brand-new view isn't something it can apply, so `dotnet watch` pauses and prints:
@@ -113,10 +116,54 @@ public static class CryptidData
 >
 > **Press `a`** — it restarts, and it never asks again for the rest of the lab. Until you answer, your page keeps failing while the file on screen looks perfectly correct, and there is nothing in the browser to tell you why. It happens on task 2's `Index.cshtml` and again on task 4's `Details.cshtml` if you answered anything other than `a`.
 
+> [!NOTE]
+> **In class, stop here.** `dotnet test` should end with **`Passed: 2`**. Checks 3 to 6 are still red, and that's expected — they come with the next parts of the demo. Finished early? Rename `Views/Cryptids` to `Views/Cryptid`, refresh, and read which paths the error says it searched. Then name it back. Working at home? Carry straight on.
+
+### A loop of your own *(no check)*
+
+Below the heading in `Views/Cryptids/Index.cshtml`, add an array and a [loop](../lecture-notes.md#loops-in-a-view):
+
+```html
+@{
+    var regions = new[] { "Wisconsin", "Scotland", "New Jersey" };
+}
+
+<ul>
+    @foreach (var region in regions)
+    {
+        <li>@region</li>
+    }
+</ul>
+```
+
+Save, then **View Source** on `/Cryptids`. There is one `<li>` in your file and three in what the browser got. Don't polish it — task 3 replaces this page.
+
+> [!NOTE]
+> **In class, stop here.** There's nothing new for `dotnet test` here: still **`Passed: 2`**. Finished early? Add an `@if` that shows a badge when the array has more than two regions in it — `regions.Length`. Working at home? Carry straight on.
+
+### Task 3 — the archive
+
+| # | Check | What to do |
+|---|-------|------------|
+| 3 | `IndexListsEveryCryptid` | Pass the archive to the view (`return View(CryptidData.All);`), declare it with [`@model List<Cryptid>`](../lecture-notes.md#strongly-typed-views-with-model), and [loop it out](../lecture-notes.md#loops-in-a-view) with `@foreach`. **The check only looks for each creature's `Name`** — the other properties are your call. A `<table>` with Name, Region and Sightings is the obvious build, and check 6 will want one more cell for the link. |
+
 > [!TIP]
 > **Your controller needs `using Cryptids.Web.Models;` at the top** before it can see `CryptidData`. Being in the same project isn't enough — [a namespace has to be imported](../lecture-notes.md#namespaces-and-the-using-they-require).
 >
 > If `CryptidData` goes **red**, put your cursor on it and press **Ctrl/Cmd + .** — VS Code offers to add the line for you. If it *doesn't* go red, you probably picked `CryptidData` from the IntelliSense list, and VS Code already added the `using` when you accepted it. Scroll up and look: it's there.
+
+> [!NOTE]
+> **In class, stop here.** `dotnet test` should end with **`Passed: 3`**, with six creatures on `/Cryptids`. Finished early? Put `@Model.Count` in a line above your table. Working at home? Carry straight on.
+
+### Tasks 4 to 6 — the details page
+
+This is the last block, so there's no stop after it. **Check 4 is tonight's target;** 5 and 6 roll into the homework if class ends first.
+
+| # | Check | What to do |
+|---|-------|------------|
+| 4 | `DetailsShowsOneCryptid` | Add a `Details(int id)` action + `Details.cshtml` so `/Cryptids/Details/2` shows **that one creature** — its name *and* its region. [The Index → Details pair](../lecture-notes.md#index-and-details-the-classic-pair). |
+| 5 | `BadIdIsNotFound` | `/Cryptids/Details/999` must return a **404**, not a crash and not a blank page. [`FirstOrDefault` + `NotFound()`](../lecture-notes.md#details-and-the-notfound-guard). |
+| 6 | `IndexLinksToDetails` | Each row links to its own details page — `href="/Cryptids/Details/@cryptid.Id"` inside the loop. |
 
 > [!TIP]
 > Check 4 also asserts the details page does **not** show the whole archive — if you pass `CryptidData.All` to `Details.cshtml`, it'll fail. One creature in, one creature out.
