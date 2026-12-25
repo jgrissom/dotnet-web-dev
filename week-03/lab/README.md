@@ -2,7 +2,7 @@
 
 Your first ASP.NET Core MVC app, built the way you'll work all term: run the checks, turn red into green.
 
-**Time:** ~35 minutes in class — **in-class target: checks 1–4 green.** Checks 5–6 (and deploying it) roll into the homework by design.
+**Time:** ~35 minutes in class, in five short blocks — each one follows the part of the demo it practices, and every block but the last ends at an **In class, stop here** note. The blocks are: **setup** · task 2 · tasks 3 and 4 · tasks 5 and 6 · and a last block for catching up. **In-class target: checks 1–4 green.** Whatever you don't reach of checks 5–6 (and deploying it) rolls into the homework by design.
 
 ## Setup
 
@@ -38,15 +38,28 @@ Your first ASP.NET Core MVC app, built the way you'll work all term: run the che
 
 **Browser for feel, checks for truth.**
 
+> [!NOTE]
+> **In class, stop here.** `dotnet test` should end with **`Passed: 1`**, with your app running in terminal 1. The other five are still red, and that's expected. Finished early? Help a classmate get their second terminal open. Working at home? Carry straight on.
+
 ## The tasks
+
+Check 1 is already green, so the first task is task 2. Each task number is the number of the check it turns green.
+
+### Task 2 — make it yours
 
 | # | Check | What to do |
 |---|-------|------------|
 | 2 | `SiteIsBranded` | Make it yours: the navbar brand in `Views/Shared/_Layout.cshtml` and the home page heading should say **First Flight** (not the project name). |
+
+> [!NOTE]
+> **In class, stop here.** `dotnet test` should end with **`Passed: 2`**, and your page should say First Flight in **both** places — the check goes green after the first one. Checks 3 to 6 are still red, and that's expected — they come with the next parts of the demo. Finished early? Open `Views/Home/Privacy.cshtml` and find the action in `HomeController.cs` that goes with it. Working at home? Carry straight on.
+
+### Tasks 3 and 4 — a page of your own
+
+| # | Check | What to do |
+|---|-------|------------|
 | 3 | `AboutPageExists` | Add an `About` [action](../lecture-notes.md#controllers-and-actions) to `HomeController` and a matching [view](../lecture-notes.md#views-and-razor) — `Views/Home/About.cshtml` with an "About" heading and a sentence about you. ⚠️ **Creating a new `.cshtml` is the one edit `dotnet watch` can't apply live** — answer **`a`** to its restart prompt, or press **`Ctrl+R`** in terminal 1. Until you do, the page keeps saying the view wasn't found even though it's there. |
 | 4 | `AboutIsInTheNav` | Add About to the navbar in `_Layout.cshtml` — copy the Privacy `<li>` and adapt it. |
-| 5 | `HelloGreetsByName` | A `Hello` action that [reads a query parameter](../lecture-notes.md#passing-data-viewdata-and-parameters): `/Home/Hello?name=Ada` returns `Hello, Ada!` (a `Content(...)` result — no view needed). |
-| 6 | `HelloHasADefault` | No name given → `Hello, stranger!` — a nullable parameter and `??` do it in one line. |
 
 > [!IMPORTANT]
 > **Task 3 creates your first `.cshtml` file, and `dotnet watch` will stop and ask you a question about it.** Hot reload can push most edits into a running app, but a brand-new view isn't one of them — so terminal 1 pauses and prints:
@@ -57,6 +70,18 @@ Your first ASP.NET Core MVC app, built the way you'll work all term: run the che
 >
 > **Press `a`.** It restarts, and it won't ask again for the rest of the lab. Until you answer, `/Home/About` keeps failing with the *same* error you were trying to fix, while the file on screen is perfectly correct — and nothing in the browser tells you a terminal is waiting. This is the single most confusing thing that happens tonight, and it happens again in every .NET week from here.
 
+> [!NOTE]
+> **In class, stop here.** `dotnet test` should end with **`Passed: 4`** — that's tonight's in-class target. Finished early? View Source on your About page: no Razor in it anywhere. Working at home? Carry straight on.
+
+### Tasks 5 and 6 — a parameter
+
+| # | Check | What to do |
+|---|-------|------------|
+| 5 | `HelloGreetsByName` | A `Hello` action that [reads a query parameter](../lecture-notes.md#passing-data-viewdata-and-parameters): `/Home/Hello?name=Ada` returns `Hello, Ada!` (a `Content(...)` result — no view needed). |
+| 6 | `HelloHasADefault` | No name given → `Hello, stranger!` — a nullable parameter and `??` do it in one line. |
+
+> [!NOTE]
+> **In class, stop here.** `dotnet test` should end with **`Passed: 6`**. Not there yet? These two roll into the homework. Finished early? Pick something from [Done early](#-done-early) below. Working at home? Carry straight on.
 
 ## Rules
 

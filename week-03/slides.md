@@ -103,7 +103,7 @@ When it breaks: **the status code is clue #1.**
 
 ---
 
-<!-- _footer: '🖥️ Demo §2 · two commands' -->
+<!-- _footer: '🖥️ Demo §2a · two commands' -->
 
 ## Two commands to a working site
 
@@ -118,7 +118,7 @@ dotnet watch                 # runs + restarts on every save
 
 ---
 
-<!-- _footer: '🖥️ Demo §2 · the anatomy tour' -->
+<!-- _footer: '🖥️ Demo §2b · the anatomy tour' -->
 
 ## Project anatomy
 
@@ -134,7 +134,7 @@ CommonGrounds.Web/
 
 ---
 
-<!-- _footer: '🖥️ Demo §2 · five acts' -->
+<!-- _footer: '🖥️ Demo §2b · five acts' -->
 
 ## Program.cs — a five-act story
 
@@ -156,7 +156,7 @@ app.Run();                                          // 5 open the doors
 
 ---
 
-<!-- _footer: '🖥️ Demo §3 · routing, predicted' -->
+<!-- _footer: '🖥️ Demo §3a · routing, predicted' -->
 
 ## The request's journey
 
@@ -174,7 +174,7 @@ The URL doesn't find a **file** anymore. It finds a **method**.
 
 ---
 
-<!-- _footer: '🖥️ Demo §3 · routing, predicted' -->
+<!-- _footer: '🖥️ Demo §3a · routing, predicted' -->
 
 ## Routing: the pattern decoded
 
@@ -191,7 +191,7 @@ Predict before each Enter — including the one that 404s.
 
 ---
 
-<!-- _footer: '🖥️ Demo §3 · the controller' -->
+<!-- _footer: '🖥️ Demo §3a · the controller' -->
 
 ## Controllers and actions
 
@@ -210,7 +210,7 @@ public class MenuController : Controller
 
 ---
 
-<!-- _footer: '🖥️ Demo §3 · the view' -->
+<!-- _footer: '🖥️ Demo §3a · the view' -->
 
 ## Views and Razor — first taste
 
@@ -227,7 +227,7 @@ public class MenuController : Controller
 
 ---
 
-<!-- _footer: '🖥️ Demo §3 · a parameter' -->
+<!-- _footer: '🖥️ Demo §3b · a parameter' -->
 
 ## Passing data in
 
@@ -275,19 +275,6 @@ az webapp up --name ff-web-XX1234 --sku F1 --os-type Linux \
 
 <!-- _footer: '🖥️ Demo §5' -->
 
-## Lab: First Flight
-
-- Copy `week-03/` out of the starters clone, rename it `first-flight`
-- `dotnet test FirstFlight.Checks` → **1 / 6 passing** — turn the other five green
-- Brand it · add an About page · put it in the nav · greet by name
-- Same rhythm as always: one ❌ at a time
-
-**⏱️ 35 minutes**
-
----
-
-<!-- _footer: '🖥️ Demo §6' -->
-
 ## Before next week
 
 - ✅ Lab to **6 / 6** (`dotnet test FirstFlight.Checks`)
@@ -297,7 +284,7 @@ az webapp up --name ff-web-XX1234 --sku F1 --os-type Linux \
 
 ---
 
-<!-- _footer: '🖥️ Demo §6' -->
+<!-- _footer: '🖥️ Demo §5' -->
 
 ## The semester, from tonight's summit
 

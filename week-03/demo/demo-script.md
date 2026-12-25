@@ -22,36 +22,36 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Type the *f
 dotnet-web-dev-course/
 └─ instructor/
    └─ week-03/
-      └─ first-flight/         ← the lab starter, untouched, for §5
-                               ← §2 creates CommonGrounds.Web beside it, live
+      └─ first-flight/         ← the lab starter, untouched, for Labs A and B
+                               ← §2a creates CommonGrounds.Web beside it, live
 ```
 
-Tonight's demo app does not exist yet — building it in front of the room *is* §2. The only thing in the folder before you start is the lab starter, which you don't open until §5. **Every week keeps its own folder here**, so nothing is ever deleted to make room for the next one.
+Tonight's demo app does not exist yet — building it in front of the room *is* §2a. The only thing in the folder before you start is the lab starter, which you don't open until Lab A. **Every week keeps its own folder here**, so nothing is ever deleted to make room for the next one.
 
 - [ ] **Make tonight's folder** (harmless if it's already there):
   ```bash
   mkdir -p ~/Repos/dotnet-web-dev-course/instructor/week-03
   ```
-- [ ] ⚠️ **Rehearsed already? Clear just this week's app**, or §2's `dotnet new mvc` refuses a folder that already holds a project:
+- [ ] ⚠️ **Rehearsed already? Clear just this week's app**, or §2a's `dotnet new mvc` refuses a folder that already holds a project:
   ```bash
   rm -rf ~/Repos/dotnet-web-dev-course/instructor/week-03/CommonGrounds.Web
   ```
   💡 **Check it took:** `ls ~/Repos/dotnet-web-dev-course/instructor/week-03` shows **no `CommonGrounds.Web`**. `first-flight` being there is fine — that's the next step's job.
-- [ ] **Have the lab starter ready too — §5 walks the room through it.** A copy of week 3's starter, renamed exactly as students rename theirs:
+- [ ] **Have the lab starter ready too — Labs A and B walk the room through it.** A copy of week 3's starter, renamed exactly as students rename theirs:
   ```bash
   rm -rf ~/Repos/dotnet-web-dev-course/instructor/week-03/first-flight
   cp -R ~/Repos/dotnet-web-starters/week-03 ~/Repos/dotnet-web-dev-course/instructor/week-03/first-flight
   ```
-  💡 **Check it took:** from that folder, `dotnet test FirstFlight.Checks` ends `Failed: 5, Passed: 1` — the state the room will be in. ⚠️ **Re-run those two lines after any rehearsal**, or §5 opens on a starter you already fixed and the first beat has nothing to show
-- [ ] **Have VS Code's Open Folder dialog land somewhere sane** — open `~/Repos/dotnet-web-dev-course/instructor/week-03` once beforehand so the picker starts there in §2 and you aren't navigating your home directory on the projector
+  💡 **Check it took:** from that folder, `dotnet test FirstFlight.Checks` ends `Failed: 5, Passed: 1` — the state the room will be in. ⚠️ **Re-run those two lines after any rehearsal**, or Lab A opens on a starter you already fixed and the first beat has nothing to show
+- [ ] **Have VS Code's Open Folder dialog land somewhere sane** — open `~/Repos/dotnet-web-dev-course/instructor/week-03` once beforehand so the picker starts there in §2a and you aren't navigating your home directory on the projector
 - [ ] **Teaching profile in VS Code** (gear, bottom-left → **Profiles** → *Teaching*): C# and mssql extensions only, **no C# Dev Kit** — so your editor matches theirs pixel for pixel, with no Solution Explorer they don't have. Bump both font sizes **in that profile** so they stick: `terminal.integrated.fontSize` (start around **18** — §2 and §4 are read from the terminal all night) and `editor.fontSize` (around **16**)
-- [ ] **Say it before you start: *"lids down for this part — everything I do to CommonGrounds, you'll do to First Flight in the lab."*** You build *CommonGrounds*; their lab is *First Flight*. **The predict-then-run beats are where they participate**
+- [ ] **Say it before you start: *"lids down while I demo — after each part, you do the same thing to First Flight."*** You build *CommonGrounds*; their lab is *First Flight*. **The predict-then-run beats are where they participate**
 - [ ] Azure app name chosen (`cg-web-XXXX`); logged out of `az` if demoing the login
 - [ ] **[Common Grounds Coffee](https://jgrissom.github.io/dotnet-web-dev/week-02/demo/) open in a tab for §1** — the finished coffee shop from week 2's demo. ⚠️ **Slide 3's example request is a `GET` for this exact page** (`GET /dotnet-web-dev/week-02/demo/`, `Host: jgrissom.github.io`), so the panel you open in §1 shows the very request the slide just described — say so when you get there
 
 **🖥️ On screen, at curtain** — checklist above done, this is what the room walks in to; tonight's app does not exist yet:
 
-- **VS Code** — nothing open. §2 creates `CommonGrounds.Web` live, and the Open Folder dialog is pre-landed on `~/Repos/dotnet-web-dev-course/instructor/week-03` so the picker starts there
+- **VS Code** — nothing open. §2a creates `CommonGrounds.Web` live, and the Open Folder dialog is pre-landed on `~/Repos/dotnet-web-dev-course/instructor/week-03` so the picker starts there
 - **Browser** — one tab on week 2's finished Common Grounds page, which is the exact request §1 opens the Network panel on
 
 ## 1 · Real HTTP in DevTools *(slides 2–5)*
@@ -78,7 +78,7 @@ Tonight's demo app does not exist yet — building it in front of the room *is* 
 - [ ] Type a garbage path (`…/demo/nope.html`) → **404** in the list, red. *"Status codes are clue #1"*
 - [ ] **✓ say it:** *"two weeks of 'the browser asks' — tonight we build the thing that answers"*
 
-## 2 · Create it, run it, tour it *(slides 6–8)*
+## 2a · Create it and run it *(slide 6)*
 
 ### Two commands
 
@@ -94,7 +94,33 @@ Tonight's demo app does not exist yet — building it in front of the room *is* 
   ```
 - [ ] Browser opens → a working, styled site from **two commands**. Let that breathe *(the slide behind you says two — don't say three)*
 
+## Lab A · Setup — 8 minutes
+
+- [ ] **Say how the lab works, once:** *"The lab comes in five short blocks. After each part of my demo, you do the same thing to your own app, First Flight. Every block but the last ends at a note in the lab README that says In class, stop here"*
+- [ ] ⚠️ **Leave `CommonGrounds.Web` open and `dotnet watch` running in it — you come back to it.** For everything in the lab blocks use a **second VS Code window**: `File → New Window`
+- [ ] Show **what done looks like** — the answer key **on your own machine**, in `~/Repos/dotnet-web-dev-answer-keys/week-03/lab/solution`, opened in that second window: `dotnet run --project FirstFlight.Web`, then in a second terminal `dotnet test FirstFlight.Checks`, printing **6 / 6**. Under a minute, a target not a walkthrough. **Nothing is deployed for this** — putting theirs on Azure is the homework
+- [ ] 🛑 **`Ctrl+C` the answer key before you go any further.** It and the starter are the same project, so they want the **same port** — leave it running and the next command dies on `Failed to bind to address http://127.0.0.1:5185: address already in use`. Stopping it also means only one First Flight is on screen: two of them, near-identical, is how you edit one and refresh the other's tab and debug a file that was already right
+- [ ] **Then show the first run — on a copy of *their* starter.** In the same second window, open `instructor/week-03/first-flight` and say which is which: *"that was the finished one. This is exactly what you're about to copy out — same six checks, none of them done"*
+- [ ] **Terminal 1 — the app.** Browser opens:
+  ```bash
+  dotnet watch --project FirstFlight.Web
+  ```
+- [ ] **Terminal 2 — the checks.** The `+` in the terminal panel. **Stay in `first-flight`; don't `cd` anywhere:**
+  ```bash
+  dotnet test FirstFlight.Checks
+  ```
+- [ ] **`Failed: 5, Passed: 1`.** ⚠️ **This is the moment two terminals makes sense, so say it here rather than as a rule:** *"the first terminal never gave me a prompt back — `dotnet watch` is still running in it. That's not a preference, it's why you need a second one"*
+- [ ] ⚠️ **Name the error they'll hit, before they hit it:** run the checks from inside `FirstFlight.Web` and you get `MSBUILD : error MSB1009: Project file does not exist.` — *"that one means you're in the wrong folder. `cd ..` and run it again"*
+- [ ] **Name tonight's target:** *"six checks, and the first one is free — it only proves the harness runs. Tonight I want you at four. Anything after that, and the deploy, is the homework"*
+- [ ] 💡 **Nothing in the lab is collected** — worth saying once, because it changes how they use the checks: *"I never run `dotnet test` on your repo. The points come from the deployed site. This is how you get there, not what I grade"*
+- [ ] 👀 **Watch for:** `week-03` opened from inside the clone. One of the two project folders opened instead of `first-flight`. A copy with no second terminal
+- [ ] **Stop:** the note at the end of **Setup**. Where they should be: `dotnet test` prints **`Passed: 1`**, and the app is running in terminal 1
+
+## 2b · Tour it *(slides 7–8)*
+
 ### The anatomy tour
+
+- [ ] **Back to the `CommonGrounds.Web` window** — it's still running
 
 - [ ] 🎞️ **GO TO SLIDE 7** — *Project anatomy* · *"let's take a look at the project anatomy"*. The folder map is on it; now walk the real thing
 - [ ] **Anatomy tour in VS Code** (keep `dotnet watch` running): `Controllers/HomeController.cs` → `Views/Home/` → `Views/Shared/_Layout.cshtml` (point at the navbar markup — *"bootstrap classes, recognize them?"*) → `wwwroot/lib/bootstrap` (*"the locally bundled delivery I promised"*)
@@ -119,7 +145,22 @@ Tonight's demo app does not exist yet — building it in front of the room *is* 
   </details>
 - [ ] **✓ CHECKPOINT:** app running, room has seen every folder earn its name
 
-## 3 · The MVC journey: Menu + a parameter *(slides 9–13)*
+## Lab B · Task 2, make it yours — 7 minutes
+
+- [ ] **In your First Flight window, run the loop once for them.** Read check 2's failure off the screen — it says what it *wanted*, not just that it broke:
+  ```
+  the home page doesn't say "First Flight" anywhere. That's task 2, and it's two edits: …
+  ```
+- [ ] **Fix it in front of them:** the navbar brand in `Views/Shared/_Layout.cshtml` and the `<h1>` in `Views/Home/Index.cshtml`, both to **First Flight**. Save — **the browser updates itself.** Point at that; it's `dotnet watch` earning its keep
+- [ ] **Terminal 2 again:** `dotnet test FirstFlight.Checks` → check 2 goes green. *"One check. That's the whole rhythm — read the red, change one thing, run it again"*
+- [ ] *"Now the same on yours. Two files: the layout, and the home page"*
+- [ ] **Close your First Flight window when they start**, `Ctrl+C` in terminal 1 first — you're done with it until the last block, and only `CommonGrounds.Web` should be on screen for the next part
+- [ ] 👀 **Watch for:** one edit made and not the other. **Check 2 goes green after either one**, so look at their page: the navbar and the heading should both say First Flight. The checks typed into terminal 1, where nothing happens
+- [ ] **Stop:** the note after **Task 2**. Where they should be: **`Passed: 2`**
+
+## ☕ Break
+
+## 3a · The MVC journey: Menu *(slides 9–12)*
 
 ### Routing, predicted
 
@@ -166,6 +207,17 @@ Tonight's demo app does not exist yet — building it in front of the room *is* 
 - [ ] `/Menu` works. **✓ say it:** *"URL → method → view, and nobody registered anything anywhere"*
 - [ ] View Source on `/Menu`: no Razor in sight — the server rendered pure HTML
 
+## Lab C · Tasks 3 and 4, a page of your own — 8 minutes
+
+- [ ] *"An action and a view called About, on the Home controller you already have. Then a link to it in the navbar. The Privacy page is your example for both"*
+- [ ] ⚠️ *"When you create the view, look at terminal 1. It stops and asks if you want to restart your app. Answer `a`"*
+- [ ] 👀 **Watch for:** *The view 'About' was not found* with the file right there — the prompt is waiting in terminal 1. `About.cshtml` created in `Views/Shared/` or in a new folder instead of `Views/Home/`
+- [ ] **Stop:** the note after **Tasks 3 and 4**. Where they should be: **`Passed: 4`** — tonight's in-class target. **Sweep the room here**
+
+## ☕ Break
+
+## 3b · The MVC journey: a parameter *(slide 13)*
+
 ### A parameter
 
 - [ ] 🎞️ **GO TO SLIDE 13** — *Passing data in*
@@ -180,6 +232,12 @@ Tonight's demo app does not exist yet — building it in front of the room *is* 
 - [ ] Predict-then-run: `/Menu/Special?item=chai` → `/Menu/Special` → `/Menu/Special?item=oat%20milk%20latte`
 - [ ] **✓ CHECKPOINT:** the room can trace `?item=chai` from URL bar to `string? item` to the response
 
+## Lab D · Tasks 5 and 6, a parameter — 6 minutes
+
+- [ ] *"The action I just wrote, with your words in it. It is called Hello, it takes a name, and it says stranger when nobody gives one"*
+- [ ] 👀 **Watch for:** a parameter that isn't called `name`, so it's always `null`. `Hello` written in a new controller instead of `HomeController`
+- [ ] **Stop:** the note after **Tasks 5 and 6**. Where they should be: **`Passed: 6`**, or still working — these two roll into the homework if the clock wins
+
 ## 4 · Ship it *(slides 14–15)*
 
 ### What Azure is
@@ -192,7 +250,7 @@ Tonight's demo app does not exist yet — building it in front of the room *is* 
 
 - [ ] 🎞️ **GO TO SLIDE 15** — *One command to the cloud*
 - [ ] ⚠️ **Read the comment on the first line out loud before anything else:** *"inside the web project folder. `az webapp up` ships the folder you are standing in, and standing in the wrong one is the single most common way this goes wrong"*
-- [ ] Stop `dotnet watch`. From **inside** `CommonGrounds.Web/`:
+- [ ] In the `CommonGrounds.Web` window, stop `dotnet watch`. From **inside** `CommonGrounds.Web/`:
   ```bash
   az webapp up --name cg-web-XXXX --sku F1 --os-type Linux \
     --runtime DOTNETCORE:10.0 --location northcentralus
@@ -209,34 +267,17 @@ Tonight's demo app does not exist yet — building it in front of the room *is* 
 - [ ] ⚠️ **If it fails on the name** — `--name` has to be globally unique across all of Azure. Change the digits and re-run; say what happened rather than hiding it, because it's the error most likely to hit them tonight
 - [ ] URL prints → open it → **`/Menu/Special?item=victory`** on the projector
 - [ ] **✓ the moment:** phones out — everyone loads *your* URL. C# they watched being written, answering the whole room's requests
-- [ ] Segue to lab: "your turn — First Flight, six checks, same moves"
+- [ ] Segue to the last lab block: *"back to First Flight, for anything that is still red"*
 
-## 5 · Hand off to the lab *(slide 16)*
+## Lab E · Catch up — 6 minutes
 
-- [ ] 🎞️ **GO TO SLIDE 16** — *Lab: First Flight*. Leave it up for the whole lab; it's the task list
-- [ ] Show **what done looks like** — the answer key **on your own machine**, in `~/Repos/dotnet-web-dev-answer-keys/week-03/lab/solution`: `dotnet run` from `FirstFlight.Web`, then `dotnet test FirstFlight.Checks` from the folder above it, printing **6 / 6**. ~90 seconds, a target not a walkthrough. **Nothing is deployed for this** — the Azure URL from §4 is mine; theirs is the homework
-- [ ] 🛑 **`Ctrl+C` the answer key before you go any further.** It and the starter are the same project, so they want the **same port** — leave it running and the next command dies on `Failed to bind to address http://127.0.0.1:5185: address already in use`. Stopping it also means only one First Flight is on screen: two of them, near-identical, is how you edit one and refresh the other's tab and debug a file that was already right
-- [ ] **Then show how to take the first step — on a copy of *their* starter.** Open `instructor/week-03/first-flight` and say which is which: *"that was the finished one. This is exactly what you're about to copy out — same six checks, none of them done"*
-- [ ] **Terminal 1 — the app.** `cd FirstFlight.Web`, then `dotnet watch`. Browser opens
-- [ ] **Terminal 2 — the checks.** The `+` in the terminal panel. **Stay in `first-flight`; don't `cd` anywhere:**
-  ```bash
-  dotnet test FirstFlight.Checks
-  ```
-- [ ] **`Failed: 5, Passed: 1`.** ⚠️ **This is the moment two terminals makes sense, so say it here rather than as a rule:** *"the first terminal never gave me a prompt back — `dotnet watch` is still running in it. That's not a preference, it's why you need a second one"*
-- [ ] **Read check 2's failure off the screen** — it says what it *wanted*, not just that it broke:
-  ```
-  Assert.Contains() Failure: Sub-string not found
-  Not found: "First Flight"
-  ```
-- [ ] **Fix it in front of them:** the navbar brand in `Views/Shared/_Layout.cshtml` and the `<h1>` in `Views/Home/Index.cshtml`, both to **First Flight**. Save — **the browser updates itself.** Point at that; it's `dotnet watch` earning its keep
-- [ ] **Terminal 2 again:** `dotnet test FirstFlight.Checks` → check 2 goes green. *"One check. That's the whole rhythm — read the red, change one thing, run it again"*
-- [ ] ⚠️ **Name the error they'll hit, before they hit it:** run the checks from inside `FirstFlight.Web` and you get `MSBUILD : error MSB1009: Project file does not exist.` — *"that one means you're in the wrong folder. `cd ..` and run it again"*
-- [ ] **Name tonight's target off the slide:** *"six checks, and the first one is free — it only proves the harness runs. Tonight I want you at four. Five, six and the deploy are the homework, by design"*
-- [ ] 💡 **Nothing in the lab is collected** — worth saying once, because it changes how they use the checks: *"I never run `dotnet test` on your repo. The points come from the deployed site. This is how you get there, not what I grade"*
+- [ ] *"This is the last block, and it has no stop. Finish anything red. If you are at six, finish steps 1 and 2 of the deploy guide, so the homework starts at the deploy itself"*
+- [ ] ⚠️ *"If you are at four, you are where I wanted you tonight. Five, six and the deploy are the homework"*
+- [ ] **No stop.** This block takes whatever time is left before the wrap-up
 
-## 6 · Wrap-up, after the lab *(slides 17–18)*
+## 5 · Wrap-up, after the lab *(slides 16–17)*
 
-- [ ] 🎞️ **GO TO SLIDE 17** — *Before next week*. The homework
+- [ ] 🎞️ **GO TO SLIDE 16** — *Before next week*. The homework
 - [ ] **Land the last line:** *"the Cryptid Registry you built out of flat HTML in week 2 — next week you build it again in C#, and this time the pages come off a model"*
-- [ ] 🎞️ **GO TO SLIDE 18** — *The semester, from tonight's summit*. Where the next thirteen weeks go
+- [ ] 🎞️ **GO TO SLIDE 17** — *The semester, from tonight's summit*. Where the next thirteen weeks go
 - [ ] 🎯 **Trace the chain, then land the last line:** *"browser, HTTP, routing, C#, HTML, Azure — every link in that chain ran on screen tonight, and the last one is your homework. Week 7 adds a database. Everything between here and there is refinement of a pipeline you have already watched work"*
