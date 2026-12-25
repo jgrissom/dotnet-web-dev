@@ -32,16 +32,16 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Type the *f
   ```
 - [ ] **Set the Port box at the top of this page** to whatever `dotnet watch` just printed — `Now listening on: http://localhost:5164`. Every `localhost` URL in this sheet retargets to match, including what the **Copy** buttons put on your clipboard, and it's remembered next time. §2's `curl` is the one that cares
 - [ ] **Park two browser tabs**: `/Trucks` and `/Trucks/Details/2`
-- [ ] **Dev tools open on the `/Trucks` tab, on the Network panel** — you're in it four times tonight (§1's payload, §3's 302, and both halves of §4) and fumbling for it kills the beat. ⚠️ **Check once that a submitted POST stays in the log.** Chrome clears the log when the page navigates and normally records the POST as the first entry of the new page — §4's *before* half depends on that entry being visible. If it isn't, tick **Preserve log**. ⚠️ **Rehearsed already? Put the Payload view back to parsed** — Chrome remembers the `view source` toggle per profile, and §1's beat opens by pointing at the parsed table
+- [ ] **Dev tools open on the `/Trucks` tab, on the Network panel** — you're in it four times tonight (§1's payload, §3b's 302, and both halves of §4) and fumbling for it kills the beat. ⚠️ **Check once that a submitted POST stays in the log.** Chrome clears the log when the page navigates and normally records the POST as the first entry of the new page — §4's *before* half depends on that entry being visible. If it isn't, tick **Preserve log**. ⚠️ **Rehearsed already? Put the Payload view back to parsed** — Chrome remembers the `view source` toggle per profile, and §1's beat opens by pointing at the parsed table
 - [ ] **Keep the terminal visible** (it's sized in the Teaching profile below). In §1 it stops being where the app runs and becomes the thing everyone is looking at
 - [ ] **Learn how to clear it before you need it — you can't type `clear`.** `dotnet watch` is running in that terminal, so the shell is *not* at a prompt and your keystrokes go to the watcher, not to a shell. Clear it from the **editor** instead:
   - **Mac:** focus the terminal, press **⌘K**
   - **Windows / Linux:** **right-click the terminal → Clear** *(there's no default shortcut)*
   - **Either:** Command Palette (**⇧⌘P** / **Ctrl+Shift+P**) → *Terminal: Clear*
   
-  You need it three times tonight — once each in §1, §2 and §3 — and a wiped terminal with exactly one object in it reads instantly from the back row
+  You need it three times tonight — once each in §1, §2 and §3a — and a wiped terminal with exactly one object in it reads instantly from the back row
 - [ ] **Teaching profile in VS Code** (gear, bottom-left → **Profiles** → *Teaching*): C# and mssql extensions only, **no C# Dev Kit**. Bump both font sizes **in that profile** so they stick: `terminal.integrated.fontSize` (start around **18** — §1 turns the terminal into the thing everyone is looking at) and `editor.fontSize` (around **16**)
-- [ ] **Say it before you start: *"lids down for this part — you'll build it yourself in the lab."*** Nobody can follow along tonight even if they want to; Curbside isn't in the public repo. And the four breaks below would take the whole room down with them. **The predict-then-run moments are where they participate** — those only work if people are looking up
+- [ ] **Say it before you start: *"lids down while I demo — after each part, you do the same thing to your own app."*** Nobody can follow along tonight even if they want to; Curbside isn't in the public repo. And the four breaks below would take the whole room down with them. **The predict-then-run moments are where they participate** — those only work if people are looking up
 - [ ] Sanity check: `/Trucks` shows six cards **and the `＋ Add a truck` button**, `/Trucks/Details/1` shows the "Also in Madison" panel. **Don't click the button yet** — a 404 during setup is expected, but you want its first press to be the one in §1 that works
 
 > [!NOTE]
@@ -180,6 +180,18 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Type the *f
 - [ ] ⚠️ **Say the silent-failure version out loud, because it's the one they'll hit in the lab:** *"if you write only the GET action and no POST at all, clicking Submit gives you back a blank form. No error, nothing in the log — the POST just landed on the GET action. If your form 'does nothing', that's it."*
 - [ ] **✓ CHECKPOINT:** the room can say what model binding matches on
 
+## Lab A · Setup — 8 minutes
+
+- [ ] **Say how the lab works, once:** *"The lab comes in five short blocks. After each part of my demo, you do the same thing to the Cryptid Registry. Every block but the last ends at a note in the lab README that says In class, stop here"*
+- [ ] Show **what done looks like** — the answer key **running on localhost**, form working, and `dotnet test Cryptids.Checks` printing **6 / 6**. That's `week-06/lab/solution` in the answer-keys repo, opened in a **second VS Code window** (`File → New Window`) so Curbside keeps running in the first; `dotnet run --project Cryptids.Web` in one terminal, the checks in another. Under a minute, a target not a walkthrough. **Nothing is deployed for this** — Azure is their homework, not tonight
+- [ ] **Close that window when you're done with it**, `Ctrl+C` first. Only Curbside should be on screen for the next part
+- [ ] Setup, said once: **`git -C dotnet-web-starters pull` → copy `week-06` out and rename it → open the folder holding *both* projects → two terminals → `dotnet test Cryptids.Checks`**
+- [ ] Say plainly: **the app arrives with last week's shell on it.** Nobody is blocked tonight by an unfinished week 5. Check 1 proves it
+- [ ] **In-class target: checks 1–5.** Check 6 is a three-line paste and can roll into the homework
+- [ ] ⚠️ **Warn them the checks post to their form.** Check 4 files a report called **The Beast of Bray Road**. It goes into the copy of the app the test starts for itself, so it is not in the browser tab they have open
+- [ ] 👀 **Watch for:** `Cryptids.Web` opened instead of the folder above it — `MSB1009` in terminal 2
+- [ ] **Stop:** the note at the end of **Setup**. Where they should be: **`Passed: 1`**, and the app running in terminal 1
+
 ## 2 · The same form, with tag helpers *(slides 7–9)*
 
 - [ ] **Frame it in the editor, with the plain form still on screen** — count what's wrong, name the one cause, then say what a tag helper actually is
@@ -264,7 +276,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Type the *f
 - [ ] Refresh. **It's a real form now**, styled by the Bootswatch theme from last week, and you wrote no CSS
 - [ ] **View Source** and land three things:
   - `IsOpenLate` is a **checkbox** — the `bool` chose that — with `value="true"`. ⚠️ **The companion `<input name="IsOpenLate" type="hidden" value="false" />` is not beside it — Razor parks it at the *bottom of the form*, just inside `</form>`. Scroll down for it** (it's the last thing in the form; you'll be back here in a minute for the token, which sits right before it). *"An unchecked box sends nothing at all, so without that hidden field a 'no' and a missing field would look identical. Razor sends false, and ticking the box overrides it"*
-  - `Rating` is still `type="text"` *(the number box is for whole numbers)*, but it picked up **`data-val-number="The field Rating must be a number."`** — 🔗 *"that's the banana rule from twenty minutes ago, now written into the HTML. Nobody's reading it yet"*
+  - `Rating` is still `type="text"` *(the number box is for whole numbers)*, but it picked up **`data-val-number="The field Rating must be a number."`** — 🔗 *"that's the banana rule from the plain form, now written into the HTML. Nobody's reading it yet"*
   - the `<span>`s and the summary `<div>` rendered **empty**. *"Those are sockets. Part 3 plugs the errors in"*
 - [ ] 🎞️ **GO TO SLIDE 8** — *A checkbox casts a shadow* — straight after you've found the hidden field in View Source, while it's still fresh
 - [ ] **Clear the terminal**, then resubmit — **with the box ticked**. The page just says *"look at the terminal 👀"* as always, so **read the terminal**, and the last line is the new one:
@@ -292,7 +304,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Type the *f
 You can't stage this attack in the browser — the browser is *on your site*, so Razor keeps putting a valid token in the page. `curl` is the other site: a request from nowhere, no page, no token. Same command twice, one line of C# in between. Budget two minutes.
 
 > [!TIP]
-> **Short on time? Cut this whole section — decide now, before you split the terminal.** It's a recognition item, not a mental model, and §3 needs the minutes more. Type the attribute anyway (it's on slide 9), say the 400 out loud, and move on: nothing later in the demo depends on the filter actually being live, because every submission from here on comes from a real page with a real token.
+> **Short on time? Cut this whole section — decide now, before you split the terminal.** It's a recognition item, not a mental model, and §3a and §3b need the minutes more. Type the attribute anyway (it's on slide 9), say the 400 out loud, and move on: nothing later in the demo depends on the filter actually being live, because every submission from here on comes from a real page with a real token.
 
 - [ ] **Split the terminal — don't kill `dotnet watch`.** ⌃⇧5 in VS Code, or the split icon on the terminal pane. You want the watch output still visible in the other pane; **that pane is the evidence**, both times
 - [ ] ⚠️ **The port below is whatever the Port box at the top says** — set it in §0 and the `curl` is already correct. If you're reading this as raw Markdown on GitHub there's no box, so check the command against the watch output before you paste it
@@ -341,7 +353,18 @@ You can't stage this attack in the browser — the browser is *on your site*, so
 - [ ] Now **submit the real form in the browser** — it still works. *"Same server, same action. The difference is that this request came from a page that had the token in it."*
 
 
-## 3 · Rules that live on the model *(slides 10–16)* — **the load-bearing segment**
+## Lab B · Task 2, the form page — 10 minutes
+
+- [ ] *"One action, one view, and one link. The form is the same shape as mine, with one more field"*
+- [ ] ⚠️ **Say that their form is longer than mine.** Curbside has four fields and a checkbox; the Cryptid's fields are different, and one of them is a year. The markup is all in the lab README as a paste
+- [ ] ⚠️ *"It is a new `.cshtml`, so terminal 1 stops and asks to restart. Answer `a`"*
+- [ ] *"Then View Source on your form and find the names, the labels and the hidden token. If you press File it, you get a blank form back. That is expected. There is nothing on the other end yet"*
+- [ ] 👀 **Watch for:** the restart prompt waiting in terminal 1. The link added to `Views/Home/Index.cshtml` instead of the list page — check 2 names the file it wants
+- [ ] **Stop:** the note after **Task 2**. Where they should be: **`Passed: 2`**
+
+## ☕ Break
+
+## 3a · Rules that live on the model *(slides 10–12)* — **the load-bearing segment**
 
 > [!IMPORTANT]
 > If §1 or §2 ran long, take the time out of §4's second half, **not out of this**. The `ModelState.IsValid` break and the refresh-double-post break are the two moments that can't be recovered by reading the notes later.
@@ -399,10 +422,21 @@ You can't stage this attack in the browser — the browser is *on your site*, so
 
   </details>
 
+- [ ] ⚠️ **`Ctrl+R` in the watch terminal before you refresh.** These are attribute-only edits, and hot reload can apply half of them: the label changes, `Hot reload succeeded` prints, and the `data-val-*` attributes on slide 12 are still the old ones
 - [ ] Refresh the form. **The checkbox label now reads "Open late?"** — *"I changed the model and the form changed, because the label was reading the model the whole time"*
 - [ ] 🎞️ **GO TO SLIDE 12** — *...and they end up in the HTML* · then **View Source on the Name input** and put it next to the one from §2: `maxlength="50"` and `data-val-length` are new, and `data-val-required` has stopped saying *"The Name field is required."* and started saying **mine**. *"My rules are in the HTML now, in my words."*
 - [ ] Mention `{1}` and `{2}` in the Range message: the bounds fill themselves in, so the message can't drift from the rule
 - [ ] ⚠️ **Say the implicit-required thing before it bites them:** *"`Rating` has no `[Required]`, but leave it blank and it'll complain anyway — a `double` has nowhere to put 'empty'. If you want a genuinely optional number, the property has to be `double?`"*
+
+## Lab C · Task 3, the rules — 8 minutes
+
+- [ ] *"Same attributes, on your model. Type these rather than pasting them. There are four, and they are this week's whole vocabulary"*
+- [ ] Name the one exact string check 3 wants: **`[Display(Name = "First sighted")]`**
+- [ ] ⚠️ *"When you have saved the file, press Ctrl R in terminal 1, then reload the form. Attributes do not always show up without a restart"*
+- [ ] 👀 **Watch for:** the `using System.ComponentModel.DataAnnotations;` line missing — every attribute goes red at once
+- [ ] **Stop:** the note after **Task 3**. Where they should be: **`Passed: 3`**, and the year's label reading *First sighted*
+
+## 3b · The guard and the redirect *(slides 13–16)*
 
 ### ModelState *(slide 13)*
 
@@ -461,6 +495,15 @@ You can't stage this attack in the browser — the browser is *on your site*, so
 - [ ] *"Last thing on this line — `nameof(Index)` rather than the string. `nameof` is a compiler thing: it hands back the name of that method as text, so it compiles to exactly the same word. The difference shows up the day someone renames that action. The string still builds, and sends people to a URL that 404s. `nameof` stops building, and tells you which line."*
 - [ ] **✓ CHECKPOINT:** the room can say what `ModelState.IsValid` is reading, and why a redirect follows a successful POST
 
+## Lab D · Tasks 4 and 5, the POST action and the guard — 14 minutes
+
+- [ ] *"Task 4 is the second Create action: give it an id, add it, redirect. Do that one first and file a good report. Task 5 is the guard, and it goes above everything else in that action"*
+- [ ] *"In between the two, file a bad report and watch it get accepted"*
+- [ ] 👀 **Watch for:** a blank form coming back — no `[HttpPost]` action. `AmbiguousMatchException` that stays after the fix — `Ctrl+R` in terminal 1. The guard placed below `Add`. **Sweep the room for check 5** — it's tonight's target
+- [ ] **Stop:** the note after **Task 5**. Where they should be: **`Passed: 5`**
+
+## ☕ Break
+
 ## 4 · The same rules, in the browser *(slides 17–18)*
 
 - [ ] **Measure the before.** On `/Trucks/Create`, **Network** panel open — **clear the log** (the ⃠ button), then submit the form **empty**
@@ -484,20 +527,20 @@ You can't stage this attack in the browser — the browser is *on your site*, so
 - [ ] **Measure the after.** Refresh, **clear the log again**, and submit the **empty** form again. Errors appear immediately, beside the fields
 - [ ] 🎯 **Point at the empty log and stop.** *"Nothing. Not a faster request — no request at all. The browser read the rules out of the page and answered the question itself. My server was never asked, and has no idea this happened."*
 - [ ] 🎞️ **GO TO SLIDE 17** — *One source of truth* · 🎯 leave the two-arrow diagram up and say: *"Nothing in my C# changed. Those two scripts scan the page for the `data-val` attributes we watched appear before the break, and enforce whatever they find. **One source of truth — `Models/Truck.cs` — enforced in two places**."*
-- [ ] Say why the section matters: dropped in the middle of the view it loads **before** jQuery and dies with `$ is not defined`. Week 5's section wasn't a formality
+- [ ] Say why the section matters: dropped in the middle of the view it loads **before** jQuery and dies with `jQuery is not defined`. Week 5's section wasn't a formality
 
 ### Why both *(slide 18)*
 
 > [!IMPORTANT]
 > **This is the security beat of the night, and it's the one place tonight where the payoff is a sentence rather than a screen.** Nothing to type, nothing to break — you're collecting evidence the room has already seen. Slow down and say it properly.
 
-- [ ] 🎞️ **GO TO SLIDE 18** — *Why both* · **ask it before you answer it:** *"the server already throws out a bad truck. So why did I just spend twenty minutes putting a second copy of the same rules in the browser?"*
+- [ ] 🎞️ **GO TO SLIDE 18** — *Why both* · **ask it before you answer it:** *"the server already throws out a bad truck. So why did I just put a second copy of the same rules in the browser?"*
 - [ ] The easy half: **the browser copy is for speed.** No round trip, no wait, red text the instant you leave the box. *"That's a courtesy to honest people, and it's most of what your users will ever notice."*
 - [ ] The half that matters: **it enforces nothing.** 🔗 **Collect §2's `curl` — this is what it was for.** *"You already watched a request reach that action with no browser, no page and no JavaScript anywhere near it. Whatever the browser was checking, that request never went past it."*
 - [ ] 🎯 **Say this slowly:** *"Anything in the browser is a suggestion. It's someone else's computer — they can edit it, turn JavaScript off, or skip your page entirely and post to that URL from a terminal, which is exactly what I did in front of you. The browser copy is for **speed**. The server copy is the one that's actually enforcing anything."*
 - [ ] Land it as one sentence: *"client-side for convenience, server-side for security — you need both, and they don't substitute for each other"*
 - [ ] *"And that's why we did them in that order tonight. Do it the other way round and you learn to trust the wrong one"*
-- [ ] 💡 **If someone asks "can't you just switch the browser's validation off and show us?"** — answer it, don't demo it. Three reasons it isn't worth the minutes: `novalidate` does nothing (jQuery Validate already put it on the form itself, and it only governs the browser's *built-in* validation, which `asp-for` never uses — it emits `data-val-*`, not `required`); deleting `data-val="true"` does nothing either, because unobtrusive read the rules once at page load; and the only real switch, disabling JavaScript, proves it by way of a page round trip that is **invisible on a fast connection** — the form comes back looking almost exactly like the client-side version. The `curl` showed the same thing an hour ago and showed it better
+- [ ] 💡 **If someone asks "can't you just switch the browser's validation off and show us?"** — answer it, don't demo it. Three reasons it isn't worth the minutes: `novalidate` does nothing (jQuery Validate already put it on the form itself, and it only governs the browser's *built-in* validation, which `asp-for` never uses — it emits `data-val-*`, not `required`); deleting `data-val="true"` does nothing either, because unobtrusive read the rules once at page load; and the only real switch, disabling JavaScript, proves it by way of a page round trip that is **invisible on a fast connection** — the form comes back looking almost exactly like the client-side version. The `curl` in §2 showed the same thing and showed it better
 - [ ] **✓ CHECKPOINT:** nobody in the room thinks client-side validation is a security feature
 
 ## 5 · Where the truck actually went *(slide 19)*
@@ -510,19 +553,16 @@ You can't stage this attack in the browser — the browser is *on your site*, so
 - [ ] ⚠️ **Warn them before the homework:** on Azure this is worse — a free-tier app **sleeps**, and wakes up with the hard-coded items only. If their test entries are missing when they check tomorrow, nothing is broken
 - [ ] 🔗 **Week 7, pointing at the controller while you say it:** *"next week `TruckData.cs` is deleted and that list becomes a SQL Server table. And look at what changes in here — `ModelState.IsValid`, the guard, the redirect, all of it stays. One line changes: where the list comes from"*
 
-## 6 · Hand off to the lab *(slide 20)*
+## Lab E · Task 6, validation in the browser — 10 minutes
 
-- [ ] 🎞️ **GO TO SLIDE 20** — *Lab: the Registry takes reports*. Leave it up for the whole lab; it's the task list
-- [ ] Show **what done looks like** — the answer key **running on localhost**, form working, and `dotnet test Cryptids.Checks` printing **6 / 6**. That's `week-06/lab/solution` in the answer-keys repo; `dotnet run` from `Cryptids.Web`, `dotnet test` from the folder above it. ~90 seconds, a target not a walkthrough. **Nothing is deployed for this** — Azure is their homework, not tonight
-- [ ] Setup on screen, said once: **`git -C dotnet-web-starters pull` → copy `week-06` out and rename it → open the folder holding *both* projects → `dotnet test Cryptids.Checks`**
-- [ ] Say plainly: **the app arrives with last week's shell on it.** Nobody is blocked tonight by an unfinished week 5. Check 1 proves it
-- [ ] **In-class target: checks 1–5.** Check 6 is a three-line paste and rolls into the homework
-- [ ] Name the one exact string check 2 wants: **`[Display(Name = "First sighted")]`**
-- [ ] ⚠️ **Warn them the checks post to their form.** Check 4 files a report called **The Beast of Bray Road**, and it stays in their registry until the app restarts. That's supposed to happen — without it the check can't know the form works
-- [ ] ⚠️ **Say that their form is longer than mine.** Curbside has four fields; the Cryptid has five, and the year has a `[Range]` on it. The markup is all in the lab README as a paste — *"the task is the controller, not the typing"*
+- [ ] *"Last block, and it has no stop. Three lines at the bottom of your form, then submit it empty with the Network panel open. No request should appear"*
+- [ ] *"Anyone still on 4 or 5, finish those first. The three lines can go home with you. The POST action is the one to finish in here"*
+- [ ] *"If you have time after that, file a report, press Ctrl R in terminal 1, and look for it on the list"*
+- [ ] 👀 **Watch for:** the partial pasted outside `@section Scripts` — `jQuery is not defined` in the console, and check 6 stays red
+- [ ] **No stop.** This block runs until the wrap-up. Where they should be: **`Passed: 6`**, or **`Passed: 5`** with task 6 going home
 
-## 7 · Wrap-up, after the lab *(slide 21)*
+## 6 · Wrap-up, after the lab *(slide 20)*
 
-- [ ] 🎞️ **GO TO SLIDE 21** — *Tonight, in one picture*. The round-trip diagram; walk it once, top to bottom
+- [ ] 🎞️ **GO TO SLIDE 20** — *Tonight, in one picture*. The round-trip diagram; walk it once, top to bottom
 - [ ] Homework: **their own app gets a Create form** — same moves, their model
 - [ ] 🔗 Week 7: *"the list stops being a variable"* — and almost none of tonight's controller changes

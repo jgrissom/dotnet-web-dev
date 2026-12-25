@@ -563,7 +563,7 @@
           : footerAt === -1
             ? "I found the validation scripts but no <footer>, so I can't tell where on the page they landed."
             : "the validation scripts are rendering in the middle of your page instead of down with the "
-              + "other scripts — which means they load before jQuery does, and fail with $ is not defined.",
+              + "other scripts — which means they load before jQuery does, and fail with jQuery is not defined.",
         todo: "Put this at the bottom of your Create view:\n"
             + "    @section Scripts { <partial name=\"_ValidationScriptsPartial\" /> }",
       });

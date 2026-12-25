@@ -400,7 +400,7 @@ Read that top to bottom:
 - **`Max(t => t.Id) + 1`** is the crudest possible id assignment and it is fine tonight, because in week 7 the database takes the job over.
 
 > [!IMPORTANT]
-> **Break it (demo §3).** Comment out the whole `if (!ModelState.IsValid)` block. Submit a truck with a **blank name and a rating of 9000**. It goes straight into the list, and there it is on `/Trucks` — a nameless card rated nine thousand. Then say it plainly: *the annotations did their job; they recorded the problem and nobody read the record.* **Attributes describe. The guard decides.** Restore the block.
+> **Break it (demo §3b).** Comment out the whole `if (!ModelState.IsValid)` block. Submit a truck with a **blank name and a rating of 9000**. It goes straight into the list, and there it is on `/Trucks` — a nameless card rated nine thousand. Then say it plainly: *the annotations did their job; they recorded the problem and nobody read the record.* **Attributes describe. The guard decides.** Restore the block.
 
 ### Showing the errors
 
@@ -420,7 +420,7 @@ Those came out of the empty `<span asp-validation-for="Name">` sockets from Part
 The last line of the happy path is `RedirectToAction(nameof(Index))`, and it's the part that looks like an extra step. It isn't.
 
 > [!IMPORTANT]
-> **Break it (demo §3).** Change the last line to `return View("Index", TruckData.All);` — which *works*, and shows the list. Now the URL still reads **`/Trucks/Create`**, and a page that came back from a POST is still a POST as far as the browser is concerned. **Hit refresh.** The browser asks *"Confirm Form Resubmission?"*, you say yes, and there are now **two identical trucks** in the list.
+> **Break it (demo §3b).** Change the last line to `return View("Index", TruckData.All);` — which *works*, and shows the list. Now the URL still reads **`/Trucks/Create`**, and a page that came back from a POST is still a POST as far as the browser is concerned. **Hit refresh.** The browser asks *"Confirm Form Resubmission?"*, you say yes, and there are now **two identical trucks** in the list.
 >
 > Put `RedirectToAction(nameof(Index))` back, submit another truck, and refresh: nothing happens, because the page you're looking at arrived by GET. **That's the whole reason.** The pattern has a name worth knowing — **POST-Redirect-GET** — and it's why nearly every form on the web bounces you to a different URL after you submit.
 
@@ -452,7 +452,7 @@ Refresh, submit the empty form, and the errors appear **instantly** — no round
 
 How it works, and it's the payoff for the `data-val` attributes from Part 3: those two scripts scan the page for `data-val-*` attributes and enforce whatever they find, in the browser. **Your annotations were compiled into HTML, and the browser is now reading the same rules the server has.** One source of truth — `Models/Truck.cs` — enforced in two places.
 
-- **It has to be in a `@section Scripts` block.** Dropped into the middle of the view it loads *before* jQuery, which the layout puts at the bottom, and it fails with `$ is not defined`. Week 5's section wasn't a formality.
+- **It has to be in a `@section Scripts` block.** Dropped into the middle of the view it loads *before* jQuery, which the layout puts at the bottom, and it fails with `jQuery is not defined`. Week 5's section wasn't a formality.
 - Add it to the details or index page too and it does nothing — no `data-val` attributes there to find.
 
 ### Client-side validation is a courtesy, not a gate
@@ -539,7 +539,7 @@ POST /Trucks/Create  →  model binding     →  Truck object      (by name attr
 - The `<span asp-validation-for="...">` elements are missing, or they name a property that doesn't exist. They render empty until there's something to say, so an absent one looks exactly like a passing one.
 
 **Client-side validation doesn't fire — every check needs a round trip**
-- `_ValidationScriptsPartial` isn't rendered on that page, or it's rendered outside `@section Scripts`. Check the console for `$ is not defined`, which means it loaded before jQuery.
+- `_ValidationScriptsPartial` isn't rendered on that page, or it's rendered outside `@section Scripts`. Check the console for `jQuery is not defined`, which means it loaded before jQuery.
 
 **The form submits fine but the new item isn't in the list**
 - The action validated it and then never added it, or added it without an `Id`, so its card links to `/Details/0`. Check `Max(t => t.Id) + 1` runs *before* the `Add`.

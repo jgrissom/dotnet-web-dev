@@ -185,7 +185,7 @@ It's already in the page. This is what makes the server *look*:
 
 ---
 
-<!-- _footer: '🖥️ Demo §3 · where rules live' -->
+<!-- _footer: '🖥️ Demo §3a · where rules live' -->
 
 ## Where do the rules live?
 
@@ -200,7 +200,7 @@ Somebody has to say what a valid `Truck` is.
 
 ---
 
-<!-- _footer: '🖥️ Demo §3 · annotations' -->
+<!-- _footer: '🖥️ Demo §3a · annotations' -->
 
 ## Data annotations
 
@@ -218,7 +218,7 @@ public bool IsOpenLate { get; set; }
 
 ---
 
-<!-- _footer: '🖥️ Demo §3 · annotations' -->
+<!-- _footer: '🖥️ Demo §3a · annotations' -->
 
 ## ...and they end up in the HTML
 
@@ -236,7 +236,7 @@ Nobody is reading any of it yet — they come back after the break.
 
 ---
 
-<!-- _footer: '🖥️ Demo §3 · ModelState' -->
+<!-- _footer: '🖥️ Demo §3b · ModelState' -->
 
 ## The guard
 
@@ -257,7 +257,7 @@ public IActionResult Create(Truck truck)
 
 ---
 
-<!-- _footer: '🖥️ Demo §3 · break #3' -->
+<!-- _footer: '🖥️ Demo §3b · break #3' -->
 
 ## Delete the guard
 
@@ -269,7 +269,7 @@ Submit a truck with **no name**, rated **9000**.
 
 ---
 
-<!-- _footer: '🖥️ Demo §3 · break #3' -->
+<!-- _footer: '🖥️ Demo §3b · break #3' -->
 
 ## Attributes describe. The guard decides.
 
@@ -279,7 +279,7 @@ They wrote the problem down, and nobody read it.
 
 ---
 
-<!-- _footer: '🖥️ Demo §3 · break #4' -->
+<!-- _footer: '🖥️ Demo §3b · break #4' -->
 
 ## Redirect, don't render
 
@@ -349,20 +349,6 @@ A variable in a running program. **Next week: a table.**
 ---
 
 <!-- _footer: '🖥️ Demo §6' -->
-
-## Lab: the Registry takes reports
-
-- **2** — rules on `Cryptid.cs`
-- **3** — the form page, and a link to it
-- **4** — the POST action: id, add, redirect
-- **5** — the `ModelState.IsValid` guard
-- **6** — validation in the browser
-
-**⏱️ 50 minutes · target tonight: 1–5 green.**
-
----
-
-<!-- _footer: '🖥️ Demo §7' -->
 
 ## Tonight, in one picture
 

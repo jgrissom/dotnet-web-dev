@@ -2,7 +2,7 @@
 
 Six creatures, filed by whoever wrote the seed data. Tonight the Registry starts accepting reports from *visitors* — which means a form, a second `Create` action, rules on the model, and a guard that refuses a report from someone who typed the year 99999.
 
-**Time:** ~50 minutes in class — **in-class target: checks 1–5 green.** Check 6 is a three-line paste; do it if you get there, otherwise it rolls into the homework.
+**Time:** ~50 minutes in class, in five short blocks — each one follows the part of the demo it practices, and every block but the last ends at an **In class, stop here** note. The blocks are: **setup** · task 2 · task 3 · tasks 4 and 5 · task 6. **In-class target: checks 1–5 green.** Check 6 is a three-line paste; do it if you get there, otherwise it rolls into the homework.
 
 ## Setup
 
@@ -50,7 +50,7 @@ dotnet watch --project Cryptids.Web
 dotnet test Cryptids.Checks
 ```
 
-**1 / 6 passing.** Check 1 is the app you were given, already working. The other five are the rules and the form.
+**1 / 6 passing.** Check 1 is the app you were given, already working. The other five are the form and the rules.
 
 > [!WARNING]
 > Seeing `error MSB1009: Project file does not exist`? You're one folder too deep — probably inside `Cryptids.Web`. Run `cd ..` and try again; the command goes in the folder that holds *both* projects.
@@ -58,76 +58,30 @@ dotnet test Cryptids.Checks
 > [!TIP]
 > Keep `/Cryptids` open in a browser tab — every task tonight ends with you filling a form in and watching what the app does about it.
 
+> [!NOTE]
+> **In class, stop here.** `dotnet test` should end with **`Passed: 1`**, with your app running in terminal 1. Finished early? Read [Where tonight's work happens](#where-tonights-work-happens) below, and open the three files that already exist. Working at home? Carry straight on.
+
 ## Where tonight's work happens
 
 | File | What you do to it |
 |---|---|
-| `Cryptids.Web/Models/Cryptid.cs` | add the rules — task 2 |
-| `Cryptids.Web/Views/Cryptids/Create.cshtml` | **new file** — the form — task 3 |
-| `Cryptids.Web/Controllers/CryptidsController.cs` | two new actions — tasks 3 and 4 |
-| `Cryptids.Web/Views/Cryptids/Index.cshtml` | one link to the form — task 3 |
+| `Cryptids.Web/Models/Cryptid.cs` | add the rules — task 3 |
+| `Cryptids.Web/Views/Cryptids/Create.cshtml` | **new file** — the form — task 2 |
+| `Cryptids.Web/Controllers/CryptidsController.cs` | two new actions — tasks 2 and 4 — and the guard, task 5 |
+| `Cryptids.Web/Views/Cryptids/Index.cshtml` | one link to the form — task 2 |
 
 > [!NOTE]
-> **The checks fill your form in and submit it, the same way a browser does** — once with a good report and once with a bad one. That means check 4 leaves a creature called *The Beast of Bray Road* in your registry. It's supposed to; it's how the check knows the form works. It vanishes the next time the app restarts, and [there's a reason for that](../lecture-notes.md#part-5-where-the-truck-actually-went-10-min).
+> **The checks fill your form in and submit it, the same way a browser does** — once with a good report and once with a bad one. Check 4 files a creature called *The Beast of Bray Road*. You won't see it in your browser: `dotnet test` starts its own copy of your app, and the list lives in that copy's memory. It's gone when the tests finish, and [there's a reason for that](../lecture-notes.md#part-5-where-the-truck-actually-went-10-min).
 
 ## The tasks
 
-| # | Check | What to do |
-|---|-------|------------|
-| 2 | `TheModelCarriesItsRules` | Add [data annotations](../lecture-notes.md#data-annotations) to `Models/Cryptid.cs`: `Name` needs `[Required]` **and** `[StringLength(60, MinimumLength = 2)]`, `Region` needs `[Required]`, `FirstSighting` needs `[Range(500, 2026)]` **and** `[Display(Name = "First sighted")]`, `Sightings` needs `[Range(0, 100000)]`. Don't forget `using System.ComponentModel.DataAnnotations;` at the top. **[Task 2 in full ↓](#task-2-in-full)** |
-| 3 | `TheFormPageExists` | A `Create()` action, a `Views/Cryptids/Create.cshtml` [built with tag helpers](../lecture-notes.md#the-whole-form-field-by-field), and a link to it from the top of `Views/Cryptids/Index.cshtml` — the list page, **not** `Views/Home/Index.cshtml`. **[Task 3 in full ↓](#task-3-in-full)** has every line to paste. |
-| 4 | `AGoodReportGetsFiled` | A **second** `Create` action, marked `[HttpPost]`, that takes a `Cryptid`, gives it an id, adds it to `CryptidData.All`, and [redirects to the index](../lecture-notes.md#redirect-dont-render). **[Task 4 in full ↓](#task-4-in-full)** |
-| 5 | `ABadReportIsRefused` | Guard that POST action with [`if (!ModelState.IsValid)`](../lecture-notes.md#modelstate-the-notes-the-binder-was-already-taking) and hand the form back instead of filing it. The error messages need somewhere to land — task 3's markup already has the sockets. **[Task 5 in full ↓](#task-5-in-full)** |
-| 6 | `ValidationRunsInTheBrowserToo` | Render `_ValidationScriptsPartial` inside a [`@section Scripts`](../../week-05/lecture-notes.md#the-placeholder-that-was-always-there) block at the bottom of `Create.cshtml`, so the same rules run in the browser. **[Task 6 in full ↓](#task-6-in-full)** |
-
-> [!IMPORTANT]
-> **The exact text matters** for check 2: `[Display(Name = "First sighted")]`, spelled that way. Everything else about your form is yours; that string is how an automated check knows the label came from the model instead of being typed into the markup.
+Check 1 is already green, so the first task is task 2. Each task number is the number of the check it turns green.
 
 ### Task 2 in full
 
-**Check:** `Check2_TheModelCarriesItsRules`
-
-**This is the whole of `Models/Cryptid.cs`** afterwards. Type it rather than pasting — the four attributes in here (`[Required]`, `[StringLength]`, `[Range]`, `[Display]`) are the week's entire vocabulary:
-
-```csharp
-using System.ComponentModel.DataAnnotations;
-
-namespace Cryptids.Web.Models;
-
-public class Cryptid
-{
-    // Not on the form — the controller assigns it. Nothing to validate.
-    public int Id { get; set; }
-
-    [Required(ErrorMessage = "Every creature needs a name.")]
-    [StringLength(60, MinimumLength = 2)]
-    public string Name { get; set; } = "";
-
-    [Required(ErrorMessage = "Where was it seen?")]
-    [StringLength(80)]
-    public string Region { get; set; } = "";
-
-    [Display(Name = "First sighted")]
-    [Range(500, 2026, ErrorMessage = "First sighted has to be a year between {1} and {2}.")]
-    public int FirstSighting { get; set; }
-
-    [Display(Name = "Reports on file")]
-    [Range(0, 100000)]
-    public int Sightings { get; set; }
-
-    [Display(Name = "Already debunked?")]
-    public bool IsDebunked { get; set; }
-}
-```
-
-`ErrorMessage` is optional — leave it off and you get *"The Name field is required."*, which is correct and sounds like a compiler wrote it. The `{1}` and `{2}` in the `[Range]` message fill themselves in from the numbers, so the message can't drift from the rule.
-
-> [!TIP]
-> **Check 2 passes on its own, before any form exists.** Run `dotnet test Cryptids.Checks` now — 2/6. It reads the attributes straight off the class, which is the point: the rules are a property of the *model*, not of any page.
-
-### Task 3 in full
-
-**Check:** `Check3_TheFormPageExists`
+| # | Check | What to do |
+|---|-------|------------|
+| 2 | `TheFormPageExists` | A `Create()` action, a `Views/Cryptids/Create.cshtml` [built with tag helpers](../lecture-notes.md#the-whole-form-field-by-field), and a link to it from the top of `Views/Cryptids/Index.cshtml` — the list page, **not** `Views/Home/Index.cshtml`. |
 
 **First, the action.** Inside `CryptidsController`, below `Details`:
 
@@ -199,11 +153,68 @@ public IActionResult Create()
 ```
 
 > [!IMPORTANT]
-> **Load `/Cryptids/Create` and View Source before you move on.** Every `<label>` has text you never typed, every `<input>` has a `name` matching a property, the year box is a `type="number"`, and there's a hidden `__RequestVerificationToken` at the bottom that you definitely didn't write. Your rules from task 2 are in there too, as `data-val-*` attributes. [What `asp-for` is doing](../lecture-notes.md#asp-for-does-four-jobs-at-once).
+> **Load `/Cryptids/Create` and View Source before you move on.** Every `<label>` has text you never typed, every `<input>` has a `name` matching a property, the year box is a `type="number"`, and there's a hidden `__RequestVerificationToken` at the bottom that you definitely didn't write. The year's label says *FirstSighting* for now, because that's all the model knows — task 3 fixes that. [What `asp-for` is doing](../lecture-notes.md#asp-for-does-four-jobs-at-once).
+
+> [!NOTE]
+> **In class, stop here.** `dotnet test` should end with **`Passed: 2`**. Finished early? Fill your form in and press **File it**. You get a blank form back, with no error anywhere — look at `CryptidsController` and work out which action answered. Working at home? Carry straight on.
+
+### Task 3 in full
+
+| # | Check | What to do |
+|---|-------|------------|
+| 3 | `TheModelCarriesItsRules` | Add [data annotations](../lecture-notes.md#data-annotations) to `Models/Cryptid.cs`: `Name` needs `[Required]` **and** `[StringLength(60, MinimumLength = 2)]`, `Region` needs `[Required]`, `FirstSighting` needs `[Range(500, 2026)]` **and** `[Display(Name = "First sighted")]`, `Sightings` needs `[Range(0, 100000)]`. Don't forget `using System.ComponentModel.DataAnnotations;` at the top. |
+
+> [!IMPORTANT]
+> **The exact text matters** for check 3: `[Display(Name = "First sighted")]`, spelled that way. Everything else about your form is yours; that string is how an automated check knows the label came from the model instead of being typed into the markup.
+
+**This is the whole of `Models/Cryptid.cs`** afterwards. Type it rather than pasting — the four attributes in here (`[Required]`, `[StringLength]`, `[Range]`, `[Display]`) are the week's entire vocabulary:
+
+```csharp
+using System.ComponentModel.DataAnnotations;
+
+namespace Cryptids.Web.Models;
+
+public class Cryptid
+{
+    // Not on the form — the controller assigns it. Nothing to validate.
+    public int Id { get; set; }
+
+    [Required(ErrorMessage = "Every creature needs a name.")]
+    [StringLength(60, MinimumLength = 2)]
+    public string Name { get; set; } = "";
+
+    [Required(ErrorMessage = "Where was it seen?")]
+    [StringLength(80)]
+    public string Region { get; set; } = "";
+
+    [Display(Name = "First sighted")]
+    [Range(500, 2026, ErrorMessage = "First sighted has to be a year between {1} and {2}.")]
+    public int FirstSighting { get; set; }
+
+    [Display(Name = "Reports on file")]
+    [Range(0, 100000)]
+    public int Sightings { get; set; }
+
+    [Display(Name = "Already debunked?")]
+    public bool IsDebunked { get; set; }
+}
+```
+
+`ErrorMessage` is optional — leave it off and you get *"The Name field is required."*, which is correct and sounds like a compiler wrote it. The `{1}` and `{2}` in the `[Range]` message fill themselves in from the numbers, so the message can't drift from the rule.
+
+**Press `Ctrl+R` in terminal 1, then reload `/Cryptids/Create`.** The year's label now reads *First sighted*, and View Source shows your rules as `data-val-*` attributes. You didn't touch the form: it was reading the model the whole time.
+
+> [!TIP]
+> **Why the restart?** `dotnet watch` applies an attribute-only edit only *sometimes*, and prints `Hot reload succeeded` either way. The label can change while the rules in View Source stay old.
+
+> [!NOTE]
+> **In class, stop here.** `dotnet test` should end with **`Passed: 3`**, and the year's label should read *First sighted*. Finished early? Find the `[Range]` numbers in View Source. Working at home? Carry straight on.
 
 ### Task 4 in full
 
-**Check:** `Check4_AGoodReportGetsFiled`
+| # | Check | What to do |
+|---|-------|------------|
+| 4 | `AGoodReportGetsFiled` | A **second** `Create` action, marked `[HttpPost]`, that takes a `Cryptid`, gives it an id, adds it to `CryptidData.All`, and [redirects to the index](../lecture-notes.md#redirect-dont-render). |
 
 A **second** action, same name, in the same controller. `[HttpPost]` is what stops the two of them fighting over the same URL:
 
@@ -220,7 +231,7 @@ public IActionResult Create(Cryptid cryptid)
 }
 ```
 
-File a report and watch it land on `/Cryptids` as a seventh card. Here's one that satisfies every rule you wrote in task 2, if you'd rather not invent one:
+File a report and watch it land on `/Cryptids` as a seventh card. Here's one that satisfies every rule you wrote in task 3, if you'd rather not invent one:
 
 | Field | Value |
 |---|---|
@@ -240,7 +251,9 @@ Then notice what the action *also* accepts right now — a blank name, a first s
 
 ### Task 5 in full
 
-**Check:** `Check5_ABadReportIsRefused`
+| # | Check | What to do |
+|---|-------|------------|
+| 5 | `ABadReportIsRefused` | Guard that POST action with [`if (!ModelState.IsValid)`](../lecture-notes.md#modelstate-the-notes-the-binder-was-already-taking) and hand the form back instead of filing it. The error messages need somewhere to land — task 2's markup already has the sockets. |
 
 The guard goes at the very top of the POST action, above the id assignment:
 
@@ -251,15 +264,22 @@ if (!ModelState.IsValid)
 }
 ```
 
-Now file a report with **no name and a first sighting of 99999**. The form comes back with your input still in it, and red messages beside the two bad fields — the ones you wrote in task 2.
+Now file a report with **no name and a first sighting of 99999**. The form comes back with your input still in it, and red messages beside the two bad fields — the ones you wrote in task 3.
 
 - **`ModelState.IsValid` is a question, not a command.** Validation already ran, during model binding, before your first line executed. You're reading a verdict.
 - **`return View(cryptid)`**, not `return View()`. Their typed values come back either way — `asp-for` re-reads them from `ModelState` — but with no argument the view's `Model` is `null`, so any page that touches `@Model` throws. Pass it.
-- The messages appear in the empty `<span asp-validation-for="...">` sockets that were already in task 3's markup. [Where the errors come from](../lecture-notes.md#showing-the-errors).
+- The messages appear in the empty `<span asp-validation-for="...">` sockets that were already in task 2's markup. [Where the errors come from](../lecture-notes.md#showing-the-errors).
+
+> [!NOTE]
+> **In class, stop here.** `dotnet test` should end with **`Passed: 5`**. Finished early? The first bullet of [Done early?](#-done-early) adds a rule the annotations can't express. Working at home? Carry straight on.
 
 ### Task 6 in full
 
-**Check:** `Check6_ValidationRunsInTheBrowserToo`
+This is the last block, so there's no stop after it.
+
+| # | Check | What to do |
+|---|-------|------------|
+| 6 | `ValidationRunsInTheBrowserToo` | Render `_ValidationScriptsPartial` inside a [`@section Scripts`](../../week-05/lecture-notes.md#the-placeholder-that-was-always-there) block at the bottom of `Create.cshtml`, so the same rules run in the browser. |
 
 At the very bottom of `Create.cshtml`, below the closing `</form>`:
 
@@ -272,7 +292,7 @@ At the very bottom of `Create.cshtml`, below the closing `</form>`:
 Submit the empty form now: the errors appear **instantly**, with no page reload. Nothing in your C# changed — those two scripts read the `data-val-*` attributes your annotations put in the HTML and enforce the same rules in the browser.
 
 > [!IMPORTANT]
-> **It has to be inside the section.** Pasted into the middle of the view, the scripts load before jQuery — which the layout puts at the bottom — and you get `$ is not defined` in the console and no validation at all. Check 6 looks at *where* the script lands, not just that it's there.
+> **It has to be inside the section.** Pasted into the middle of the view, the scripts load before jQuery — which the layout puts at the bottom — and you get `jQuery is not defined` in the console and no validation at all. Check 6 looks at *where* the script lands, not just that it's there.
 
 > [!WARNING]
 > **This does not replace task 5.** Turn JavaScript off, or edit the form in dev tools, and the browser will happily submit garbage — [the server check is the one that's actually enforcing anything](../lecture-notes.md#client-side-validation-is-a-courtesy-not-a-gate). Client-side validation is there so honest people get instant feedback.
@@ -287,14 +307,14 @@ Submit the empty form now: the errors appear **instantly**, with no page reload.
 ## 🆘 Stuck?
 
 - **Clicking "File it" does nothing — the same blank form comes back** — there's no `[HttpPost]` action to receive it, so the POST landed on your GET `Create()`. An action with no verb attribute answers *every* verb. That's task 4.
-- **You added or changed an attribute in `Cryptid.cs` and the form looks the same** — `dotnet watch` applies an attribute-only edit only *sometimes*, printing `Hot reload succeeded` either way. Press **`Ctrl+R`** in terminal 1. Until you do, View Source shows the *old* `data-val-*` attributes. (`dotnet test` rebuilds, so check 2 is never fooled by this — only the page in your browser is.)
+- **You added or changed an attribute in `Cryptid.cs` and the form looks the same** — `dotnet watch` applies an attribute-only edit only *sometimes*, printing `Hot reload succeeded` either way. Press **`Ctrl+R`** in terminal 1. Until you do, View Source shows the *old* `data-val-*` attributes. (`dotnet test` rebuilds, so check 3 is never fooled by this — only the page in your browser is.)
 - **`AmbiguousMatchException: The request matched multiple endpoints`** — two actions called `Create` and neither says `[HttpPost]`. Add it to the one that takes a `Cryptid`. **Still there on a file that now looks right? Press `Ctrl+R` in terminal 1.** MVC works out each action's verb when the app *starts*, and `dotnet watch` applies an attribute-only edit only sometimes — it prints `Hot reload succeeded` either way, so a correct fix can leave the old exception on screen.
-- **A 400, with nothing of yours in the error** — antiforgery. Your action has `[ValidateAntiForgeryToken]` but the form isn't sending a token; check the `<form>` tag is the one from task 3.
+- **A 400, with nothing of yours in the error** — antiforgery. Your action has `[ValidateAntiForgeryToken]` but the form isn't sending a token; check the `<form>` tag is the one from task 2.
 - **A field always arrives empty** — the input's `name` and the property name don't match. `asp-for` can't get this wrong, so check you're using it.
 - **`FirstSighting` says it's required and I never wrote `[Required]`** — a non-nullable `int` has nowhere to put "empty", so it's implicitly required. Working as intended.
 - **Validation messages never show up** — the `<span asp-validation-for="...">` elements are missing, or `ModelState.IsValid` isn't being checked, or the action is returning `View()` with no argument.
 - **The errors only appear after a page reload** — that's task 6; the browser-side scripts aren't loaded yet.
-- **`$ is not defined` in the console** — the validation partial is outside `@section Scripts`, so it loaded before jQuery.
+- **`jQuery is not defined` in the console** — the validation partial is outside `@section Scripts`, so it loaded before jQuery.
 - **Everything I add disappears when I restart the app** — working as designed. `CryptidData.All` is a `static List<T>`; it lives in memory. That's week 7.
 - **Your edit isn't showing up, or the app stops responding** — `dotnet watch` keeps serving the **last version that built**, so a page can look completely fine while your newest edit hasn't compiled. Once in a while the app needs restarting outright. Terminal 1 is where the evidence is — a red ❌, an exception, or sometimes nothing at all — so glance at it whenever something doesn't add up, and press **Ctrl+R** there to force a full rebuild.
 - ⚠️ **`Further changes won't be applied to this process.`** — if the `dotnet watch` terminal prints that, **press `Ctrl+R` straight away**. It comes after `The assembly update failed`, and it means exactly what it says: nothing you save from that point lands, and the app may start throwing `BadImageFormatException` or `TypeLoadException` — even *"the format of the file `Cryptids.Web.dll` is invalid"* — sometimes failing to render its own error page, so the browser just gives up. **None of that is your code.** Hot reload garbled the running app; a fresh process reads it from disk and it all goes away.

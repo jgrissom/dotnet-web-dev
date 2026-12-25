@@ -181,7 +181,7 @@ Use the **same US region** that worked for you before — it's on the class list
 - **`ModelState.IsValid` is false and you can't see why** — temporarily switch your summary to `asp-validation-summary="All"`, which lists every error including the per-field ones.
 - **The form comes back but with no messages** — the `<span asp-validation-for="...">` elements are missing, or the action returns `View()` with no argument.
 - **The errors only show after a page reload** — that's requirement 6; the browser-side scripts aren't loaded yet.
-- **`$ is not defined` in the console** — the validation partial is outside `@section Scripts`, so it ran before jQuery.
+- **`jQuery is not defined` in the console** — the validation partial is outside `@section Scripts`, so it ran before jQuery.
 - **Refreshing after a submit adds a duplicate** — [the action rendered instead of redirecting](lecture-notes.md#redirect-dont-render).
 - **Everything I add disappears** — working as designed. Week 7.
 - The [troubleshooting appendix](lecture-notes.md#appendix-troubleshooting) covers the rest.
