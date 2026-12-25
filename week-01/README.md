@@ -11,7 +11,7 @@ Setup night plus a rapid JS recalibration: modern idioms, arrays/objects the LIN
 | Prep&nbsp;/⁠&nbsp;in-⁠class&nbsp;script | 📖&nbsp;[lecture-⁠notes.md](lecture-notes.md) | Full lecture content, C#→JS bridges, **setup troubleshooting appendix** |
 | Projected&nbsp;in&nbsp;class | 🎞️&nbsp;[slides.md](slides.md) | The deck (GFM, one slide per `##`) — [**present it live**](https://jgrissom.github.io/dotnet-web-dev/week-01/) (arrow keys, `F` for fullscreen) |
 | In&nbsp;class,&nbsp;DOM/⁠fetch&nbsp;segment | 🎨&nbsp;[demo/⁠](demo/) | Console playground ([hosted](https://jgrissom.github.io/dotnet-web-dev/week-01/demo/)) + `demo-script.js`: every console example in slide order; [clickable cue sheet](https://jgrissom.github.io/dotnet-web-dev/week-01/demo/script.html) |
-| In&nbsp;class,&nbsp;last&nbsp;hour | 🧪&nbsp;[lab/⁠](lab/) | JS Refresher Gauntlet — 8 auto-checked exercises (answer key in the private answer-keys repo) |
+| In&nbsp;class,&nbsp;between&nbsp;demos | 🧪&nbsp;[lab/⁠](lab/) | JS Refresher Gauntlet — 8 auto-checked exercises in four short blocks (answer key in the private answer-keys repo) |
 | Assigned&nbsp;at&nbsp;wrap-⁠up | 📤&nbsp;[homework.md](homework.md) | Env screenshots + roster functions + first GitHub Pages deploy (20 pts) |
 
 ## 📋 Before class, don't forget

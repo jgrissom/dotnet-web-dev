@@ -187,7 +187,7 @@ greet("Ada");   // "Hello, Ada!"
 
 ---
 
-## Part 5: Refresher — arrays and objects (30 min live-code)
+## Part 5: Refresher — arrays and objects (30 min live-code, in two halves)
 
 ### Arrays
 
@@ -293,7 +293,7 @@ const combined = [...scores, 95];          // [90, 85, 95]
 ```
 
 - Read `...student` as "everything student has, dumped here." Then `gpa: 4.0` after it *overrides* the spread-in value — **rightmost wins**. That's the standard "copy with one change" idiom.
-- The originals are untouched — spread makes a *new* object/array. This is the no-mutation habit from the lab (exercise 8) in its natural form.
+- The originals are untouched — spread makes a *new* object/array. This is the no-mutation habit that exercise 8 in the lab checks for.
 - You'll see destructuring constantly in real-world JS; introduce it now so it's not noise later.
 
 ### Arrays of objects — the shape of real data

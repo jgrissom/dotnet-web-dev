@@ -206,7 +206,7 @@ const greet = (name = "friend") => `Hello, ${name}!`;
 
 ---
 
-<!-- _footer: '🖥️ Demo §5 · the big three' -->
+<!-- _footer: '🖥️ Demo §5a · the big three' -->
 ## Arrays
 
 ```js
@@ -225,7 +225,7 @@ C# bridge: closer to `List<T>` than an array — resizable.
 
 ---
 
-<!-- _footer: '🖥️ Demo §5 · the big three' -->
+<!-- _footer: '🖥️ Demo §5a · the big three' -->
 ## The big three (this is LINQ!)
 
 ```js
@@ -242,7 +242,7 @@ scores                       // after all that — changed or not?
 
 ---
 
-<!-- _footer: '🖥️ Demo §5 · objects' -->
+<!-- _footer: '🖥️ Demo §5b · objects' -->
 ## Objects
 
 ```js
@@ -257,7 +257,7 @@ C# bridge: no class behind it — a bag of key/values, like `Dictionary<string, 
 
 ---
 
-<!-- _footer: '🖥️ Demo §5 · copying an object' -->
+<!-- _footer: '🖥️ Demo §5b · copying an object' -->
 ## Two names, or two objects?
 
 ```js
@@ -278,7 +278,7 @@ C# bridge: a `class` does this too — `=` copies the **arrow**, not the box.
 
 ---
 
-<!-- _footer: '🖥️ Demo §5 · destructuring and spread' -->
+<!-- _footer: '🖥️ Demo §5b · destructuring and spread' -->
 ## Destructuring: pulling values *out*
 
 ```js
@@ -296,7 +296,7 @@ Instead of `student.name`, `student.gpa` one at a time — unpack in one line.
 
 ---
 
-<!-- _footer: '🖥️ Demo §5 · destructuring and spread' -->
+<!-- _footer: '🖥️ Demo §5b · destructuring and spread' -->
 ## Spread: copying everything *in*
 
 ```js
@@ -315,7 +315,7 @@ combined
 
 ---
 
-<!-- _footer: '🖥️ Demo §5 · arrays of objects' -->
+<!-- _footer: '🖥️ Demo §5b · arrays of objects' -->
 ## Real data = arrays of objects
 
 ```js
@@ -369,18 +369,7 @@ loadUsers()   // ← type this to run it, then watch the console
 
 ---
 
-<!-- _footer: '🖥️ Demo §7 · hand off' -->
-## Lab: JS Refresher Gauntlet
-
-- Copy `week-01/` into `dotnet-web`, beside the clone
-- Fix the 8 functions in `exercises.js` — see the folder's README
-- Pairs encouraged · answers live in the browser console
-
-**⏱️ 30 minutes**
-
----
-
-<!-- _footer: '🖥️ Demo §8 · wrap-up' -->
+<!-- _footer: '🖥️ Demo §7 · wrap-up' -->
 ## Before next week
 
 - ✅ Homework: JS exercises (`homework.md`) — **shipped live to GitHub Pages**

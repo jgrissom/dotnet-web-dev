@@ -28,8 +28,9 @@ Console + browser cue sheet, in lecture order, keyed to the slides. **Tonight ha
 - [ ] **Every console block below has a Copy button on the hosted sheet — paste, do not type.** Nothing tonight is taught by watching characters appear; the teaching is in the bet before each Enter
 - [ ] *(**If Pages is unreachable, both halves have a local stand-in** — the console blocks are in `demo/demo-script.js` in slide order, and the playground page itself is at `~/Repos/dotnet-web-dev-course/instructor/week-01/playground.html`. Double-click it; the whole of §6 runs from `file://` — including the `fetch`, because the API it calls allows a local file. Only the hosted URL changes.)*
 - [ ] ⚠️ **Clear the console between sections** (the 🚫 button, or `Ctrl+L`). Tonight's scroll is not the story — the current answer is, and a screen of old output is where the back row loses you
+- [ ] **Your finished copy of the gauntlet, open in a second browser window with its console showing `8 / 8 passing`** — Lab A opens with it. It's the `week-01` starter with `exercises.js` replaced by the one in `~/Repos/dotnet-web-dev-answer-keys/week-01/lab/solution`. ⚠️ **Its own window, not the playground tab:** §5 uses variables you made in that console, and loading another page there loses them
 - [ ] Sanity check: the playground loads, and `document.querySelector("#status")` returns the paragraph rather than `null`
-- [ ] **Say it at the top: *"lids down for the lecture parts — you have a setup workshop and a lab tonight where the laptop is the point."*** Nobody codes along with a refresher
+- [ ] **Say it at the top: *"lids down while I demo. You get your laptop for the setup workshop, and again after each part of the demo, when you practice what you just saw."*** Nobody codes along with a refresher
 
 ### Chrome console prep
 
@@ -242,7 +243,21 @@ Console + browser cue sheet, in lecture order, keyed to the slides. **Tonight ha
 - [ ] **Point at the top line — the one thing here the console never showed you.** `function add(a, b) { return a + b; }` and the arrow underneath are the same function twice. *"the top one is the spelling most of us learned first. The bottom one is what this course writes — and it is the shape C# uses too"*
 - [ ] **✓ CHECKPOINT:** the room can say why `===` and why `const`, without hedging
 
-## 5 · Arrays and objects *(slides 15–21)*
+## Lab A · Setup, exercises 1 and 2 — 8 minutes
+
+- [ ] **Show what done looks like, in under a minute:** your finished copy of the gauntlet, its console reading **8 / 8 passing**. *"This is where you end up tonight. Eight small functions, and the page checks each one for you"*
+- [ ] ⚠️ **Nothing is deployed for this** — it is a folder open from your own machine, exactly like theirs will be
+- [ ] **Say how the lab works, once:** *"The lab comes in four short blocks. After each part of my demo, you practice that part. The first three blocks end at a note in the lab README that says In class, stop here"*
+- [ ] **Setup, said once — they cloned the starters in §2, so this is only the copy:** *"in `dotnet-web`, copy the `week-01` folder out of `dotnet-web-starters` and put it beside the clone. Never work inside the clone. You pull it again every week, and your changes would get in the way"*
+- [ ] ⚠️ **Head off the question that always comes next: no second window.** The copy is already in the Explorer under `dotnet-web`. *"Expand `week-01` and open `exercises.js` right there. Then open `index.html` in the browser, and F12 for the console"*
+- [ ] **The rhythm, said once:** *"one ❌ at a time. Fix that function, save, refresh. Do not write them all and debug at the end"*
+- [ ] *"Exercise 1 is a template literal. Exercise 2 is a comparison. Do those two, then stop"*
+- [ ] **Offer Live Server, do not demo it** — it is in the lab README and again in the homework. *"Some of you installed Live Server in setup. If you did, right-click `index.html` and Open with Live Server, and the page reloads itself when you save. It is optional. Double-clicking the file works fine tonight"*
+- [ ] **Pairs encouraged**
+- [ ] 👀 **Watch for:** `undefined` coming back from a function that looks right — the starter's arrow functions have braces, so they need `return`. Quotes instead of backticks, which print `${name}` as text. A copy made inside the clone
+- [ ] **Stop:** the note after **Exercises 1 and 2**. Where they should be: the console says **`2 / 8 passing`**
+
+## 5a · Arrays *(slides 15–16)*
 
 ### The big three
 
@@ -290,6 +305,17 @@ Console + browser cue sheet, in lecture order, keyed to the slides. **Tonight ha
 
 - [ ] 🎯 **Land the C# bridge hard, because it is the whole slide:** *"`map` is `Select`. `filter` is `Where`. `find` is `FirstOrDefault` - the same three ideas with different names"*
 - [ ] **✓ say it:** *"and the original is untouched. All three hand you a new thing. That is the habit the homework is testing"*
+
+## Lab B · Exercises 3 and 4 — 5 minutes
+
+- [ ] *"Exercise 3 is `map`. Exercise 4 is `filter`. The same two calls I just ran, inside functions"*
+- [ ] *"In exercise 4, you already wrote the test for a passing score. It is exercise 2. Use it"*
+- [ ] 👀 **Watch for:** a missing `return` again. `forEach` where `map` belongs, which gives back `undefined`
+- [ ] **Stop:** the note after **Exercises 3 and 4**. Where they should be: **`4 / 8 passing`**
+
+## ☕ Break
+
+## 5b · Objects *(slides 17–21)*
 
 ### Objects, and the shape of everything
 
@@ -409,7 +435,8 @@ Console + browser cue sheet, in lecture order, keyed to the slides. **Tonight ha
 - [ ] 🎞️ **GO TO SLIDE 20** — _Spread: copying everything *in*_
 
 - [ ] **The slide finally names the three dots — say the word:** *"spread. It is what cloned Ada a few minutes ago, and it is what copies-with-one-change here"*
-- [ ] *"Rightmost wins, and the original is untouched. Both of those are on your homework — exercise 8 fails on purpose if you mutate"*
+- [ ] *"Rightmost wins, and the original is untouched. Both of those are on your homework, and exercise 8 in the lab fails on purpose if you mutate"*
+
 ### Arrays of objects
 
 - [ ] 🎞️ **GO TO SLIDE 21** — *Real data = arrays of objects*
@@ -431,6 +458,14 @@ Console + browser cue sheet, in lecture order, keyed to the slides. **Tonight ha
 - [ ] 🎯 **The sentence that connects tonight to the whole course:** *"every database query result and every API response you touch this semester is this shape. Learn to read it once"*
 - [ ] **✓ CHECKPOINT:** the room can chain `filter` into `map` without being walked through it
 
+## Lab C · Exercises 5 to 8 — 10 minutes
+
+- [ ] *"Four exercises. `find` on an array of objects, then `filter` chained into `map`, then destructuring, then spread"*
+- [ ] ⚠️ *"Exercise 8 checks that the original array did not change. So no `push`. Make a new array"*
+- [ ] ⚠️ **Say this at the start, so nobody reads the clock as failure:** *"if you do not reach 7 and 8, there is one more block tonight, and anything left after that is part of your homework"*
+- [ ] 👀 **Watch for:** exercise 8 still red with `push` in it. Exercise 6 giving back objects, because the `map` is missing. Exercise 5 comparing the whole object to the name, instead of `s.name`
+- [ ] **Stop:** the note after **Exercises 5 to 8**. Where they should be: **`8 / 8 passing`**, or `6 / 8` with 7 and 8 left for the last block
+
 ## 6 · The DOM and fetch *(slides 22–23)*
 
 > [!IMPORTANT]
@@ -438,7 +473,7 @@ Console + browser cue sheet, in lecture order, keyed to the slides. **Tonight ha
 
 ### The DOM, on a real page
 
-- [ ] **Same tab you have been in since §4 — but now make the page itself visible** alongside the console, because this is the segment where it changes. It has exactly two elements: a `#status` paragraph and a `#go` button
+- [ ] **Same playground tab you have been in since §4 — but now make the page itself visible** alongside the console, because this is the segment where it changes. It has exactly two elements: a `#status` paragraph and a `#go` button
 - [ ] 🎞️ **GO TO SLIDE 22** — *The DOM in three APIs*
 - [ ] **Name the three APIs off the slide, in order** — select, write, listen. *"Three calls. That is the whole DOM for tonight"* — then do all three on the page underneath
 - [ ] Back on the page, paste the three moves **one at a time, watching the page after each**:
@@ -486,8 +521,8 @@ Console + browser cue sheet, in lecture order, keyed to the slides. **Tonight ha
     users
     ```
 
-- [ ] **Expand the triangle on `users`** — *"arrays of objects. The shape from ten minutes ago, arriving over the network"*
-- [ ] Finish with the chain, so the whole hour closes on itself:
+- [ ] **Expand the triangle on `users`** — *"an array of objects. The same shape as `students`, arriving over the network"*
+- [ ] Finish with the chain, so the last two parts of the demo meet:
 
     ```js
     users.map(u => u.name)
@@ -496,21 +531,15 @@ Console + browser cue sheet, in lecture order, keyed to the slides. **Tonight ha
 - [ ] 🎯 **The preview line:** *"`await` means wait here until the answer comes back — the network is not instant. In week 14 that URL is your own API, and the C# on the other end is what you spend twelve weeks learning to write"*
 - [ ] ⚠️ **Do not teach `async`/`await` tonight.** It is a preview and it says so on the slide — the mechanism arrives in week 8, in C#, where it has somewhere to be used
 
-## 7 · Hand off to the lab *(slide 24)*
+## Lab D · Catch up, and the tricky ones together — 7 minutes
 
-- [ ] **Show what done looks like, ~90 seconds:** your finished copy of the gauntlet open in the browser, console reading **8 / 8 passing**. A target, not a walkthrough
-- [ ] ⚠️ **Nothing is deployed for this** — it is a folder open from your own machine, exactly like theirs will be
-- [ ] 🎞️ **GO TO SLIDE 24** — *Lab: JS Refresher Gauntlet*. Leave it up for the whole lab; it is the task list
-- [ ] **Setup on screen, said once — they cloned the starters in §2, so tonight is only the copy:** in `dotnet-web`, copy the `week-01` folder out of `dotnet-web-starters` and drop it beside the clone. *"Never work inside the clone — every week you pull it again, and it will fight you"*
-- [ ] ⚠️ **Head off the question that always comes next: no second window.** The copy is already in the Explorer under `dotnet-web`. *"Expand `week-01` and open `exercises.js` right there. Then `index.html` in the browser, F12 for the console"*
-- [ ] **The rhythm, said once:** *"one ❌ at a time. Pick the first red one, fix that function, save, refresh. Do not write all eight and debug at the end"*
-- [ ] **Offer Live Server, do not demo it** — it is in the lab README and again in the homework, so this is only so nobody misses it. *"Some of you installed Live Server in setup — if you did, right-click `index.html` and Open with Live Server, and the page reloads itself when you save. If you did not, it is in Extensions and it takes seconds. Completely optional; double-clicking the file works fine tonight"*
-- [ ] **Pairs encouraged.** Review the two or three trickiest on screen in the last ten minutes
-- [ ] ⚠️ **Exercises 7 and 8 roll into the homework if time runs out** — say so at the start, so nobody reads the clock as failure
+- [ ] *"Last block, and it has no stop. If you have anything red, finish it now. If you are at eight, help a classmate, or try the Done early list at the bottom of the README"*
+- [ ] **For the last few minutes, call them back and review the two or three trickiest on screen** — ask the room which ones. If nobody says, take 6 and 8
+- [ ] ⚠️ *"Anything still red is part of your homework. It is not worth points, and the graded functions use the same skills"*
 
-## 8 · Wrap-up *(slide 25)*
+## 7 · Wrap-up, after the lab *(slide 24)*
 
-- [ ] 🎞️ **GO TO SLIDE 25** — *Before next week*
+- [ ] 🎞️ **GO TO SLIDE 24** — *Before next week*
 - [ ] **The homework, in one sentence each:** the two setup screenshots, the eight roster functions, and it goes **live on GitHub Pages tonight**
 - [ ] 🎯 **The deploy is the part to sell:** *"your code has an address by the end of the week. From week 3 every .NET assignment does too. That is why there are no zip files in this course"*
 - [ ] ⚠️ **Say the setup deadline out loud:** *"if any of your six checks is still red, email me before next class. Week 2 does not work without them, and I would rather fix it Thursday than in the first ten minutes of the session"*
