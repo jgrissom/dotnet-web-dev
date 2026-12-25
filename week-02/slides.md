@@ -82,7 +82,7 @@ Bootstrap solves all four for the price of two tags.
 
 ---
 
-<!-- _footer: '🖥️ Demo §1 · container and hero' -->
+<!-- _footer: '🖥️ Demo §1a · container and hero' -->
 
 ## The grid: 12 columns, 6 breakpoints
 
@@ -100,7 +100,7 @@ Bootstrap solves all four for the price of two tags.
 
 ---
 
-<!-- _footer: '🖥️ Demo §1 · the feature row' -->
+<!-- _footer: '🖥️ Demo §1b · the feature row' -->
 
 ## Breakpoints
 
@@ -116,7 +116,7 @@ Bootstrap solves all four for the price of two tags.
 
 ---
 
-<!-- _footer: '🖥️ Demo §1 · the feature row' -->
+<!-- _footer: '🖥️ Demo §1b · the feature row' -->
 
 ## Reading a column recipe
 
@@ -130,7 +130,7 @@ Bootstrap solves all four for the price of two tags.
 
 ---
 
-<!-- _footer: '🖥️ Demo §2 · navbar' -->
+<!-- _footer: '🖥️ Demo §2a · navbar' -->
 
 ## Components: assembled from the docs
 
@@ -146,7 +146,7 @@ Navbar · Cards · Buttons · Forms · Alerts · Badges — all tonight, all cop
 
 ---
 
-<!-- _footer: '🖥️ Demo §2 · menu cards' -->
+<!-- _footer: '🖥️ Demo §2b · menu cards' -->
 
 ## Cards in a grid
 
@@ -168,7 +168,7 @@ The same shape in week 8 — each card = a **database row**.
 
 ---
 
-<!-- _footer: '🖥️ Demo §2 · footer & polish' -->
+<!-- _footer: '🖥️ Demo §2d · footer & polish' -->
 
 ## Utilities: the classes that replace custom CSS
 
@@ -187,7 +187,7 @@ Writing custom CSS for spacing or alignment? There's a utility.
 
 ---
 
-<!-- _footer: '🖥️ Demo §2 · icons' -->
+<!-- _footer: '🖥️ Demo §2d · icons' -->
 
 ## Icons: Bootstrap Icons
 
@@ -247,19 +247,6 @@ Swap **one line** — the CSS link:
 ---
 
 <!-- _footer: '🖥️ Demo §5' -->
-
-## Lab: The Cryptid Registry
-
-- Starter: an unstyled 3-page archive (`lab/README.md` has the checklist)
-- Navbar → hero → card grid → sighting form → footer
-- Then: pick your Bootswatch theme + font pairing
-- **Docs open the whole time — that's the exercise**
-
-**⏱️ 50 minutes**
-
----
-
-<!-- _footer: '🖥️ Demo §6' -->
 
 ## Before next week
 

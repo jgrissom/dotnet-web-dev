@@ -2,7 +2,7 @@
 
 The `week-02` folder you copy below is a working but completely unstyled 3-page archive: `index.html`, `registry.html`, `report.html`. Six creatures, six illustrations, and not one line of CSS. Your job is to make it look like an institution that takes itself seriously — using Bootstrap classes, not custom CSS.
 
-**Time:** ~50 minutes in class — which is *not* enough to finish, on purpose. **In-class target: `index.html` fully ✅ (navbar, hero, feature row, icons, footer) and that navbar copied to the other two pages.** The card grid, the sighting form, and the make-it-yours phase are expected to roll into the homework — that's Part 1 of it.
+**Time:** ~50 minutes in class, in seven short blocks — each one follows the part of the demo it practices, and every block but the last ends at an **In class, stop here** note. That's *not* enough to finish, on purpose. **In-class target: `index.html` fully ✅ (navbar, hero, feature row, icons, footer) and that navbar copied to the other two pages.** You start the card grid and the sighting form in class; finishing them, and the make-it-yours phase, is expected to roll into the homework — that's Part 1 of it.
 **Docs open the whole time:** [getbootstrap.com/docs](https://getbootstrap.com/docs/5.3/) — find → copy → adapt is the exercise.
 
 > [!NOTE]
@@ -27,31 +27,77 @@ The `week-02` folder you copy below is a working but completely unstyled 3-page 
 
 ## The checklist
 
-Work top to bottom. Each item names the docs page you need.
+Seven short blocks, top to bottom. Each item names the docs page you need, and each block says which page you're editing. The scores below are the checker's, from the console (F12) of that page.
 
-### All three pages
+### Block A — the container and the hero
+
+**All three pages:**
+
 - [ ] **Page container** ([docs: Layout → Containers](https://getbootstrap.com/docs/5.3/layout/containers/)) — give each page's `<main>` a container so content stops hugging the edges:
   ```html
   <main class="container py-5">
   ```
   Do this first: rows live *inside* containers. A `.row` with no container around it bleeds past the screen edge, and you get a horizontal scrollbar on a phone — which costs marks even when every check is green.
-- [ ] **Navbar** ([docs: Components → Navbar](https://getbootstrap.com/docs/5.3/components/navbar/)) — brand + links to all three pages, collapses to a hamburger on small screens. Mark the current page's link `active`. Same navbar on every page.
-- [ ] **Footer** ([notes: the utility classes](../lecture-notes.md#utilities--the-classes-that-replace-custom-css)) — a `<footer>` with muted, centered text and comfortable vertical padding. Bootstrap has no footer *component*; you build it from utilities only (`text-center`, `text-muted`, `py-4`).
-- [ ] **Icons** ([icons.getbootstrap.com](https://icons.getbootstrap.com)) — add the Bootstrap Icons `<link>` to every page and use at least one icon per page (the footer is a natural spot; a button or navbar brand also works).
 
-### index.html
+**`index.html`:**
+
 - [ ] **Hero** ([docs: Content → Typography](https://getbootstrap.com/docs/5.3/content/typography/)) — the oversized opening band at the top of a page. It's a design word, not an HTML tag; here it sits in the `<header>`. Big heading, lead paragraph (`display-4`, `lead`), and a button linking to the registry page. Center it and give it generous vertical space (`text-center`, `py-5`).
+
+> [!NOTE]
+> **In class, stop here.** `index.html` should say **7/15 required**. The rest is still red, and that's expected — it comes with the next parts of the demo. Finished early? Open the other two pages and check that *page content sits in a container* is ✅ on both. Working at home? Carry straight on.
+
+### Block B — the feature row
+
+**`index.html`:**
+
 - [ ] **Feature row** ([docs: Layout → Grid](https://getbootstrap.com/docs/5.3/layout/grid/)) — the three `<section>` blurbs become a responsive row: full width on phones, thirds on `md` and up.
 
-### registry.html
+> [!NOTE]
+> **In class, stop here.** `index.html` should say **8/15 required**. Finished early? Add `g-4` to your row, shrink the window until the columns stack, and see what it changes. Working at home? Carry straight on.
+
+### Block C — the navbar
+
+**All three pages:**
+
+- [ ] **Navbar** ([docs: Components → Navbar](https://getbootstrap.com/docs/5.3/components/navbar/)) — brand + links to all three pages, collapses to a hamburger on small screens. Mark the current page's link `active`. Same navbar on every page.
+
+> [!NOTE]
+> **In class, stop here.** `index.html` should say **12/15 required**, with the navbar on all three pages and each page's own link highlighted. Finished early? Try `navbar-expand-sm` and `navbar-expand-lg` — when does the hamburger appear? Working at home? Carry straight on.
+
+### Block D — the card grid
+
+**`registry.html`:**
+
 - [ ] **Card grid** ([docs: Components → Card](https://getbootstrap.com/docs/5.3/components/card/)) — the six creatures become cards in a responsive grid (`row g-4`, `col-md-6 col-lg-4`), each with its illustration, name, description, and a button. The `<img>` tags are already there — make each one a `card-img-top`. Use `h-100` so the cards line up.
 - [ ] **Badges** ([docs: Components → Badge](https://getbootstrap.com/docs/5.3/components/badge/)) — each card's region becomes a badge (`badge` + a `bg-*` you choose).
 
-### report.html
-- [ ] **Form** ([docs: Forms → Overview](https://getbootstrap.com/docs/5.3/forms/overview/)) — name, email, account fields with `form-label` + `form-control`, a `form-select` for "which one did you see", and a submit button. Keep the form ≤ 8 columns wide on `md`+ (grid inside the page!).
-- [ ] **Alert** ([docs: Components → Alerts](https://getbootstrap.com/docs/5.3/components/alerts/)) — an `alert alert-info` above the form saying nothing is saved yet (that's week 6's problem).
+> [!NOTE]
+> **In class, stop here.** All six cards done is **13/16 required** on `registry.html`. Only got one or two? That's fine — the rest is Part 1 of the homework. Finished early? Help a classmate with their first card. Working at home? Carry straight on.
 
-### Make it yours (if time — otherwise it's homework)
+### Block E — the sighting form
+
+**`report.html`:**
+
+- [ ] **Alert** ([docs: Components → Alerts](https://getbootstrap.com/docs/5.3/components/alerts/)) — an `alert alert-info` above the form saying nothing is saved yet (that's week 6's problem).
+- [ ] **Form** ([docs: Forms → Overview](https://getbootstrap.com/docs/5.3/forms/overview/)) — name, email, account fields with `form-label` + `form-control`, a `form-select` for "which one did you see", and a submit button. Keep the form ≤ 8 columns wide on `md`+ (grid inside the page!).
+
+> [!NOTE]
+> **In class, stop here.** The whole form done is **15/18 required** on `report.html`. Not there yet? The rest is Part 1 of the homework. Finished early? Go back to your cards. Working at home? Carry straight on.
+
+### Block F — the footer and icons
+
+**All three pages:**
+
+- [ ] **Footer** ([notes: the utility classes](../lecture-notes.md#utilities--the-classes-that-replace-custom-css)) — a `<footer>` with muted, centered text and comfortable vertical padding. Bootstrap has no footer *component*; you build it from utilities only (`text-center`, `text-muted`, `py-4`).
+- [ ] **Icons** ([icons.getbootstrap.com](https://icons.getbootstrap.com)) — add the Bootstrap Icons `<link>` to every page and use at least one icon per page (the footer is a natural spot; a button or navbar brand also works).
+
+> [!NOTE]
+> **In class, stop here.** `index.html` should say **15/15 required** — that's tonight's in-class target. With every block finished, `registry.html` says **16/16** and `report.html` says **18/18**. Working at home? Carry straight on.
+
+### Block G — catch up, or make it yours
+
+Anything red on `index.html` comes first. Then your cards and your form, or these two — otherwise they're homework:
+
 - [ ] **Bootswatch** ([bootswatch.com](https://bootswatch.com) to browse) — swap the Bootstrap CSS link for a theme you like, on all three pages. The site only offers downloads; use the CDN pattern instead, changing just the theme name in the path:
   ```html
   <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/flatly/bootstrap.min.css" rel="stylesheet">
@@ -75,7 +121,7 @@ The Bootstrap docs are stop one — find → copy → adapt is the exercise. Sto
 ## 🚀 Done early?
 
 - Add a Bootstrap **modal** to a creature's card ("Field notes") — [docs: Components → Modal](https://getbootstrap.com/docs/5.3/components/modal/). It needs the JS bundle; now you know why it's there. This also counts as your homework component.
-- Try `navbar-expand-sm` vs `navbar-expand-lg` — when does the hamburger appear? Why would you choose each?
+- Settle on `navbar-expand-sm`, `md` or `lg` for the Registry. Why would you choose each?
 - **Dark mode toggle** — Bootstrap 5.3 [color modes](https://getbootstrap.com/docs/5.3/customize/color-modes/): a button plus three lines of week-1 JS:
   ```html
   <button class="btn btn-outline-secondary" id="themeToggle">🌓</button>

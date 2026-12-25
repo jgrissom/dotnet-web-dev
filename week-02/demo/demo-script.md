@@ -24,7 +24,7 @@ Beat-by-beat cue sheet for building Common Grounds live, in lecture order, keyed
 
   Open that **`scratch.html`** in VS Code (Teaching profile), browser at half-width
   - ⚠️ **You never open `index.html`, and now you're never near it.** That file is what CI publishes as tonight's [before](https://jgrissom.github.io/dotnet-web-dev/week-02/demo/before.html) page — a stray edit republishes a half-Bootstrapped "before" picture and the opening pitch is gone for good. Teaching out of `instructor/week-02/` means the file you edit isn't in the same folder as the one you must not touch
-- [ ] **Say it before you start: *"lids down for this part — everything I do to this page, you'll do to the Cryptid Registry in the lab."*** You assemble the coffee shop; their lab is the Registry. Same patterns, fresh retrieval — which only works if they aren't typing along with you
+- [ ] **Say it before you start: *"lids down while I demo — after each part, you do the same thing to the Cryptid Registry."*** You assemble the coffee shop; their lab is the Registry. Same patterns, fresh retrieval — which only works if they aren't typing along with you
 - [ ] Hosted [before](https://jgrissom.github.io/dotnet-web-dev/week-02/demo/before.html) / [after](https://jgrissom.github.io/dotnet-web-dev/week-02/demo/) open in two tabs for the opening pitch
 - [ ] **Open the step page** (below) and press `Home` — it remembers where you last were
 
@@ -80,10 +80,10 @@ Every individual step is also browsable as a red/green diff at [the commit list]
 - [ ] 🎯 **Land the two on the list nobody can show you:** *"spacing and responsive you are about to watch me do. Accessible components and browser quirks are the two you never see — already solved, by people who do this full time. This you get for free"*
 - [ ] Then flip between the **before** and **after** tabs — same content, transformed almost entirely by classes
 - [ ] 🎞️ **GO TO SLIDE 4** — *Setup: two tags via CDN*
-- [ ] 🎯 **The two tags do different jobs — say which:** *"the top one is the look. The bottom one is the behavior, and everything that moves tonight comes from it. You need both for bootstrap to work properly"* — this is the #1 lab bug, and it gets said again at the lab launch
+- [ ] 🎯 **The two tags do different jobs — say which:** *"the top one is the look. The bottom one is the behavior, and everything that moves tonight comes from it. You need both for bootstrap to work properly"* — this is the #1 lab bug, and it gets said again when they build their own navbar
 - [ ] Then swipe and point at the same two tags already sitting in your scratch copy
 
-## 1 · The grid *(slides 5–7)*
+## 1a · The grid: container and hero *(slide 5)*
 
 > [!TIP]
 > **Every step below is: show the diff → talk → Copy whole file → select all in `scratch.html`, paste, save.** The step page is on the projector; this sheet is not.
@@ -99,6 +99,19 @@ Every individual step is also browsable as a red/green diff at [the commit list]
 - [ ] **Step 4 — three classes on the three elements.** `display-4`, `lead text-muted`, `btn btn-primary btn-lg`
 - [ ] **✓ it suddenly looks like a website** — pause and enjoy the reaction. This is the payoff slide of the whole night
 
+## Lab A · Setup, the container and the hero — 10 minutes
+
+- [ ] Show **what done looks like** — the answer key **opened from disk on your own machine**: `week-02/lab/solution` in the answer-keys repo, `index.html` in the browser. Resize once so the navbar collapses, click through all three pages. About a minute, a target not a walkthrough — **don't show the markup**. **Nothing is deployed for this** — GitHub Pages is their homework, not tonight
+- [ ] **Say how the lab works, once:** *"The lab comes in seven short blocks. After each part of my demo, you do the same thing to the Cryptid Registry. Every block but the last ends at a note in the lab README that says In class, stop here"*
+- [ ] Setup, said once: **`git -C dotnet-web-starters pull` → copy the `week-02` folder out, next to the clone → rename the copy `cryptid-registry` → stay in `dotnet-web` and work there**. Why the rename: *"tonight's homework pushes this folder to a repo called `cryptid-registry` — same name, so nothing gets confusing later"*
+- [ ] Say plainly: **the checker is already wired into all three pages.** F12 on any page and it scores that page — *"work one ❌ at a time, and check all three; each page has its own list"*
+- [ ] *"This block is the container on all three pages, then the hero on index. Most of the list stays red for now, because we have not covered it yet"*
+- [ ] ⚠️ **Say the target out loud, so nobody reads a half-finished site as falling behind:** *"tonight's target is index.html fully green, and your navbar on all three pages. The cards and the form get a start in class, and you finish them in Part 1 of the homework"*
+- [ ] 👀 **Watch for:** the container on `index.html` only. The checker scoring one page while they edit another
+- [ ] **Stop:** the note after **Block A**. Where they should be: `index.html` says **`7/15 required`**
+
+## 1b · The grid: columns *(slides 6–7)*
+
 ### The feature row
 
 - [ ] 🎞️ **GO TO SLIDE 6** — *Breakpoints*
@@ -111,7 +124,15 @@ Every individual step is also browsable as a red/green diff at [the commit list]
 - [ ] **Step 8 — the paragraphs.** `text-muted`
 - [ ] **✓ CHECKPOINT: resize slowly** — stacked on phone → thirds on desktop. This *is* the responsive lecture
 
-## 2 · Components *(slides 8–11)*
+## Lab B · The feature row — 4 minutes
+
+- [ ] *"The three sections on your home page become a row. Full width on a phone, thirds from `md` up. Then resize your window and watch them stack"*
+- [ ] 👀 **Watch for:** `col` with no breakpoint, which sits side by side on a phone too. The `row` outside the container
+- [ ] **Stop:** the note after **Block B**. Where they should be: `index.html` says **`8/15 required`**
+
+## ☕ Break
+
+## 2a · Components: the navbar *(slide 8)*
 
 ### Navbar — from the docs, live
 
@@ -123,6 +144,16 @@ Every individual step is also browsable as a red/green diff at [the commit list]
 - [ ] **✓ shrink the window** — hamburger appears and *works*; point at the JS bundle `<script>` that makes it work
 - [ ] *(optional theater)* comment the bundle out → dead hamburger → uncomment. The #1 lab bug, pre-lived
 
+## Lab C · The navbar, on all three pages — 8 minutes
+
+- [ ] *"Get the navbar working on index first. Copy it from the docs, change the brand and the links, and shrink the window until the hamburger shows up. Then paste it into the other two pages"*
+- [ ] ⚠️ *"On each page, move `active` to that page's own link. It is the one thing that is different on each page"*
+- [ ] ⚠️ **The #1 lab bug, said again here:** *"if your hamburger does nothing, check two things: the JS bundle script is still at the bottom of the page, and `data-bs-target` matches the `id` of the collapsing div"*
+- [ ] 👀 **Watch for:** *Home* highlighted on all three pages. The old `<nav>` still sitting under the new one
+- [ ] **Stop:** the note after **Block C**. Where they should be: `index.html` says **`12/15 required`**, and the navbar is on all three pages
+
+## 2b · Components: cards *(slide 9)*
+
 ### Menu cards
 
 - [ ] 🎞️ **GO TO SLIDE 9** — *Cards in a grid*
@@ -132,6 +163,16 @@ Every individual step is also browsable as a red/green diff at [the commit list]
 - [ ] **Step 12 — the other five.** *"Same shape, five more times."* The diff shows the first and last; nobody needs the middle
 - [ ] **✓ resize:** 1 → 2 → 3 columns; `h-100` keeps the heights even
 
+## Lab D · The card grid — 10 minutes
+
+- [ ] *"Six creatures, six cards. Get the Hodag right first: the column, the card, the picture, the badge, the button. Then copy that shape for the other five"*
+- [ ] *"Your cards have one thing mine did not: a picture. Give each `<img>` the class `card-img-top`, and put it above the card body"*
+- [ ] ⚠️ *"If you get two or three done, that is fine. The rest is Part 1 of the homework"*
+- [ ] 👀 **Watch for:** the `<img>` inside `card-body`, which leaves white space around the picture. `h-100` missing, so the cards are uneven
+- [ ] **Stop:** the note after **Block D**. Where they should be: at least one finished card. All six done is **`13/16 required`** on `registry.html`
+
+## 2c · Components: a form
+
 ### Form
 
 - [ ] **Step 13 — the contact heading and the alert.** The alert is the week-6 pointer: *"this form does not do anything tonight — it's markup, and nothing is listening. Week 6 is when forms start working"*
@@ -139,19 +180,36 @@ Every individual step is also browsable as a red/green diff at [the commit list]
 - [ ] **Step 15 — the first field.** *"Here we are applying style to our form fields."* Slow down here too: `form-label` on the label, `form-control` on the input, both inside an `mb-3` spacer. Note the `for`/`id` pair was already there — **that is plain HTML accessibility, not Bootstrap**
 - [ ] **Step 16 — the rest of the fields.** `form-select` on the dropdown, `btn btn-primary` on the button. Same three-part shape each time
 
+## Lab E · The sighting form — 7 minutes
+
+- [ ] *"Same shape I just did. The alert first, then `form-label` and `form-control` on each field, `form-select` on the dropdown, and the whole form inside a column"*
+- [ ] 👀 **Watch for:** `form-control` on the dropdown instead of `form-select`. The `col-md-8` with no `row` around it
+- [ ] **Stop:** the note after **Block E**. Where they should be: the alert and the first fields styled. The whole form done is **`15/18 required`** on `report.html`
+
+## ☕ Break
+
+## 2d · Utilities and icons *(slides 10–11)*
+
 ### Footer & polish
 
 - [ ] 🎞️ **GO TO SLIDE 10** — *Utilities: the classes that replace custom CSS*
 - [ ] 🎯 **Read the last line off the slide — it is a lab rule with points on it:** *"if you are writing custom CSS for spacing or alignment, there is almost certainly a utility for it already. Use the styling provided by bootstrap."*
 - [ ] **Step 17 — the footer and both back-to-top lines.** Every class in this step is a utility: `text-center`, `text-muted`, `py-4`, `border-top`, `mb-0`, `text-end`, `mt-3`, `text-decoration-none`. *"Eight classes, no CSS file"*
 
-### Icons *(slide 11)*
+### Icons
 
 - [ ] 🎞️ **GO TO SLIDE 11** — *Icons: Bootstrap Icons*
 - [ ] *"One more `<link>`, same CDN pattern as the top of the night. Two thousand icons and not a single image file to download"*
 - [ ] **Step 18 — the icons link, plus an `<i>` in the hero button and the footer.** Point out that the icon is *inside* the button, before the text
 - [ ] **Step 19 — the showpiece: one icon above each feature heading.** `fs-1` sizes it and `text-danger` colors it — **the same text utilities from two steps ago**
 - [ ] **✓ say it:** *"two utility classes turn a character into artwork. They are font glyphs, so everything you know about styling text already works on them"*
+
+## Lab F · Footer and icons, on all three pages — 5 minutes
+
+- [ ] *"The footer is all utilities: centered, muted, padded. Then the icons link, and one icon somewhere on every page. Put the icon in the footer and you can paste the same footer three times"*
+- [ ] ⚠️ *"Use `text-muted`. The docs will offer you a newer name for it, and the checker only knows `text-muted`"*
+- [ ] 👀 **Watch for:** the icons `<link>` on one page only. An `<i>` tag that shows nothing, because the link is missing
+- [ ] **Stop:** the note after **Block F**. Where they should be: `index.html` says **`15/15 required`** — tonight's in-class target. **Sweep the room here**
 
 ## 3 · Bootswatch *(slide 12)*
 
@@ -175,16 +233,14 @@ Every individual step is also browsable as a red/green diff at [the commit list]
   — *(deliberately a serif: Lux's own font is Nunito Sans, so a sans swap would be invisible — pick something the room can SEE)*
 - [ ] **Step 27 — the font link and the variable override.** *"One link, one variable. Everything downstream follows"*
 - [ ] **✓ prove it applied:** DevTools → select a paragraph → **Computed** → *Rendered Fonts* at the bottom says `Lora`. (Also show the Network tab's `fonts.gstatic.com` request — that is the font arriving.) This is how you check ANY font question forever
-- [ ] **✓ FINAL CHECKPOINT** — your page matches the hosted [after](https://jgrissom.github.io/dotnet-web-dev/week-02/demo/). Leave both on screen going into the lab launch
+- [ ] **✓ FINAL CHECKPOINT** — your page matches the hosted [after](https://jgrissom.github.io/dotnet-web-dev/week-02/demo/)
 
-## 5 · Hand off to the lab *(slide 14)*
+## Lab G · Catch up, or make it yours — 6 minutes
 
-- [ ] 🎞️ **GO TO SLIDE 14** — *Lab: The Cryptid Registry*. Leave it up for the whole lab; it's the task list
-- [ ] Show **what done looks like** — the answer key **opened from disk on your own machine**: `week-02/lab/solution` in the answer-keys repo, `index.html` in the browser. Resize once so the navbar collapses, click through all three pages. ~90 seconds, a target not a walkthrough — **don't show the markup**. **Nothing is deployed for this** — GitHub Pages is their homework, not tonight
-- [ ] Setup on screen, said once: **`git -C dotnet-web-starters pull` → copy the `week-02` folder out, next to the clone → rename the copy `cryptid-registry` → stay in `dotnet-web` and work there**. Why the rename: *"tonight's homework pushes this folder to a repo called `cryptid-registry` — same name, so nothing gets confusing later"*
-- [ ] Say plainly: **the checker is already wired into all three pages.** F12 on any page and it scores that page — *"work one ❌ at a time, and check all three; each page has its own list"*
-- [ ] **In-class target: `index.html` fully green, plus that navbar copied to the other two pages.** The projects grid, the contact form and make-it-yours roll into homework Part 1 **by design** — say so out loud, so nobody reads a half-finished site as falling behind
+- [ ] *"This is the last block, and it has no stop. If index is not all green, finish that first. If it is, pick a Bootswatch theme and a pair of fonts, or go back to your cards and your form"*
+- [ ] ⚠️ *"Anything still red is Part 1 of your homework, and that is the plan. Nobody finishes all three pages tonight"*
+- [ ] **No stop.** This block takes whatever time is left before the wrap-up
 
-## 6 · Wrap-up, after the lab *(slide 15)*
+## 5 · Wrap-up, after the lab *(slide 14)*
 
-- [ ] 🎞️ **GO TO SLIDE 15** — *Before next week*. The homework and the deploy
+- [ ] 🎞️ **GO TO SLIDE 14** — *Before next week*. The homework and the deploy

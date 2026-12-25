@@ -10,7 +10,7 @@ Students turn an unstyled 3-page archive — the Cryptid Registry — into a res
 | Prep&nbsp;/⁠&nbsp;in-⁠class&nbsp;script | 📖&nbsp;[lecture-⁠notes.md](lecture-notes.md) | Full lecture content + **common snags appendix** |
 | Projected&nbsp;in&nbsp;class | 🎞️&nbsp;[slides.md](slides.md) | The deck (GFM, one slide per `##`) — [**present it live**](https://jgrissom.github.io/dotnet-web-dev/week-02/) (arrow keys, `F` for fullscreen) |
 | In&nbsp;class,&nbsp;live-⁠coding | 🎨&nbsp;[demo/⁠](demo/) | "Common Grounds Coffee" — your canvas (different content than the lab); hosted [before](https://jgrissom.github.io/dotnet-web-dev/week-02/demo/before.html) · [after](https://jgrissom.github.io/dotnet-web-dev/week-02/demo/); [clickable cue sheet](https://jgrissom.github.io/dotnet-web-dev/week-02/demo/script.html) |
-| In&nbsp;class,&nbsp;last&nbsp;40&nbsp;min | 🧪&nbsp;[lab/⁠](lab/) | "Bootstrap the Site" — checklist over a 3-page starter (answer key in the private answer-keys repo) |
+| In&nbsp;class,&nbsp;between&nbsp;demos | 🧪&nbsp;[lab/⁠](lab/) | "Bootstrap the Site" — checklist over a 3-page starter, in seven short blocks (answer key in the private answer-keys repo) |
 | Assigned&nbsp;at&nbsp;wrap-⁠up | 📤&nbsp;[homework.md](homework.md) | Personalize + deploy to Pages; **activate Azure for Students** before week 3 |
 
 ## 📋 Before class, don't forget
