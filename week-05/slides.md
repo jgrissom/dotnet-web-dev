@@ -32,7 +32,7 @@ style: |
 
 ---
 
-<!-- _footer: '🖥️ Demo §1 · the gap' -->
+<!-- _footer: '🖥️ Demo §1a · the gap' -->
 
 ## Last week vs. tonight
 
@@ -47,7 +47,7 @@ style: |
 
 ---
 
-<!-- _footer: '🖥️ Demo §1 · the gap' -->
+<!-- _footer: '🖥️ Demo §1a · the gap' -->
 
 ## A question
 
@@ -66,7 +66,7 @@ No `<html>`. No `<head>`. **No navbar.**
 
 ---
 
-<!-- _footer: '🖥️ Demo §1 · break #1' -->
+<!-- _footer: '🖥️ Demo §1b · break #1' -->
 
 ## `@RenderBody()`
 
@@ -84,7 +84,7 @@ Your view's HTML ends up at exactly that spot — the layout **wraps around it**
 
 ---
 
-<!-- _footer: '🖥️ Demo §1 · the title' -->
+<!-- _footer: '🖥️ Demo §1b · the title' -->
 
 ## The title has two halves
 
@@ -121,7 +121,7 @@ View runs first, layout runs second. That's the whole mechanism.
 
 <br>
 
-...and why `<partial />` will work in ten minutes.
+...and why `<partial />` is about to work.
 
 ---
 
@@ -269,22 +269,6 @@ Week 2's utility classes. Same as they ever were.
 ---
 
 <!-- _footer: '🖥️ Demo §6' -->
-
-## Lab: the Registry gets a shell
-
-**The app arrives finished.** Tonight is all `Views/`.
-
-- **2** — brand it: navbar + title + footer
-- **3** — a title per page, data-driven on Details
-- **4** — one card partial, rendered on **two** pages
-- **5** — a script, in a section
-- **6** — a Bootswatch theme
-
-**⏱️ 45 minutes · target tonight: 1–4 green.**
-
----
-
-<!-- _footer: '🖥️ Demo §7' -->
 
 ## Tonight, in one picture
 

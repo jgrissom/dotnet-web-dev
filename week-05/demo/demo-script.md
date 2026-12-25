@@ -32,7 +32,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Type the *f
   ```
 - [ ] **Park three browser tabs**: `/`, `/Trucks`, `/Trucks/Details/2`. Nearly every beat tonight changes all three — the tabs *are* the demo
 - [ ] **Teaching profile in VS Code** (gear, bottom-left → **Profiles** → *Teaching*): C# and mssql extensions only, **no C# Dev Kit**. Bump both font sizes **in that profile** so they stick: `terminal.integrated.fontSize` (start around **18**) and `editor.fontSize` (around **16**)
-- [ ] **Say it before you start: *"lids down for this part — you'll build it yourself in the lab."*** Curbside isn't in the public repo, so nobody can follow along even if they want to, and the four breaks below would take fourteen machines with them. **The predict-then-run moments are where they participate**
+- [ ] **Say it before you start: *"lids down while I demo — after each part, you do the same thing to your own app."*** Curbside isn't in the public repo, so nobody can follow along even if they want to, and the four breaks below would take fourteen machines with them. **The predict-then-run moments are where they participate**
 - [ ] Sanity check before you start: `/Trucks` shows six trucks in a table, `/Trucks/Details/999` is a 404
 
 **🖥️ On screen, at curtain** — checklist above done, this is what the room walks in to; the projector's second state, side by side:
@@ -40,7 +40,7 @@ Terminal + VS Code cue sheet, in lecture order, keyed to the slides. Type the *f
 - **VS Code**, left half — folder `~/Repos/dotnet-web-dev-course/instructor/week-05/Curbside`, with `dotnet watch` running in its integrated terminal
 - **Browser**, right half — three tabs: `/`, `/Trucks`, `/Trucks/Details/2`
 
-## 1 · The shell you've been ignoring *(slides 2–5)*
+## 1a · The shell you've been ignoring *(slides 2–3)*
 
 ### The gap, shown live *(slides 2–3)* — **do this before saying anything about layouts**
 
@@ -78,6 +78,20 @@ Don't ask the question rhetorically; make them look at both halves. Use the **ho
 - [ ] **Tie it back:** the 39 lines above and 15 below are literally this file, wrapped around their table
 - [ ] Point at `@RenderBody()` inside `<main>`
 
+## Lab A · Setup, and one file to read — 8 minutes
+
+- [ ] **Say how the lab works, once:** *"The lab comes in five short blocks. After each part of my demo, you do the same thing to the Cryptid Registry. Every block but the last ends at a note in the lab README that says In class, stop here"*
+- [ ] Show **what done looks like** — the answer key **running on localhost** + `dotnet test Cryptids.Checks` printing **6 / 6**. That's `week-05/lab/solution` in the answer-keys repo, opened in a **second VS Code window** (`File → New Window`) so Curbside keeps running in the first; `dotnet run --project Cryptids.Web` in one terminal, the checks in another. Under a minute, a target not a walkthrough. **Nothing is deployed for this** — Azure is their homework, not tonight
+- [ ] **Close that window when you're done with it**, `Ctrl+C` first. Only Curbside should be on screen for the next part
+- [ ] Setup, said once: **`git -C dotnet-web-starters pull` → copy `week-05` out and rename it → open the folder holding *both* projects → two terminals → `dotnet test Cryptids.Checks`**
+- [ ] Say plainly: **the app arrives finished.** Nobody is blocked tonight by an unfinished week 4. Check 1 proves it
+- [ ] **In-class target: checks 1–4.** Checks 5–6 can roll into homework by design
+- [ ] *"Then open `_Layout.cshtml` and read it top to bottom. Do not edit it yet. The README has a table of the six lines that matter"*
+- [ ] 👀 **Watch for:** `Cryptids.Web` opened instead of the folder above it — `MSB1009` in terminal 2. Anyone already editing the layout
+- [ ] **Stop:** the note after **The one file you'll live in**. Where they should be: **`Passed: 1`**, the app running in terminal 1, and `_Layout.cshtml` open
+
+## 1b · Break it, then brand it *(slides 4–5)*
+
 ### Break it #1 — `@RenderBody()`
 
 - [ ] 🎞️ **GO TO SLIDE 4** — *`@RenderBody()`*. **The slide asks the question** — *"blank page, or error?"* Ask it, take the show of hands, then delete the line
@@ -114,6 +128,13 @@ Don't ask the question rhetorically; make them look at both halves. Use the **ho
 - [ ] Click through all three tabs. **Nothing else changed, and every page is different**
 - [ ] **✓ CHECKPOINT:** the room can point at the file that owns the navbar
 
+## Lab B · Tasks 2 and 3, the name and the titles — 8 minutes
+
+- [ ] *"Task 2 is three edits in the layout: the navbar brand, the end of the title, and the footer. Task 3 gives each page its own title, and the details page takes its title from the creature"*
+- [ ] Name the two exact strings the checks want: `Cryptid Registry` and `Field Reports Since 1893`
+- [ ] 👀 **Watch for:** two of the three edits made and the footer forgotten — check 2 stays red. A fixed string for the details title. Every page a 500 — it's the layout, and the exception is in terminal 1
+- [ ] **Stop:** the note after **Tasks 2 and 3**. Where they should be: **`Passed: 3`**
+
 ## 2 · The two files nobody opens *(slide 6)*
 
 - [ ] Open `Views/_ViewStart.cshtml` — it really is the entire file:
@@ -140,7 +161,7 @@ Don't ask the question rhetorically; make them look at both halves. Use the **ho
 ### `_ViewImports`
 
 - [ ] 🎞️ **GO TO SLIDE 6** — *`Views/_ViewImports.cshtml`*
-- [ ] **Read the slide's two bullets:** the `@using` lines answer week 4's "where do views get their imports?" — **and `@addTagHelper` is why `asp-controller` works.** Flag it forward: *"it's also why the thing we're about to write in ten minutes works at all"*
+- [ ] **Read the slide's two bullets:** the `@using` lines answer week 4's "where do views get their imports?" — **and `@addTagHelper` is why `asp-controller` works.** Flag it forward: *"it's also why the next thing we write works at all"*
 - [ ] Now open the real `Views/_ViewImports.cshtml`:
   ```html
   @using Curbside
@@ -149,10 +170,12 @@ Don't ask the question rhetorically; make them look at both halves. Use the **ho
   ```
 - [ ] **✓ CHECKPOINT:** nobody thinks the layout is magic anymore
 
+## ☕ Break
+
 ## 3 · Partials *(slides 7–9)* — **the load-bearing segment**
 
 > [!IMPORTANT]
-> If §1 or §2 ran long, take the time out of §5 (drop the extra theme swaps), **not out of this**. The "one file, two places" moment is the one that can't be recovered by reading the notes later.
+> If §1a, §1b or §2 ran long, take the time out of §5 (drop the extra theme swaps), **not out of this**. The "one file, two places" moment is the one that can't be recovered by reading the notes later.
 
 > [!NOTE]
 > **We skip the classic footer partial.** If you've taught this before, the reflex is to cut the `<footer>` out of the layout first because it's easy. Don't: the layout is already on every page, so that partial has **one call site** and proves nothing — and it silently breaks the footer's styling, because `_Layout.cshtml.css` is scoped and its rules stop matching markup the layout no longer renders. Go straight to the card.
@@ -193,7 +216,7 @@ Don't ask the question rhetorically; make them look at both halves. Use the **ho
 
 - [ ] ⚠️ **A brand-new `.cshtml` stops `dotnet watch` and waits for you** — it prints `Restart is needed to apply the changes.`, then `Do you want to restart your app?` with `Yes (y) / No (n) / Always (a) / Never (v)`. **Answer `a`.** Until you answer it rebuilds nothing, so the card grid you paste next never appears — on files that are perfectly correct
 - [ ] **Point at line 1**: `@model Truck` — *"one truck, not a list. A partial is strongly typed exactly like a page, and that one line is what turns `@Model.Name` from a guess into something the editor can check"*
-- [ ] Three things while it's on screen: *"name will be a file name, not a path"* (`Views/Shared/` is searched) · underscore in, `.cshtml` out · **`<partial />` is a tag helper** — callback to `_ViewImports` from four minutes ago
+- [ ] Three things while it's on screen: *"name will be a file name, not a path"* (`Views/Shared/` is searched) · underscore in, `.cshtml` out · **`<partial />` is a tag helper** — callback to `_ViewImports` in §2
 - [ ] Replace **all of** `Views/Trucks/Index.cshtml` — **paste**:
 
   <details><summary>📋 paste: Index.cshtml, table → card grid</summary>
@@ -249,7 +272,7 @@ Don't ask the question rhetorically; make them look at both halves. Use the **ho
   </details>
 
 - [ ] `/Trucks/Details/1` (Roll Models, Madison) → **"Also in Madison: The Gyro Wheel"**, rendered by the same card file
-- [ ] `TruckData` resolves in the view because of `@using Curbside.Models` in `_ViewImports` — **the payoff lands inside the hour**
+- [ ] `TruckData` resolves in the view because of `@using Curbside.Models` in `_ViewImports` — **that's §2's file paying off**
 - [ ] `/Trucks/Details/5` (Pierogi Party, alone in Stevens Point) → no panel. The `@if` guard. *"'What if there are none' is a question worth always asking"*
 - [ ] **Put the details tab back on `/Trucks/Details/1`** — it's still on `/Trucks/Details/5`, which has no panel and so no card to watch change
 
@@ -257,6 +280,16 @@ Don't ask the question rhetorically; make them look at both halves. Use the **ho
 
 - [ ] 🎯 **THE MOMENT** — open `_TruckCard.cshtml`, change one obvious thing (`text-primary` on the title, or an emoji), save, and refresh **both** `/Trucks` and `/Trucks/Details/1`. **One edit, both pages.** Stop talking for a second and let it land
 - [ ] **✓ CHECKPOINT:** the room can say the difference between a layout and a partial — one wraps around, one drops inside
+
+## Lab C · Task 4, one card on two pages — 14 minutes
+
+- [ ] *"The same three steps: create the partial, declare its model, render it. The code is all in the README to paste. What matters is where the card ends up, which is two different pages"*
+- [ ] ⚠️ **Say that their second call site is different from yours.** Curbside's card goes on the index *and* the "Also in this city" panel — that panel works because two trucks share Madison. **No two cryptids share a region**, so it would be empty on every details page. Their second spot is the **home page**, featuring one creature. *"Same move, same partial, different second home — because a partial goes wherever you want it, which is the entire point."* Without this line they'll look for an Also-in panel that can't exist
+- [ ] ⚠️ *"It is a new `.cshtml`, so terminal 1 stops and asks to restart. Answer `a`"*
+- [ ] 👀 **Watch for:** the restart prompt waiting in terminal 1. `model="cryptid"` left off, so the partial gets the whole list. A misspelled file name. **Sweep the room for check 4** — it's tonight's target
+- [ ] **Stop:** the note after **Task 4**. Where they should be: **`Passed: 4`**, and one edit to the card showing up on both pages
+
+## ☕ Break
 
 ## 4 · Sections *(slides 10–11)*
 
@@ -293,6 +326,13 @@ Don't ask the question rhetorically; make them look at both halves. Use the **ho
 - [ ] 🔗 **Say the week-6 line now.** Open `Views/Shared/` and point at `_ValidationScriptsPartial.cshtml`, sitting there unused: *"a partial, meant to be rendered inside a Scripts section. Next week you build a form, and tonight's two ideas do a real job together"*
 - [ ] **✓ CHECKPOINT:** everyone can say why scripts belong in a section rather than in the middle of the page
 
+## Lab D · Task 5, a script for one page — 5 minutes
+
+- [ ] *"One block at the bottom of your Details view. Then check two things: the console on a details page, and View Source on the index, where the script should not be"*
+- [ ] Name the exact string the check wants: `Cryptid file loaded`
+- [ ] 👀 **Watch for:** the `<script>` typed in the page without the `@section` around it — it runs, and check 5 stays red
+- [ ] **Stop:** the note after **Task 5**. Where they should be: **`Passed: 5`**
+
 ## 5 · Bootswatch — one link, whole site *(slides 12–14)*
 
 - [ ] 🎞️ **GO TO SLIDE 12** — *Bootswatch*
@@ -328,18 +368,16 @@ Don't ask the question rhetorically; make them look at both halves. Use the **ho
 - [ ] **Week-2 callback:** *"you put a CDN link in one HTML file and styled one page. Same link tonight, and it styled a whole site — because now you know which file every page comes from"*
 - [ ] **✓ CHECKPOINT:** the payoff has landed. Everyone wants to go pick a theme, which is exactly the right mood for the lab
 
-## 6 · Hand off to the lab *(slide 15)*
+## Lab E · Task 6, a theme — 10 minutes
 
-- [ ] 🎞️ **GO TO SLIDE 15** — *Lab: the Registry gets a shell*. Leave it up for the whole lab; it's the task list
-- [ ] Show **what done looks like** — the answer key **running on localhost** + `dotnet test Cryptids.Checks` printing **6 / 6**. That's `week-05/lab/solution` in the answer-keys repo; `dotnet run` from `Cryptids.Web`, `dotnet test` from the folder above it. ~90 seconds, a target not a walkthrough. **Nothing is deployed for this** — Azure is their homework, not tonight
-- [ ] Setup on screen, said once: **`git -C dotnet-web-starters pull` → copy `week-05` out and rename it → open the folder holding *both* projects → `dotnet test Cryptids.Checks`**
-- [ ] Say plainly: **the app arrives finished.** Nobody is blocked tonight by an unfinished week 4. Check 1 proves it
-- [ ] **In-class target: checks 1–4.** Checks 5–6 roll into homework by design
-- [ ] Name the three exact strings the checks want: `Cryptid Registry`, `Field Reports Since 1893`, `Cryptid file loaded`
-- [ ] ⚠️ **Say that their second call site is different from yours.** Curbside's card goes on the index *and* the "Also in this city" panel — that panel works because two trucks share Madison. **No two cryptids share a region**, so it would be empty on every details page. Their second spot is the **home page**, featuring one creature. *"Same move, same partial, different second home — because a partial goes wherever you want it, which is the entire point."* Without this line they'll look for an Also-in panel that can't exist
+- [ ] *"Last block, and it has no stop. Pick a theme, take the link tag from the README, and change the theme name in it. Delete the old Bootstrap line"*
+- [ ] ⚠️ *"Hard-refresh after every swap"*
+- [ ] Anyone still on task 4 finishes that first. *"The theme can wait for homework. The card is the one to finish in here"*
+- [ ] 👀 **Watch for:** both stylesheet links left in. A theme that "didn't change" — hard-refresh. A white navbar on a dark theme — the note under task 6 has the fix
+- [ ] **No stop.** This block runs until the wrap-up. Where they should be: **`Passed: 6`**, or **`Passed: 4`** with the rest going home
 
-## 7 · Wrap-up, after the lab *(slide 16)*
+## 6 · Wrap-up, after the lab *(slide 15)*
 
-- [ ] 🎞️ **GO TO SLIDE 16** — *Tonight, in one picture*. Walk the shell diagram once, top to bottom
+- [ ] 🎞️ **GO TO SLIDE 15** — *Tonight, in one picture*. Walk the shell diagram once, top to bottom
 - [ ] Homework: **their own app gets the same five moves**
 - [ ] 🔗 Week 6: *"the shell holds a **form**"* — and `_ValidationScriptsPartial.cshtml` stops being a mystery

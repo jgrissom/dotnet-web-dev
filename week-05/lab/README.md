@@ -2,7 +2,7 @@
 
 Same six creatures, same pages. Tonight you build the **shell** around them: one layout you own, one card file that renders on two different pages, a script that only loads where it's needed, and a theme that changes everything at once.
 
-**Time:** ~45 minutes in class — **in-class target: checks 1–4 green.** Checks 5–6 roll into the homework by design.
+**Time:** ~45 minutes in class, in five short blocks — each one follows the part of the demo it practices, and every block but the last ends at an **In class, stop here** note. The blocks are: **setup** · tasks 2 and 3 · task 4 · task 5 · task 6. **In-class target: checks 1–4 green.** Checks 5–6 can roll into the homework by design.
 
 ## Setup
 
@@ -77,22 +77,31 @@ The [notes on the layout file](../lecture-notes.md#the-layout-file) walk the sam
 > [!WARNING]
 > **One broken line in this file breaks every page at once.** That's the deal with a shared shell, and it fails two different ways. If every page **500s**, the terminal running `dotnet watch` has the real exception. If the pages instead look **unchanged** — your edits stop appearing — the file didn't compile, and `dotnet watch` says nothing at all while it keeps serving the last build that worked. Either way `_Layout.cshtml` is where you look, and a pristine copy of it is still sitting in `dotnet-web-starters/week-05/` if you need to start that one file over.
 
+> [!NOTE]
+> **In class, stop here.** `dotnet test` should end with **`Passed: 1`**, with your app running in terminal 1 and `_Layout.cshtml` open. Finished early? Find all six lines from the table in your own file. Working at home? Carry straight on.
+
 ## The tasks
+
+Check 1 is already green, so the first task is task 2. Each task number is the number of the check it turns green.
+
+> [!IMPORTANT]
+> **The exact text matters** for checks 2 and 5 — `Cryptid Registry`, `Field Reports Since 1893`, `Cryptid file loaded`. Everything around it is your call; those strings are how an automated check recognizes work it can't see.
+
+### Tasks 2 and 3 — the name and the titles
 
 | # | Check | What to do |
 |---|-------|------------|
 | 2 | `ShellIsBranded` | The app is called **`Cryptid Registry`**, not `Cryptids.Web`. Change **three things** in `_Layout.cshtml`: the `navbar-brand` text, the suffix in the `<title>` line, and the footer — add **`Field Reports Since 1893`** to its text, word for word. *(Add, not replace — keep the © and the Privacy link if you like; only that phrase is checked.)* Then look at all three tabs: three edits, one file, and every page in the app changes at once — [that's the whole idea](../lecture-notes.md#branding-the-shell). |
 | 3 | `EveryPageHasItsOwnTitle` | Give `Views/Cryptids/Index.cshtml` and `Views/Cryptids/Details.cshtml` their own `ViewData["Title"]`. Index's is your call. **Details' must be the creature's name** — `ViewData["Title"] = Model.Name;` — so `/Cryptids/Details/1` shows *The Hodag* in the tab. [How the view and the layout split the title](../lecture-notes.md#viewdatatitle-and-the-browser-tab). |
-| 4 | `CardIsAPartialUsedTwice` | Create `Views/Shared/_CryptidCard.cshtml`, then render it in **two different views** — a card grid on `/Cryptids`, and one featured creature on the home page. [Passing a model to a partial](../lecture-notes.md#passing-a-model-to-a-partial). **[Task 4 in full ↓](#task-4-in-full)** has every line to paste. |
-| 5 | `DetailsAddsAScript` | Add a `@section Scripts { ... }` block to `Details.cshtml` that logs **`Cryptid file loaded`** plus the creature's name to the console. It must appear on the details page and **not** on the index. [Sections and the Scripts placeholder](../lecture-notes.md#the-placeholder-that-was-always-there). **[Task 5 in full ↓](#task-5-in-full)** has the exact block. |
-| 6 | `ThemeIsNotTheDefault` | Replace the Bootstrap `<link>` in `_Layout.cshtml` with a [Bootswatch](https://bootswatch.com) theme. **Delete the original line** — it's a replacement, not an addition. [One link, whole site](../lecture-notes.md#the-payoff). **[Task 6 in full ↓](#task-6-in-full)** has the tag to paste. |
 
-> [!IMPORTANT]
-> **The exact text matters** for checks 2 and 5 — `Cryptid Registry`, `Field Reports Since 1893`, `Cryptid file loaded`. Everything around it is your call; those strings are how an automated check recognizes work it can't see.
+> [!NOTE]
+> **In class, stop here.** `dotnet test` should end with **`Passed: 3`**. Finished early? Open `/Home/Privacy` and look at its tab: you never touched that page, and half its title changed anyway. Working at home? Carry straight on.
 
 ### Task 4 in full
 
-**Check:** `Check4_CardIsAPartialUsedTwice`
+| # | Check | What to do |
+|---|-------|------------|
+| 4 | `CardIsAPartialUsedTwice` | Create `Views/Shared/_CryptidCard.cshtml`, then render it in **two different views** — a card grid on `/Cryptids`, and one featured creature on the home page. [Passing a model to a partial](../lecture-notes.md#passing-a-model-to-a-partial). |
 
 **Create `Views/Shared/_CryptidCard.cshtml`** — this is the whole file. Paste it; tonight's lesson is the partial, not the Bootstrap:
 
@@ -167,9 +176,14 @@ The [notes on the layout file](../lecture-notes.md#the-layout-file) walk the sam
 >
 > Once both are rendering, **edit `_CryptidCard.cshtml` once** — change a badge, add an emoji — and refresh both pages. That's the payoff.
 
+> [!NOTE]
+> **In class, stop here.** `dotnet test` should end with **`Passed: 4`**, and one edit to the card should show on both pages. Finished early? Use the card a third time — the second bullet of [Done early?](#-done-early) says where. Working at home? Carry straight on.
+
 ### Task 5 in full
 
-**Check:** `Check5_DetailsAddsAScript`
+| # | Check | What to do |
+|---|-------|------------|
+| 5 | `DetailsAddsAScript` | Add a `@section Scripts { ... }` block to `Details.cshtml` that logs **`Cryptid file loaded`** plus the creature's name to the console. It must appear on the details page and **not** on the index. [Sections and the Scripts placeholder](../lecture-notes.md#the-placeholder-that-was-always-there). |
 
 Open `Views/Cryptids/Details.cshtml` and add this at the bottom:
 
@@ -184,9 +198,16 @@ Then open the console (F12) on a details page — the creature's name is in the 
 > [!TIP]
 > **Check 5 looks at *where* your script lands**, not just that it's there. A `<script>` typed into the middle of `Details.cshtml` renders in the middle of the page; the same script inside `@section Scripts` renders at the bottom, below the footer, because [the layout decides where a section goes](../lecture-notes.md#the-placeholder-that-was-always-there).
 
+> [!NOTE]
+> **In class, stop here.** `dotnet test` should end with **`Passed: 5`**. Finished early? Move the `<script>` out of the section, find where it lands in View Source, and put it back. Working at home? Carry straight on.
+
 ### Task 6 in full
 
-**Check:** `Check6_ThemeIsNotTheDefault`
+This is the last block, so there's no stop after it.
+
+| # | Check | What to do |
+|---|-------|------------|
+| 6 | `ThemeIsNotTheDefault` | Replace the Bootstrap `<link>` in `_Layout.cshtml` with a [Bootswatch](https://bootswatch.com) theme. **Delete the original line** — it's a replacement, not an addition. [One link, whole site](../lecture-notes.md#the-payoff). |
 
 Pick your theme on [bootswatch.com](https://bootswatch.com) — the **Preview** link on each card shows a full sample page — **but get the `<link>` tag right here**, because the site itself never shows you one (its Download button hands you a CSS *file*; we're loading from the CDN, week-2 style):
 

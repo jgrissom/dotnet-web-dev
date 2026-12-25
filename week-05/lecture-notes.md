@@ -244,7 +244,7 @@ Three things to say while it's on screen:
 
 - When you render it, `name="_TruckCard"` will be a **file name, not a path**. MVC looks in the current controller's view folder first, then `Views/Shared/` — the same lookup rule as views.
 - The `.cshtml` extension is left off and the underscore is kept.
-- **`<partial />` is a tag helper** — which is why Part 2's `_ViewImports` line mattered, ten minutes ago. The older spelling `@await Html.PartialAsync("_TruckCard")` does the same job; you'll meet it in older code and in most Stack Overflow answers. Use `<partial />`.
+- **`<partial />` is a tag helper** — which is why Part 2's `_ViewImports` line mattered. The older spelling `@await Html.PartialAsync("_TruckCard")` does the same job; you'll meet it in older code and in most Stack Overflow answers. Use `<partial />`.
 
 ### Passing a model to a partial
 
